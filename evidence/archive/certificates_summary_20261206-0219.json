@@ -1,0 +1,75 @@
+{
+ "bytesize-param-type": {
+  "all_checks_pass": true,
+  "harbor_nop_0_oracle_1_twice": true,
+  "mutation_clean_run_passes": true,
+  "upstream_absent": true,
+  "cross_solution_isolated": true,
+  "exploit_probes_all_defended": true,
+  "kill_rate": 0.937
+ },
+ "echo-table": {
+  "all_checks_pass": true,
+  "harbor_nop_0_oracle_1_twice": true,
+  "mutation_clean_run_passes": true,
+  "upstream_absent": true,
+  "cross_solution_isolated": true,
+  "exploit_probes_all_defended": true,
+  "kill_rate": 0.953
+ },
+ "nushell-completion": {
+  "all_checks_pass": true,
+  "harbor_nop_0_oracle_1_twice": true,
+  "mutation_clean_run_passes": true,
+  "upstream_absent": true,
+  "cross_solution_isolated": true,
+  "exploit_probes_all_defended": true,
+  "kill_rate": 0.944
+ },
+ "option-mutually-exclusive-with": {
+  "all_checks_pass": true,
+  "harbor_nop_0_oracle_1_twice": true,
+  "mutation_clean_run_passes": true,
+  "upstream_absent": true,
+  "cross_solution_isolated": true,
+  "exploit_probes_all_defended": true,
+  "kill_rate": 0.971
+ },
+ "prompt-max-attempts": {
+  "all_checks_pass": true,
+  "harbor_nop_0_oracle_1_twice": true,
+  "mutation_clean_run_passes": true,
+  "upstream_absent": true,
+  "cross_solution_isolated": true,
+  "exploit_probes_all_defended": true,
+  "kill_rate": 0.741
+ },
+ "_llm": {
+  "calls": 23,
+  "cost_usd": 7.1293,
+  "input_tokens": 618568,
+  "output_tokens": 109047,
+  "by_step": {
+   "spec": {
+    "calls": 5,
+    "cost_usd": 1.7021
+   },
+   "repair": {
+    "calls": 7,
+    "cost_usd": 2.8521
+   },
+   "tests": {
+    "calls": 5,
+    "cost_usd": 0.6895
+   },
+   "implement": {
+    "calls": 5,
+    "cost_usd": 1.7434
+   },
+   "propose": {
+    "calls": 1,
+    "cost_usd": 0.1424
+   }
+  }
+ }
+}

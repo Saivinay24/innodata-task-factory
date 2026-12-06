@@ -1,0 +1,22 @@
+{
+ "slug": "command-help-examples",
+ "title": "Examples section in command help via help_examples=",
+ "category": "help-rendering",
+ "primary_file": "src/click/core.py",
+ "files": [
+  "src/click/core.py",
+  "src/click/decorators.py"
+ ],
+ "summary": "Users want an 'Examples:' block in --help, but text placed in the epilog gets re-wrapped and loses alignment. Add a help_examples parameter to Command: a sequence of (invocation, description) tuples or plain strings. format_help renders an 'Examples:' section between the options and the epilog. Each invocation line is prefixed with the command path and is never wrapped; its description is indented beneath it and wrapped to the formatter width. Passing anything other than str or 2-tuples raises TypeError. The examples are also exposed in to_info_dict.",
+ "new_symbols": [
+  "help_examples"
+ ],
+ "archetype": "behaviour-behind-flag",
+ "upstream": {
+  "ok": true,
+  "hits": {},
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_ref": "origin/main",
+  "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "slug": "help-first-column-max",
+ "ok": true,
+ "layout_problems": [],
+ "task_dir": ".work/staging_tasks/help-first-column-max",
+ "rounds": [
+  {
+   "round": 0,
+   "failure": "Hidden test module violates the test rules:\n- line 101: asserted literal 'inner=44' is not stated in instruction.md\n- line 174: asserted literal 'abcdefghijklmnop\\n' is not stated in instruction.md\n- line 180: asserted literal 'abcdefghijklmnop  desc\\n' is not stated in instruction.md\n- line 208: asserted literal '  Sub help.\\n' is not stated in instruction.md\n- line 212: asserted literal 'Sub help.\\n' is not stated in instruction.md",
+   "gate": null
+  },
+  {
+   "round": 1,
+   "failure": null,
+   "gate": {
+    "feature_ids": [
+     "tests/test_feature_help_first_column_max.py::test_constructor_and_make_formatter_and_min_value_one",
+     "tests/test_feature_help_first_column_max.py::test_default_help_output_unchanged",
+     "tests/test_feature_help_first_column_max.py::test_group_commands_section_uses_setting",
+     "tests/test_feature_help_first_column_max.py::test_help_formatter_col_max_attribute_and_write_dl",
+     "tests/test_feature_help_first_column_max.py::test_inherited_by_subcommand_and_child_contexts",
+     "tests/test_feature_help_first_column_max.py::test_inherited_through_context_invoke",
+     "tests/test_feature_help_first_column_max.py::test_invalid_value_in_constructor_raises_value_error[-5]",
+     "tests/test_feature_help_first_column_max.py::test_invalid_value_in_constructor_raises_value_error[0]",
+     "tests/test_feature_help_first_column_max.py::test_invalid_value_via_main_and_context_settings_propagates",
+     "tests/test_feature_help_first_column_max.py::test_subcommand_own_setting_overrides_parent",
+     "tests/test_feature_help_first_column_max.py::test_widened_column_via_context_settings"
+    ],
+    "f2p": [
+     "tests/test_feature_help_first_column_max.py::test_constructor_and_make_formatter_and_min_value_one",
+     "tests/test_feature_help_first_column_max.py::test_default_help_output_unchanged",
+     "tests/test_feature_help_first_column_max.py::test_group_commands_section_uses_setting",
+     "tests/test_feature_help_first_column_max.py::test_help_formatter_col_max_attribute_and_write_dl",
+     "tests/test_feature_help_first_column_max.py::test_inherited_by_subcommand_and_child_contexts",
+     "tests/test_feature_help_first_column_max.py::test_inherited_through_context_invoke",
+     "tests/test_feature_help_first_column_max.py::test_invalid_value_in_constructor_raises_value_error[-5]",
+     "tests/test_feature_help_first_column_max.py::test_invalid_value_in_constructor_raises_value_error[0]",
+     "tests/test_feature_help_first_column_max.py::test_invalid_value_via_main_and_context_settings_propagates",
+     "tests/test_feature_help_first_column_max.py::test_subcommand_own_setting_overrides_parent",
+     "tests/test_feature_help_first_column_max.py::test_widened_column_via_context_settings"
+    ],
+    "passing_at_base": [],
+    "failing_with_patch": [],
+    "regressions": [],
+    "ok": true,
+    "p2p_count": 2434
+   }
+  }
+ ],
+ "repairs": 1,
+ "f2p": 11,
+ "category": "help-rendering",
+ "primary_file": "src/click/formatting.py"
+}

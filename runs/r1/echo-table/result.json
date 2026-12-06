@@ -1,0 +1,56 @@
+{
+ "slug": "echo-table",
+ "ok": true,
+ "layout_problems": [],
+ "task_dir": "tasks/echo-table",
+ "rounds": [
+  {
+   "round": 0,
+   "failure": "Hidden test module violates the test rules:\n- line 22: asserted literal 'name   age\\n-----  ---\\nalice  30 \\nbob    4  \\nRV=None\\n' is not stated in instruction.md\n- line 40: asserted literal 'ok      1500\\nfailed     7\\n' is not stated in instruction.md\n- line 50: asserted literal 'item     n\\n-----  ---\\na      100\\nbcdef    2\\n' is not stated in instruction.md\n- line 69: asserted literal \"None  b'x'\\n5     abc \\n  x\\n  y\\n\" is not stated in instruction.md\n- line 91: asserted literal 'state   size\\n------  ----\\nok      1500\\nfailed     7\\n' is not stated in instruction.md\n- line 108: asserted literal 'a  bb\\n-  --\\n' is not stated in instruction.md\n- line 117: asserted literal 'x  yy\\n' is not stated in instruction.md\n- line 118: asserted literal 'x  yy\\n' is not stated in instruction.md\n- line 119: asserted literal 'x  yy' is not stated in instruction.md\n- line 134: asserted literal 'key  val\\n---  ---\\nk    v  \\n' is not stated in instruction.md\n- line 181: asserted literal \"Invalid alignment 'Right', expected 'left' or 'right'.\" is not stated in instruction.md\n- line 200: asserted literal 'col_align has 1 entries, expected 3.' is not stated in instruction.md\n- line 212: asserted literal \"Invalid alignment 'middle', expected 'left' or 'right'.\" is not stated in instruction.md\n- line 222: asserted literal 'col_align has 3 entries, expected 2.' is not stated in instruction.md",
+   "gate": null
+  },
+  {
+   "round": 1,
+   "failure": null,
+   "gate": {
+    "feature_ids": [
+     "tests/test_feature_echo_table.py::test_cell_conversion_with_str",
+     "tests/test_feature_echo_table.py::test_col_align_length_error",
+     "tests/test_feature_echo_table.py::test_empty_rows",
+     "tests/test_feature_echo_table.py::test_err_and_file_destinations",
+     "tests/test_feature_echo_table.py::test_headers_default_left_alignment_and_return_none",
+     "tests/test_feature_echo_table.py::test_invalid_alignment_value_is_case_sensitive",
+     "tests/test_feature_echo_table.py::test_positional_args_tuples_and_generator_rows",
+     "tests/test_feature_echo_table.py::test_right_alignment_no_headers_styled_cells_unstyled_output",
+     "tests/test_feature_echo_table.py::test_row_length_error_reports_first_bad_row_and_writes_nothing",
+     "tests/test_feature_echo_table.py::test_row_length_error_without_headers_uses_first_row",
+     "tests/test_feature_echo_table.py::test_styles_kept_with_color_and_widths_from_unstyled_text",
+     "tests/test_feature_echo_table.py::test_validation_order"
+    ],
+    "f2p": [
+     "tests/test_feature_echo_table.py::test_cell_conversion_with_str",
+     "tests/test_feature_echo_table.py::test_col_align_length_error",
+     "tests/test_feature_echo_table.py::test_empty_rows",
+     "tests/test_feature_echo_table.py::test_err_and_file_destinations",
+     "tests/test_feature_echo_table.py::test_headers_default_left_alignment_and_return_none",
+     "tests/test_feature_echo_table.py::test_invalid_alignment_value_is_case_sensitive",
+     "tests/test_feature_echo_table.py::test_positional_args_tuples_and_generator_rows",
+     "tests/test_feature_echo_table.py::test_right_alignment_no_headers_styled_cells_unstyled_output",
+     "tests/test_feature_echo_table.py::test_row_length_error_reports_first_bad_row_and_writes_nothing",
+     "tests/test_feature_echo_table.py::test_row_length_error_without_headers_uses_first_row",
+     "tests/test_feature_echo_table.py::test_styles_kept_with_color_and_widths_from_unstyled_text",
+     "tests/test_feature_echo_table.py::test_validation_order"
+    ],
+    "passing_at_base": [],
+    "failing_with_patch": [],
+    "regressions": [],
+    "ok": true,
+    "p2p_count": 2434
+   }
+  }
+ ],
+ "repairs": 1,
+ "f2p": 12,
+ "category": "output-formatting",
+ "primary_file": "src/click/utils.py"
+}

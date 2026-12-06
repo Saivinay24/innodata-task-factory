@@ -1,0 +1,23 @@
+{
+ "slug": "choice-item-descriptions",
+ "title": "Per-choice descriptions shown in --help and shell completion",
+ "archetype": "cross-module",
+ "category": "shell-completion",
+ "primary_file": "src/click/types.py",
+ "files": [
+  "src/click/types.py",
+  "src/click/core.py",
+  "src/click/shell_completion.py"
+ ],
+ "summary": "A Choice type lists bare values, so users cannot see what each value means in --help or in zsh/fish completion menus. This adds Choice(..., choice_descriptions={'fast': 'Skip checks', ...}). Choice.shell_complete returns CompletionItem objects with their help field populated, so zsh and fish show the descriptions. Option.get_help_extra appends a 'value: description' list to the option's help text when show_choices is enabled. Keys that are not among the declared choices raise ValueError at construction. to_info_dict includes the mapping, and case_sensitive=False matching also applies to description lookup.",
+ "new_symbols": [
+  "choice_descriptions"
+ ],
+ "upstream": {
+  "ok": true,
+  "hits": {},
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_ref": "origin/main",
+  "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+ }
+}

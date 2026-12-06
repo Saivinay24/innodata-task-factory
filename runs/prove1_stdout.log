@@ -1,0 +1,40 @@
+upstream all_absent: False
+mutation bytesize-param-type: 59/73 killed (0.808)
+mutation echo-table: 41/68 killed (0.603)
+mutation nushell-completion: 20/45 killed (0.444)
+mutation option-mutually-exclusive-with: 33/46 killed (0.717)
+mutation prompt-max-attempts: 20/41 killed (0.488)
+variation diag_all_1: True off_diag_all_0: True max_jaccard: 0.143
+{
+ "upstream": "evidence/upstream_absence_20261206-0137.json",
+ "mutation": "evidence/mutation_20261206-0138.json",
+ "variation": "evidence/variation_20261206-0138.json",
+ "llm": {
+  "calls": 22,
+  "cost_usd": 6.8792,
+  "input_tokens": 596736,
+  "output_tokens": 105276,
+  "by_step": {
+   "spec": {
+    "calls": 5,
+    "cost_usd": 1.7021
+   },
+   "repair": {
+    "calls": 6,
+    "cost_usd": 2.602
+   },
+   "tests": {
+    "calls": 5,
+    "cost_usd": 0.6895
+   },
+   "implement": {
+    "calls": 5,
+    "cost_usd": 1.7434
+   },
+   "propose": {
+    "calls": 1,
+    "cost_usd": 0.1424
+   }
+  }
+ }
+}

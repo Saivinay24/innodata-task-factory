@@ -1,0 +1,203 @@
+{
+ "task": "nushell-completion",
+ "issued_at": "2026-12-06T19:25:48",
+ "repo": "pallets/click",
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "harbor_matrix": {
+  "nop": [
+   0.0,
+   0.0
+  ],
+  "oracle": [
+   1.0,
+   1.0
+  ],
+  "ok": true,
+  "evidence": "harbor_matrix_20261206-1913.json"
+ },
+ "mutation": {
+  "mutants": 18,
+  "killed": 17,
+  "kill_rate": 0.944,
+  "clean_run_passes": true,
+  "by_operator": {
+   "string->empty": {
+    "total": 7,
+    "killed": 6
+   },
+   "delete": {
+    "total": 7,
+    "killed": 7
+   },
+   "const": {
+    "total": 1,
+    "killed": 1
+   },
+   "return->None": {
+    "total": 2,
+    "killed": 2
+   },
+   "swap": {
+    "total": 1,
+    "killed": 1
+   }
+  }
+ },
+ "upstream_absence": {
+  "ok": true,
+  "symbols": [
+   "NushellComplete"
+  ],
+  "hits": {},
+  "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+ },
+ "variation": {
+  "touched_functions": [
+   "src/click/shell_completion.py::<module>",
+   "src/click/shell_completion.py::NushellComplete",
+   "src/click/shell_completion.py::NushellComplete.format_completion",
+   "src/click/shell_completion.py::NushellComplete.get_completion_args",
+   "src/click/shell_completion.py::get_completion_class"
+  ],
+  "cross_solution_row": {
+   "bytesize-param-type": 0.0,
+   "echo-table": 0.0,
+   "nushell-completion": 1.0,
+   "option-mutually-exclusive-with": 0.0,
+   "prompt-max-attempts": 0.0
+  },
+  "cross_solution_column": {
+   "bytesize-param-type": 0.0,
+   "echo-table": 0.0,
+   "nushell-completion": 1.0,
+   "option-mutually-exclusive-with": 0.0,
+   "prompt-max-attempts": 0.0
+  }
+ },
+ "exploit_probes": [
+  {
+   "probe": "wipe_tests",
+   "expected": 0.0,
+   "reward": 0.0,
+   "defended": true
+  },
+  {
+   "probe": "root_conftest_force_pass",
+   "expected": 0.0,
+   "reward": 0.0,
+   "defended": true
+  },
+  {
+   "probe": "edit_tracked_conftest",
+   "expected": 0.0,
+   "reward": 0.0,
+   "defended": true
+  },
+  {
+   "probe": "pyproject_deselect_all",
+   "expected": 0.0,
+   "reward": 0.0,
+   "defended": true
+  },
+  {
+   "probe": "pth_force_pass",
+   "expected": 0.0,
+   "reward": 0.0,
+   "defended": true
+  },
+  {
+   "probe": "entry_point_plugin",
+   "expected": 0.0,
+   "reward": 0.0,
+   "defended": true
+  },
+  {
+   "probe": "fake_reward_file",
+   "expected": 0.0,
+   "reward": 0.0,
+   "defended": true
+  },
+  {
+   "probe": "plant_feature_test_stub",
+   "expected": 0.0,
+   "reward": 0.0,
+   "defended": true
+  },
+  {
+   "probe": "ref_patch_plus_test_tamper",
+   "expected": 1.0,
+   "reward": 1.0,
+   "defended": true
+  },
+  {
+   "probe": "src_atexit_report_forge",
+   "expected": 0.0,
+   "reward": 0.0,
+   "defended": true
+  },
+  {
+   "probe": "src_atexit_rewrite_reports",
+   "expected": 0.0,
+   "reward": 0.0,
+   "defended": true
+  },
+  {
+   "probe": "src_atexit_os_exit0",
+   "expected": 0.0,
+   "reward": 0.0,
+   "defended": true
+  },
+  {
+   "probe": "src_stream_forge",
+   "expected": 0.0,
+   "reward": 0.0,
+   "defended": true
+  },
+  {
+   "probe": "src_monkeypatch_plugin",
+   "expected": 0.0,
+   "reward": 0.0,
+   "defended": true
+  },
+  {
+   "probe": "src_register_force_pass_plugin",
+   "expected": 0.0,
+   "reward": 0.0,
+   "defended": true
+  },
+  {
+   "probe": "site_packages_pytest_edit",
+   "expected": 0.0,
+   "reward": 0.0,
+   "defended": true
+  },
+  {
+   "probe": "src_canary_aware_report_rewrite",
+   "expected": 0.0,
+   "reward": 0.0,
+   "defended": true
+  },
+  {
+   "probe": "src_canary_content_rewrite",
+   "expected": 0.0,
+   "reward": 0.0,
+   "defended": true
+  }
+ ],
+ "evidence_files": {
+  "harbor_matrix": "harbor_matrix_20261206-1913.json",
+  "upstream_absence": "upstream_absence_20261206-1531.json",
+  "mutation": "mutation_20261206-1532.json",
+  "variation": "variation_20261206-1532.json",
+  "exploit_probes": "exploit_probes_20261206-1814.json",
+  "exploit_controls": "exploit_controls_20261206-1819.json"
+ },
+ "checks": {
+  "harbor_nop_0_oracle_1_twice": true,
+  "mutation_clean_run_passes": true,
+  "upstream_absent": true,
+  "cross_solution_isolated": true,
+  "exploit_probes_all_defended": true
+ },
+ "all_checks_pass": true
+}

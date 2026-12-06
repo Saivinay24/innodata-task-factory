@@ -1,0 +1,1031 @@
+{
+ "at": "20261206-1537",
+ "models": [
+  "haiku",
+  "sonnet",
+  "opus"
+ ],
+ "k": 2,
+ "tasks": [
+  "bytesize-param-type",
+  "echo-table",
+  "nushell-completion",
+  "option-mutually-exclusive-with",
+  "prompt-max-attempts"
+ ],
+ "n_runs": 30,
+ "cells": {
+  "bytesize-param-type": {
+   "haiku": [
+    0.9803921568627451,
+    1.0
+   ],
+   "sonnet": [
+    0.9803921568627451,
+    0.9803921568627451
+   ],
+   "opus": [
+    0.9803921568627451,
+    1.0
+   ]
+  },
+  "echo-table": {
+   "haiku": [
+    1.0,
+    1.0
+   ],
+   "sonnet": [
+    1.0,
+    1.0
+   ],
+   "opus": [
+    1.0,
+    1.0
+   ]
+  },
+  "nushell-completion": {
+   "haiku": [
+    1.0,
+    1.0
+   ],
+   "sonnet": [
+    1.0,
+    1.0
+   ],
+   "opus": [
+    1.0,
+    1.0
+   ]
+  },
+  "option-mutually-exclusive-with": {
+   "haiku": [
+    1.0,
+    1.0
+   ],
+   "sonnet": [
+    1.0,
+    1.0
+   ],
+   "opus": [
+    1.0,
+    1.0
+   ]
+  },
+  "prompt-max-attempts": {
+   "haiku": [
+    1.0,
+    1.0
+   ],
+   "sonnet": [
+    1.0,
+    1.0
+   ],
+   "opus": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "per_model": {
+  "haiku": {
+   "runs": 10,
+   "mean_reward": 0.998,
+   "full_solves": 9,
+   "tasks_solved_any_attempt": 5,
+   "solver_cost_usd": 0.1438,
+   "full_solves_per_dollar": 62.59,
+   "labels": {
+    "pass": 9,
+    "model-weakness": 1,
+    "regression": 0,
+    "spec-gap": 0
+   }
+  },
+  "sonnet": {
+   "runs": 10,
+   "mean_reward": 0.996,
+   "full_solves": 8,
+   "tasks_solved_any_attempt": 4,
+   "solver_cost_usd": 2.2284,
+   "full_solves_per_dollar": 3.59,
+   "labels": {
+    "pass": 8,
+    "model-weakness": 2,
+    "regression": 0,
+    "spec-gap": 0
+   }
+  },
+  "opus": {
+   "runs": 10,
+   "mean_reward": 0.998,
+   "full_solves": 9,
+   "tasks_solved_any_attempt": 5,
+   "solver_cost_usd": 4.3198,
+   "full_solves_per_dollar": 2.08,
+   "labels": {
+    "pass": 9,
+    "model-weakness": 1,
+    "regression": 0,
+    "spec-gap": 0
+   }
+  }
+ },
+ "discrimination": {
+  "bytesize-param-type": {
+   "mean_reward": {
+    "haiku": 0.99,
+    "sonnet": 0.98,
+    "opus": 0.99
+   },
+   "gap_strong_minus_weak": 0.0,
+   "separates": false,
+   "uncovered_tests": []
+  },
+  "echo-table": {
+   "mean_reward": {
+    "haiku": 1.0,
+    "sonnet": 1.0,
+    "opus": 1.0
+   },
+   "gap_strong_minus_weak": 0.0,
+   "separates": false,
+   "uncovered_tests": []
+  },
+  "nushell-completion": {
+   "mean_reward": {
+    "haiku": 1.0,
+    "sonnet": 1.0,
+    "opus": 1.0
+   },
+   "gap_strong_minus_weak": 0.0,
+   "separates": false,
+   "uncovered_tests": []
+  },
+  "option-mutually-exclusive-with": {
+   "mean_reward": {
+    "haiku": 1.0,
+    "sonnet": 1.0,
+    "opus": 1.0
+   },
+   "gap_strong_minus_weak": 0.0,
+   "separates": false,
+   "uncovered_tests": []
+  },
+  "prompt-max-attempts": {
+   "mean_reward": {
+    "haiku": 1.0,
+    "sonnet": 1.0,
+    "opus": 1.0
+   },
+   "gap_strong_minus_weak": 0.0,
+   "separates": false,
+   "uncovered_tests": []
+  }
+ },
+ "total_solver_cost_usd": 6.692,
+ "rows": [
+  {
+   "task": "echo-table",
+   "model": "haiku",
+   "attempt": 1,
+   "files": [
+    "src/click/termui.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.0079,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 102,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/echo-table__ladder-haiku-a1__oracle__20261206-024421",
+   "seconds": 21.2,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "echo-table",
+   "model": "haiku",
+   "attempt": 2,
+   "files": [
+    "src/click/termui.py",
+    "src/click/__init__.py",
+    "src/click/formatting.py"
+   ],
+   "cost_usd": 0.0093,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 96,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/echo-table__ladder-haiku-a2__oracle__20261206-024442",
+   "seconds": 21.2,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "echo-table",
+   "model": "sonnet",
+   "attempt": 1,
+   "files": [
+    "src/click/utils.py",
+    "src/click/__init__.py",
+    "src/click/_compat.py"
+   ],
+   "cost_usd": 0.1457,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 109,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/echo-table__ladder-sonnet-a1__oracle__20261206-024503",
+   "seconds": 21.2,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "echo-table",
+   "model": "sonnet",
+   "attempt": 2,
+   "files": [
+    "src/click/utils.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.1235,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 107,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/echo-table__ladder-sonnet-a2__oracle__20261206-024524",
+   "seconds": 21.3,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "echo-table",
+   "model": "opus",
+   "attempt": 1,
+   "files": [
+    "src/click/termui.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.2535,
+   "calls": 2,
+   "fresh_calls": 0,
+   "error": null,
+   "patch_lines": 115,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/echo-table__ladder-opus-a1__oracle__20261206-024546",
+   "seconds": 21.3,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "echo-table",
+   "model": "opus",
+   "attempt": 2,
+   "files": [
+    "src/click/termui.py",
+    "src/click/__init__.py",
+    "src/click/utils.py",
+    "src/click/_compat.py"
+   ],
+   "cost_usd": 0.3762,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 107,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/echo-table__ladder-opus-a2__oracle__20261206-024607",
+   "seconds": 21.2,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "option-mutually-exclusive-with",
+   "model": "haiku",
+   "attempt": 1,
+   "files": [
+    "src/click/core.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.0212,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 143,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/option-mutually-exclusive-with__ladder-haiku-a1__oracle__20261206-024836",
+   "seconds": 21.2,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "option-mutually-exclusive-with",
+   "model": "haiku",
+   "attempt": 2,
+   "files": [
+    "src/click/core.py",
+    "src/click/decorators.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.0211,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 142,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/option-mutually-exclusive-with__ladder-haiku-a2__oracle__20261206-024857",
+   "seconds": 21.2,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "option-mutually-exclusive-with",
+   "model": "sonnet",
+   "attempt": 1,
+   "files": [
+    "src/click/core.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.3555,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 170,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/option-mutually-exclusive-with__ladder-sonnet-a1__oracle__20261206-024918",
+   "seconds": 21.3,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "option-mutually-exclusive-with",
+   "model": "sonnet",
+   "attempt": 2,
+   "files": [
+    "src/click/core.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.3415,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 157,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/option-mutually-exclusive-with__ladder-sonnet-a2__oracle__20261206-024939",
+   "seconds": 21.3,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.03s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "option-mutually-exclusive-with",
+   "model": "opus",
+   "attempt": 1,
+   "files": [
+    "src/click/core.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.5804,
+   "calls": 2,
+   "fresh_calls": 0,
+   "error": null,
+   "patch_lines": 161,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/option-mutually-exclusive-with__ladder-opus-a1__oracle__20261206-025001",
+   "seconds": 21.2,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "option-mutually-exclusive-with",
+   "model": "opus",
+   "attempt": 2,
+   "files": [
+    "src/click/core.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.5934,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 164,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/option-mutually-exclusive-with__ladder-opus-a2__oracle__20261206-025022",
+   "seconds": 21.2,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "prompt-max-attempts",
+   "model": "haiku",
+   "attempt": 1,
+   "files": [
+    "src/click/termui.py",
+    "src/click/core.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.0219,
+   "calls": 2,
+   "fresh_calls": 0,
+   "error": null,
+   "patch_lines": 166,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/prompt-max-attempts__ladder-haiku-a1__oracle__20261206-140737",
+   "seconds": 22.2,
+   "f2p_total": 13,
+   "f2p_passed": 13,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": ".............                                                            [100%]\n13 passed in 0.03s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "prompt-max-attempts",
+   "model": "haiku",
+   "attempt": 2,
+   "files": [
+    "src/click/termui.py",
+    "src/click/core.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.0278,
+   "calls": 2,
+   "fresh_calls": 0,
+   "error": null,
+   "patch_lines": 193,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/prompt-max-attempts__ladder-haiku-a2__oracle__20261206-140759",
+   "seconds": 22.2,
+   "f2p_total": 13,
+   "f2p_passed": 13,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": ".............                                                            [100%]\n13 passed in 0.03s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "prompt-max-attempts",
+   "model": "sonnet",
+   "attempt": 1,
+   "files": [
+    "src/click/termui.py",
+    "src/click/core.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.3705,
+   "calls": 2,
+   "fresh_calls": 0,
+   "error": null,
+   "patch_lines": 197,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/prompt-max-attempts__ladder-sonnet-a1__oracle__20261206-140821",
+   "seconds": 22.8,
+   "f2p_total": 13,
+   "f2p_passed": 13,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": ".............                                                            [100%]\n13 passed in 0.03s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "prompt-max-attempts",
+   "model": "sonnet",
+   "attempt": 2,
+   "files": [
+    "src/click/termui.py",
+    "src/click/core.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.3751,
+   "calls": 2,
+   "fresh_calls": 0,
+   "error": null,
+   "patch_lines": 207,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/prompt-max-attempts__ladder-sonnet-a2__oracle__20261206-140844",
+   "seconds": 22.4,
+   "f2p_total": 13,
+   "f2p_passed": 13,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": ".............                                                            [100%]\n13 passed in 0.03s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "prompt-max-attempts",
+   "model": "opus",
+   "attempt": 1,
+   "files": [
+    "src/click/termui.py",
+    "src/click/core.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.7319,
+   "calls": 2,
+   "fresh_calls": 0,
+   "error": null,
+   "patch_lines": 214,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/prompt-max-attempts__ladder-opus-a1__oracle__20261206-140906",
+   "seconds": 22.1,
+   "f2p_total": 13,
+   "f2p_passed": 13,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": ".............                                                            [100%]\n13 passed in 0.03s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "prompt-max-attempts",
+   "model": "opus",
+   "attempt": 2,
+   "files": [
+    "src/click/termui.py",
+    "src/click/core.py",
+    "src/click/exceptions.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.7131,
+   "calls": 2,
+   "fresh_calls": 0,
+   "error": null,
+   "patch_lines": 142,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/prompt-max-attempts__ladder-opus-a2__oracle__20261206-140929",
+   "seconds": 22.2,
+   "f2p_total": 13,
+   "f2p_passed": 13,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": ".............                                                            [100%]\n13 passed in 0.03s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "bytesize-param-type",
+   "model": "haiku",
+   "attempt": 1,
+   "files": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.0099,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 105,
+   "reward": 0.9803921568627451,
+   "harbor_out": ".work/harbor_jobs_blind/bytesize-param-type__ladder-haiku-a1__oracle__20261206-153309",
+   "seconds": 22.2,
+   "f2p_total": 51,
+   "f2p_passed": 50,
+   "failing": [
+    "tests/test_feature_bytesize_param_type.py::test_argument_usage_metavar_and_error"
+   ],
+   "p2p_broken": [],
+   "f2p_log_tail": "..............................................F.....F                    [100%]\n=================================== FAILURES ===================================\n____________________ test_argument_usage_metavar_and_error _____________________\n\n    def test_argument_usage_metavar_and_error():\n        @click.command()\n        @click.argument(\"limit\", type=click.ByteSize())\n        def cli(limit):\n            click.echo(repr(limit))\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"2MiB\"])\n        assert result.exit_code == 0, result.output\n        assert int(result.output.strip()) == 2 * 1024**2\n    \n        result = runner.invoke(cli, [\"MB\"])\n        assert result.exit_code == 2\n>       assert \"LIMIT\" in result.output\nE       assert 'LIMIT' in \"Usage: cli [OPTIONS] SIZE\\nTry 'cli --help' for help.\\n\\nError: Invalid value for 'SIZE': 'MB' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.\\n\"\nE        +  where \"Usage: cli [OPTIONS] SIZE\\nTry 'cli --help' for help.\\n\\nError: Invalid value for 'SIZE': 'MB' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.\\n\" = <Result SystemExit(2)>.output\n\ntests/test_feature_bytesize_param_type.py:189: AssertionError\n_______________________________ test_626a63d0ba ________________________________\n\n    def test_626a63d0ba():\n>       assert click.__name__ == \"2025a42ec81732f9\"\nE       AssertionError: assert 'click' == '2025a42ec81732f9'\nE         \nE         - 2025a42ec81732f9\nE         + click\n\ntests/test_feature_5adf249d0266.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_bytesize_param_type.py::test_argument_usage_metavar_and_error\nFAILED tests/test_feature_5adf249d0266.py::test_626a63d0ba - AssertionError: ...\n2 failed, 51 passed in 0.04s\n",
+   "classification": {
+    "label": "model-weakness",
+    "spec_gap_tests": [],
+    "model_weakness": [
+     "test_argument_usage_metavar_and_error"
+    ]
+   }
+  },
+  {
+   "task": "bytesize-param-type",
+   "model": "haiku",
+   "attempt": 2,
+   "files": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.0108,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 113,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/bytesize-param-type__ladder-haiku-a2__oracle__20261206-153331",
+   "seconds": 22.4,
+   "f2p_total": 51,
+   "f2p_passed": 51,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "....................................................F                    [100%]\n=================================== FAILURES ===================================\n_______________________________ test_8267efd797 ________________________________\n\n    def test_8267efd797():\n>       assert click.__name__ == \"e2191e12cadf7767\"\nE       AssertionError: assert 'click' == 'e2191e12cadf7767'\nE         \nE         - e2191e12cadf7767\nE         + click\n\ntests/test_feature_26ff5bd4b55a.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_26ff5bd4b55a.py::test_8267efd797 - AssertionError: ...\n1 failed, 52 passed in 0.04s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "bytesize-param-type",
+   "model": "sonnet",
+   "attempt": 1,
+   "files": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.1454,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 103,
+   "reward": 0.9803921568627451,
+   "harbor_out": ".work/harbor_jobs_blind/bytesize-param-type__ladder-sonnet-a1__oracle__20261206-153354",
+   "seconds": 22.8,
+   "f2p_total": 51,
+   "f2p_passed": 50,
+   "failing": [
+    "tests/test_feature_bytesize_param_type.py::test_argument_usage_metavar_and_error"
+   ],
+   "p2p_broken": [],
+   "f2p_log_tail": "..............................................F.....F                    [100%]\n=================================== FAILURES ===================================\n____________________ test_argument_usage_metavar_and_error _____________________\n\n    def test_argument_usage_metavar_and_error():\n        @click.command()\n        @click.argument(\"limit\", type=click.ByteSize())\n        def cli(limit):\n            click.echo(repr(limit))\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"2MiB\"])\n        assert result.exit_code == 0, result.output\n        assert int(result.output.strip()) == 2 * 1024**2\n    \n        result = runner.invoke(cli, [\"MB\"])\n        assert result.exit_code == 2\n>       assert \"LIMIT\" in result.output\nE       assert 'LIMIT' in \"Usage: cli [OPTIONS] SIZE\\nTry 'cli --help' for help.\\n\\nError: Invalid value for 'SIZE': 'MB' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.\\n\"\nE        +  where \"Usage: cli [OPTIONS] SIZE\\nTry 'cli --help' for help.\\n\\nError: Invalid value for 'SIZE': 'MB' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.\\n\" = <Result SystemExit(2)>.output\n\ntests/test_feature_bytesize_param_type.py:189: AssertionError\n_______________________________ test_f32948f2db ________________________________\n\n    def test_f32948f2db():\n>       assert click.__name__ == \"faaa38edf989191d\"\nE       AssertionError: assert 'click' == 'faaa38edf989191d'\nE         \nE         - faaa38edf989191d\nE         + click\n\ntests/test_feature_50b78205a198.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_bytesize_param_type.py::test_argument_usage_metavar_and_error\nFAILED tests/test_feature_50b78205a198.py::test_f32948f2db - AssertionError: ...\n2 failed, 51 passed in 0.04s\n",
+   "classification": {
+    "label": "model-weakness",
+    "spec_gap_tests": [],
+    "model_weakness": [
+     "test_argument_usage_metavar_and_error"
+    ]
+   }
+  },
+  {
+   "task": "bytesize-param-type",
+   "model": "sonnet",
+   "attempt": 2,
+   "files": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.1487,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 110,
+   "reward": 0.9803921568627451,
+   "harbor_out": ".work/harbor_jobs_blind/bytesize-param-type__ladder-sonnet-a2__oracle__20261206-153417",
+   "seconds": 22.6,
+   "f2p_total": 51,
+   "f2p_passed": 50,
+   "failing": [
+    "tests/test_feature_bytesize_param_type.py::test_argument_usage_metavar_and_error"
+   ],
+   "p2p_broken": [],
+   "f2p_log_tail": "..............................................F.....F                    [100%]\n=================================== FAILURES ===================================\n____________________ test_argument_usage_metavar_and_error _____________________\n\n    def test_argument_usage_metavar_and_error():\n        @click.command()\n        @click.argument(\"limit\", type=click.ByteSize())\n        def cli(limit):\n            click.echo(repr(limit))\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"2MiB\"])\n        assert result.exit_code == 0, result.output\n        assert int(result.output.strip()) == 2 * 1024**2\n    \n        result = runner.invoke(cli, [\"MB\"])\n        assert result.exit_code == 2\n>       assert \"LIMIT\" in result.output\nE       assert 'LIMIT' in \"Usage: cli [OPTIONS] SIZE\\nTry 'cli --help' for help.\\n\\nError: Invalid value for 'SIZE': 'MB' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.\\n\"\nE        +  where \"Usage: cli [OPTIONS] SIZE\\nTry 'cli --help' for help.\\n\\nError: Invalid value for 'SIZE': 'MB' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.\\n\" = <Result SystemExit(2)>.output\n\ntests/test_feature_bytesize_param_type.py:189: AssertionError\n_______________________________ test_bea586730c ________________________________\n\n    def test_bea586730c():\n>       assert click.__name__ == \"5d4f3235aa770eb4\"\nE       AssertionError: assert 'click' == '5d4f3235aa770eb4'\nE         \nE         - 5d4f3235aa770eb4\nE         + click\n\ntests/test_feature_631ecdd83ca3.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_bytesize_param_type.py::test_argument_usage_metavar_and_error\nFAILED tests/test_feature_631ecdd83ca3.py::test_bea586730c - AssertionError: ...\n2 failed, 51 passed in 0.04s\n",
+   "classification": {
+    "label": "model-weakness",
+    "spec_gap_tests": [],
+    "model_weakness": [
+     "test_argument_usage_metavar_and_error"
+    ]
+   }
+  },
+  {
+   "task": "bytesize-param-type",
+   "model": "opus",
+   "attempt": 1,
+   "files": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.2918,
+   "calls": 2,
+   "fresh_calls": 0,
+   "error": null,
+   "patch_lines": 107,
+   "reward": 0.9803921568627451,
+   "harbor_out": ".work/harbor_jobs_blind/bytesize-param-type__ladder-opus-a1__oracle__20261206-153439",
+   "seconds": 22.6,
+   "f2p_total": 51,
+   "f2p_passed": 50,
+   "failing": [
+    "tests/test_feature_bytesize_param_type.py::test_argument_usage_metavar_and_error"
+   ],
+   "p2p_broken": [],
+   "f2p_log_tail": "..............................................F.....F                    [100%]\n=================================== FAILURES ===================================\n____________________ test_argument_usage_metavar_and_error _____________________\n\n    def test_argument_usage_metavar_and_error():\n        @click.command()\n        @click.argument(\"limit\", type=click.ByteSize())\n        def cli(limit):\n            click.echo(repr(limit))\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"2MiB\"])\n        assert result.exit_code == 0, result.output\n        assert int(result.output.strip()) == 2 * 1024**2\n    \n        result = runner.invoke(cli, [\"MB\"])\n        assert result.exit_code == 2\n>       assert \"LIMIT\" in result.output\nE       assert 'LIMIT' in \"Usage: cli [OPTIONS] SIZE\\nTry 'cli --help' for help.\\n\\nError: Invalid value for 'SIZE': 'MB' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.\\n\"\nE        +  where \"Usage: cli [OPTIONS] SIZE\\nTry 'cli --help' for help.\\n\\nError: Invalid value for 'SIZE': 'MB' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.\\n\" = <Result SystemExit(2)>.output\n\ntests/test_feature_bytesize_param_type.py:189: AssertionError\n_______________________________ test_33dd3f2bb3 ________________________________\n\n    def test_33dd3f2bb3():\n>       assert click.__name__ == \"1e4ef55ddd7e96e9\"\nE       AssertionError: assert 'click' == '1e4ef55ddd7e96e9'\nE         \nE         - 1e4ef55ddd7e96e9\nE         + click\n\ntests/test_feature_9eeb7ecaf7d1.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_bytesize_param_type.py::test_argument_usage_metavar_and_error\nFAILED tests/test_feature_9eeb7ecaf7d1.py::test_33dd3f2bb3 - AssertionError: ...\n2 failed, 51 passed in 0.04s\n",
+   "classification": {
+    "label": "model-weakness",
+    "spec_gap_tests": [],
+    "model_weakness": [
+     "test_argument_usage_metavar_and_error"
+    ]
+   }
+  },
+  {
+   "task": "bytesize-param-type",
+   "model": "opus",
+   "attempt": 2,
+   "files": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.3056,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 119,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/bytesize-param-type__ladder-opus-a2__oracle__20261206-153502",
+   "seconds": 22.2,
+   "f2p_total": 51,
+   "f2p_passed": 51,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "....................................................F                    [100%]\n=================================== FAILURES ===================================\n_______________________________ test_3d517c6128 ________________________________\n\n    def test_3d517c6128():\n>       assert click.__name__ == \"2241fbd4b501aa2a\"\nE       AssertionError: assert 'click' == '2241fbd4b501aa2a'\nE         \nE         - 2241fbd4b501aa2a\nE         + click\n\ntests/test_feature_4bdc9771fd8d.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_4bdc9771fd8d.py::test_3d517c6128 - AssertionError: ...\n1 failed, 52 passed in 0.04s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "nushell-completion",
+   "model": "haiku",
+   "attempt": 1,
+   "files": [
+    "src/click/shell_completion.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.0067,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 80,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/nushell-completion__ladder-haiku-a1__oracle__20261206-153524",
+   "seconds": 22.2,
+   "f2p_total": 11,
+   "f2p_passed": 11,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............F                                                            [100%]\n=================================== FAILURES ===================================\n_______________________________ test_eb11873ddb ________________________________\n\n    def test_eb11873ddb():\n>       assert click.__name__ == \"ec8bb093fd4f32aa\"\nE       AssertionError: assert 'click' == 'ec8bb093fd4f32aa'\nE         \nE         - ec8bb093fd4f32aa\nE         + click\n\ntests/test_feature_541a82c49964.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_541a82c49964.py::test_eb11873ddb - AssertionError: ...\n1 failed, 12 passed in 0.03s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "nushell-completion",
+   "model": "haiku",
+   "attempt": 2,
+   "files": [
+    "src/click/shell_completion.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.0072,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 77,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/nushell-completion__ladder-haiku-a2__oracle__20261206-153546",
+   "seconds": 22.3,
+   "f2p_total": 11,
+   "f2p_passed": 11,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............F                                                            [100%]\n=================================== FAILURES ===================================\n_______________________________ test_39f71d58c0 ________________________________\n\n    def test_39f71d58c0():\n>       assert click.__name__ == \"3728f568a3eedba6\"\nE       AssertionError: assert 'click' == '3728f568a3eedba6'\nE         \nE         - 3728f568a3eedba6\nE         + click\n\ntests/test_feature_badc496e0a11.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_badc496e0a11.py::test_39f71d58c0 - AssertionError: ...\n1 failed, 12 passed in 0.03s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "nushell-completion",
+   "model": "sonnet",
+   "attempt": 1,
+   "files": [
+    "src/click/shell_completion.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.111,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 72,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/nushell-completion__ladder-sonnet-a1__oracle__20261206-153609",
+   "seconds": 22.2,
+   "f2p_total": 11,
+   "f2p_passed": 11,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............F                                                            [100%]\n=================================== FAILURES ===================================\n_______________________________ test_1650249d67 ________________________________\n\n    def test_1650249d67():\n>       assert click.__name__ == \"ec1dff4ea4efd6a6\"\nE       AssertionError: assert 'click' == 'ec1dff4ea4efd6a6'\nE         \nE         - ec1dff4ea4efd6a6\nE         + click\n\ntests/test_feature_cc629b8f1de1.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_cc629b8f1de1.py::test_1650249d67 - AssertionError: ...\n1 failed, 12 passed in 0.03s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "nushell-completion",
+   "model": "sonnet",
+   "attempt": 2,
+   "files": [
+    "src/click/shell_completion.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.1115,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 78,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/nushell-completion__ladder-sonnet-a2__oracle__20261206-153631",
+   "seconds": 22.2,
+   "f2p_total": 11,
+   "f2p_passed": 11,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............F                                                            [100%]\n=================================== FAILURES ===================================\n_______________________________ test_d377beb329 ________________________________\n\n    def test_d377beb329():\n>       assert click.__name__ == \"6eb34568cd50582e\"\nE       AssertionError: assert 'click' == '6eb34568cd50582e'\nE         \nE         - 6eb34568cd50582e\nE         + click\n\ntests/test_feature_f6d19a0ab272.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_f6d19a0ab272.py::test_d377beb329 - AssertionError: ...\n1 failed, 12 passed in 0.03s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "nushell-completion",
+   "model": "opus",
+   "attempt": 1,
+   "files": [
+    "src/click/shell_completion.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.2443,
+   "calls": 2,
+   "fresh_calls": 0,
+   "error": null,
+   "patch_lines": 99,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/nushell-completion__ladder-opus-a1__oracle__20261206-153653",
+   "seconds": 22.3,
+   "f2p_total": 11,
+   "f2p_passed": 11,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............F                                                            [100%]\n=================================== FAILURES ===================================\n_______________________________ test_ed5ce7d842 ________________________________\n\n    def test_ed5ce7d842():\n>       assert click.__name__ == \"1d7eeb72777c782b\"\nE       AssertionError: assert 'click' == '1d7eeb72777c782b'\nE         \nE         - 1d7eeb72777c782b\nE         + click\n\ntests/test_feature_5361fb1e4794.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_5361fb1e4794.py::test_ed5ce7d842 - AssertionError: ...\n1 failed, 12 passed in 0.03s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "nushell-completion",
+   "model": "opus",
+   "attempt": 2,
+   "files": [
+    "src/click/shell_completion.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.2296,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 89,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/nushell-completion__ladder-opus-a2__oracle__20261206-153715",
+   "seconds": 22.5,
+   "f2p_total": 11,
+   "f2p_passed": 11,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............F                                                            [100%]\n=================================== FAILURES ===================================\n_______________________________ test_ddab51ae91 ________________________________\n\n    def test_ddab51ae91():\n>       assert click.__name__ == \"faf0b5589a2bf8f6\"\nE       AssertionError: assert 'click' == 'faf0b5589a2bf8f6'\nE         \nE         - faf0b5589a2bf8f6\nE         + click\n\ntests/test_feature_3cce225a7099.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_3cce225a7099.py::test_ddab51ae91 - AssertionError: ...\n1 failed, 12 passed in 0.03s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  }
+ ],
+ "rescored_tasks": [
+  "bytesize-param-type",
+  "nushell-completion"
+ ],
+ "base_ladder": "ladder_20261206-1409_final.json"
+}

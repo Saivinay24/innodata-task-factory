@@ -1,0 +1,95 @@
+{
+ "bytesize-param-type": {
+  "all_checks_pass": true,
+  "harbor_nop_0_oracle_1_twice": true,
+  "mutation_clean_run_passes": true,
+  "upstream_absent": true,
+  "cross_solution_isolated": true,
+  "exploit_probes_all_defended": true,
+  "kill_rate": 0.937
+ },
+ "echo-table": {
+  "all_checks_pass": true,
+  "harbor_nop_0_oracle_1_twice": true,
+  "mutation_clean_run_passes": true,
+  "upstream_absent": true,
+  "cross_solution_isolated": true,
+  "exploit_probes_all_defended": true,
+  "kill_rate": 0.953
+ },
+ "nushell-completion": {
+  "all_checks_pass": true,
+  "harbor_nop_0_oracle_1_twice": true,
+  "mutation_clean_run_passes": true,
+  "upstream_absent": true,
+  "cross_solution_isolated": true,
+  "exploit_probes_all_defended": true,
+  "kill_rate": 0.944
+ },
+ "option-mutually-exclusive-with": {
+  "all_checks_pass": true,
+  "harbor_nop_0_oracle_1_twice": true,
+  "mutation_clean_run_passes": true,
+  "upstream_absent": true,
+  "cross_solution_isolated": true,
+  "exploit_probes_all_defended": true,
+  "kill_rate": 0.971
+ },
+ "prompt-max-attempts": {
+  "all_checks_pass": true,
+  "harbor_nop_0_oracle_1_twice": true,
+  "mutation_clean_run_passes": true,
+  "upstream_absent": true,
+  "cross_solution_isolated": true,
+  "exploit_probes_all_defended": true,
+  "kill_rate": 0.778
+ },
+ "_llm": {
+  "calls": 110,
+  "cost_usd": 19.3988,
+  "input_tokens": 2408954,
+  "output_tokens": 420789,
+  "by_step": {
+   "blind_pick": {
+    "calls": 35,
+    "cost_usd": 1.354
+   },
+   "blind_solve": {
+    "calls": 35,
+    "cost_usd": 7.829
+   },
+   "spec": {
+    "calls": 5,
+    "cost_usd": 1.7021
+   },
+   "blind_repair": {
+    "calls": 4,
+    "cost_usd": 0.4895
+   },
+   "blind_judge": {
+    "calls": 11,
+    "cost_usd": 2.3423
+   },
+   "repair": {
+    "calls": 7,
+    "cost_usd": 2.8521
+   },
+   "tests": {
+    "calls": 5,
+    "cost_usd": 0.6895
+   },
+   "implement": {
+    "calls": 5,
+    "cost_usd": 1.7434
+   },
+   "harden": {
+    "calls": 2,
+    "cost_usd": 0.2551
+   },
+   "propose": {
+    "calls": 1,
+    "cost_usd": 0.1424
+   }
+  }
+ }
+}

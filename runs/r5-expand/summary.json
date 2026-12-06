@@ -1,0 +1,998 @@
+{
+ "run_id": "r5-expand",
+ "at": "2026-12-06T16:34:33",
+ "attempted": [
+  "choice-item-descriptions",
+  "command-help-examples",
+  "envvar-value-separator-setting",
+  "path-resolve-mode",
+  "duration-param-type"
+ ],
+ "built": [
+  "envvar-value-separator-setting",
+  "duration-param-type"
+ ],
+ "kept": [],
+ "results": [
+  {
+   "slug": "choice-item-descriptions",
+   "ok": false,
+   "reason": "crash: no JSON object in model reply: The gate failure comes from a pre-existing test that is now out of date. It is not a bug in the reference implementation.\n\nThe spec requires the new key in requirement 13: \"`Choice.to_info_dict()` always includes the key `\"choice_descriptions\"` \u2026 That dict is `{}` when no descriptions were given.\" T",
+   "trace": "Traceback (most recent call last):\n  File \"factory/pipeline.py\", line 74, in build_candidate\n    rep = generate.repair(cfg, cand, instruction, patch, wt, test_rel, tests, failure, round_no + 1)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"factory/generate.py\", line 181, in repair\n    return llm.complete_json(cfg, \"repair\", cfg.model_repair, REPAIR_SYSTEM, prompt)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"factory/llm.py\", line 139, in complete_json\n    return extract_json(complete(cfg, step, model, system, prompt))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"factory/llm.py\", line 135, in extract_json\n    raise LLMError(f\"no JSON object in model reply: {text[:300]}\")\nfactory.llm.LLMError: no JSON object in model reply: The gate failure comes from a pre-existing test that is now out of date. It is not a bug in the reference implementation.\n\nThe spec requires the new key in requirement 13: \"`Choice.to_info_dict()` always includes the key `\"choice_descriptions\"` \u2026 That dict is `{}` when no descriptions were given.\" T\n",
+   "rounds": [
+    {
+     "round": 0,
+     "failure": "Hidden test module violates the test rules:\n- line 80: asserted literal \"Description key 'first' is not one of the declared choices.\" is not stated in instruction.md\n- line 83: asserted literal \"'second'\" is not stated in instruction.md\n- line 155: asserted literal 'slow' is not stated in instruction.md\n- line 160: asserted literal 'slow' is not stated in instruction.md\n- line 191: asserted literal '[fast|safe|other]' is not stated in instruction.md\n- line 208: asserted literal 'FAST: Quick' is not stated in instruction.md\n- line 208: asserted literal 'SLOW: Careful' is not stated in instruction.md\n- line 217: asserted literal '[FAST: Quick, SLOW: Careful]' is not stated in instruction.md\n- line 281: asserted literal \"('x1', 'safe')\" is not stated in instruction.md",
+     "gate": null
+    },
+    {
+     "round": 1,
+     "failure": "The reference patch breaks 1 existing test(s): ['tests/test_info_dict.py::test_parameter[Choice ParamType]']\n\npytest output (full suite, patched):\n........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n................................x....................................... [ 11%]\n........................................................................ [ 14%]\n........................................................................ [ 17%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n.....................................................F.................. [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 34%]\n........................................................................ [ 37%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n................................................sssssssssssssssssssss... [ 64%]\n...............ss....................................................... [ 67%]\n........................................................................ [ 69%]\n........................................................................ [ 72%]\n...................s.................................................... [ 75%]\n........................................................................ [ 78%]\n........................................................................ [ 81%]\n........................................................................ [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n.......................                                                  [100%]\n=================================== FAILURES ===================================\n_______________________ test_parameter[Choice ParamType] _______________________\n\nobj = Choice(['a', 'b'])\nexpect = {'case_sensitive': True, 'choices': ('a', 'b'), 'name': 'choice', 'param_type': 'Choice'}\n\n    @pytest.mark.parametrize(\n        (\"obj\", \"expect\"),\n        [\n            pytest.param(\n                click.types.FuncParamType(range),\n                {\"param_type\": \"Func\", \"name\": \"range\", \"func\": range},\n                id=\"Func ParamType\",\n            ),\n            pytest.param(\n                click.UNPROCESSED,\n                {\"param_type\": \"Unprocessed\", \"name\": \"text\"},\n                id=\"UNPROCESSED ParamType\",\n            ),\n            pytest.param(*STRING_PARAM_TYPE, id=\"STRING ParamType\"),\n            pytest.param(\n                click.Choice((\"a\", \"b\")),\n                {\n                    \"param_type\": \"Choice\",\n                    \"name\": \"choice\",\n                    \"choices\": (\"a\", \"b\"),\n                    \"case_sensitive\": True,\n                },\n                id=\"Choice ParamType\",\n            ),\n            pytest.param(\n                click.DateTime([\"%Y-%m-%d\"]),\n                {\"param_type\": \"DateTime\", \"name\": \"datetime\", \"formats\": [\"%Y-%m-%d\"]},\n                id=\"DateTime ParamType\",\n            ),\n            pytest.param(*INT_PARAM_TYPE, id=\"INT ParamType\"),\n            pytest.param(\n                click.IntRange(0, 10, clamp=True),\n                {\n                    \"param_type\": \"IntRange\",\n                    \"name\": \"integer range\",\n                    \"min\": 0,\n                    \"max\": 10,\n                    \"min_open\": False,\n                    \"max_open\": False,\n                    \"clamp\": True,\n                },\n                id=\"IntRange ParamType\",\n            ),\n            pytest.param(\n                click.FLOAT, {\"param_type\": \"Float\", \"name\": \"float\"}, id=\"FLOAT ParamType\"\n            ),\n            pytest.param(\n                click.FloatRange(-0.5, 0.5),\n                {\n                    \"param_type\": \"FloatRange\",\n                    \"name\": \"float range\",\n                    \"min\": -0.5,\n                    \"max\": 0.5,\n                    \"min_open\": False,\n                    \"max_open\": False,\n                    \"clamp\": False,\n                },\n                id=\"FloatRange ParamType\",\n            ),\n            pytest.param(*BOOL_PARAM_TYPE, id=\"Bool ParamType\"),\n            pytest.param(\n                click.UUID, {\"param_type\": \"UUID\", \"name\": \"uuid\"}, id=\"UUID ParamType\"\n            ),\n            pytest.param(\n                click.File(),\n                {\"param_type\": \"File\", \"name\": \"filename\", \"mode\": \"r\", \"encoding\": None},\n                id=\"File ParamType\",\n            ),\n            pytest.param(\n                click.Path(),\n                {\n                    \"param_type\": \"Path\",\n                    \"name\": \"path\",\n                    \"exists\": False,\n                    \"file_okay\": True,\n                    \"dir_okay\": True,\n                    \"writable\": False,\n                    \"readable\": True,\n                    \"allow_dash\": False,\n                },\n                id=\"Path ParamType\",\n            ),\n            pytest.param(\n                click.Tuple((click.STRING, click.INT)),\n                {\n                    \"param_type\": \"Tuple\",\n                    \"name\": \"<text integer>\",\n                    \"types\": [STRING_PARAM_TYPE[1], INT_PARAM_TYPE[1]],\n                },\n                id=\"Tuple ParamType\",\n            ),\n            pytest.param(*NUMBER_OPTION, id=\"Option\"),\n            pytest.param(\n                click.Option([\"--cache/--no-cache\", \"-c/-u\"]),\n                {\n                    \"name\": \"cache\",\n                    \"param_type_name\": \"option\",\n                    \"opts\": [\"--cache\", \"-c\"],\n                    \"secondary_opts\": [\"--no-cache\", \"-u\"],\n                    \"type\": BOOL_PARAM_TYPE[1],\n                    \"required\": False,\n                    \"nargs\": 1,\n                    \"multiple\": False,\n                    \"default\": False,\n                    \"envvar\": None,\n                    \"help\": None,\n                    \"prompt\": None,\n                    \"is_flag\": True,\n                    \"flag_value\": True,\n                    \"count\": False,\n                    \"hidden\": False,\n                },\n                id=\"Flag Option\",\n            ),\n            pytest.param(*NAME_ARGUMENT, id=\"Argument\"),\n        ],\n    )\n    def test_parameter(obj, expect):\n        out = obj.to_info_dict()\n>       assert out == expect\nE       AssertionError: assert {'case_sensit...'choice', ...} == {'case_sensit...pe': 'Choice'}\nE         \nE         Omitting 4 identical items, use -vv to show\nE         Left contains 1 more item:\nE         {'choice_descriptions': {}}\nE         Use -v to get more diff\n\ntests/test_info_dict.py:214: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_info_dict.py::test_parameter[Choice ParamType] - AssertionE...\n1 failed, 2445 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.06s\n",
+     "gate": {
+      "feature_ids": [
+       "tests/test_feature_choice_item_descriptions.py::test_argument_help_unchanged_and_invalid_value_still_errors",
+       "tests/test_feature_choice_item_descriptions.py::test_attribute_defaults_copy_and_positional_argument",
+       "tests/test_feature_choice_item_descriptions.py::test_case_sensitivity_controls_key_validation",
+       "tests/test_feature_choice_item_descriptions.py::test_custom_shell_complete_callback_takes_precedence",
+       "tests/test_feature_choice_item_descriptions.py::test_enum_choices_keys_and_help",
+       "tests/test_feature_choice_item_descriptions.py::test_help_extra_order_partial_and_combined_with_default_required",
+       "tests/test_feature_choice_item_descriptions.py::test_help_output_shows_choice_descriptions",
+       "tests/test_feature_choice_item_descriptions.py::test_invalid_key_raises_value_error_first_invalid_reported",
+       "tests/test_feature_choice_item_descriptions.py::test_no_descriptions_when_hidden_or_show_choices_false_or_empty",
+       "tests/test_feature_choice_item_descriptions.py::test_shell_complete_items_carry_help_with_later_key_winning",
+       "tests/test_feature_choice_item_descriptions.py::test_to_info_dict_includes_choice_descriptions",
+       "tests/test_feature_choice_item_descriptions.py::test_zsh_and_fish_completion_include_descriptions"
+      ],
+      "f2p": [
+       "tests/test_feature_choice_item_descriptions.py::test_argument_help_unchanged_and_invalid_value_still_errors",
+       "tests/test_feature_choice_item_descriptions.py::test_attribute_defaults_copy_and_positional_argument",
+       "tests/test_feature_choice_item_descriptions.py::test_case_sensitivity_controls_key_validation",
+       "tests/test_feature_choice_item_descriptions.py::test_custom_shell_complete_callback_takes_precedence",
+       "tests/test_feature_choice_item_descriptions.py::test_enum_choices_keys_and_help",
+       "tests/test_feature_choice_item_descriptions.py::test_help_extra_order_partial_and_combined_with_default_required",
+       "tests/test_feature_choice_item_descriptions.py::test_help_output_shows_choice_descriptions",
+       "tests/test_feature_choice_item_descriptions.py::test_invalid_key_raises_value_error_first_invalid_reported",
+       "tests/test_feature_choice_item_descriptions.py::test_no_descriptions_when_hidden_or_show_choices_false_or_empty",
+       "tests/test_feature_choice_item_descriptions.py::test_shell_complete_items_carry_help_with_later_key_winning",
+       "tests/test_feature_choice_item_descriptions.py::test_to_info_dict_includes_choice_descriptions",
+       "tests/test_feature_choice_item_descriptions.py::test_zsh_and_fish_completion_include_descriptions"
+      ],
+      "passing_at_base": [],
+      "failing_with_patch": [],
+      "regressions": [
+       "tests/test_info_dict.py::test_parameter[Choice ParamType]"
+      ],
+      "ok": false
+     }
+    }
+   ]
+  },
+  {
+   "slug": "command-help-examples",
+   "ok": false,
+   "reason": "repair budget exhausted",
+   "rounds": [
+    {
+     "round": 0,
+     "failure": "Hidden test module violates the test rules:\n- line 238: asserted literal '\\n\\nExamples:\\n  cli sub run-it\\n    Run the sub command.\\n' is not stated in instruction.md\n- line 239: asserted literal 'sub     Sub short help.' is not stated in instruction.md\n- line 246: asserted literal 'Examples:\\n  cli sub --fast\\n    SUBEXAMPLEDESCRIPTION\\n' is not stated in instruction.md\n- line 250: asserted literal 'Examples:\\n  cli nested inner\\n' is not stated in instruction.md\n- line 253: asserted literal 'Examples:\\n  cli nested leaf --deep\\n' is not stated in instruction.md\n- line 270: asserted literal '\\n\\nExamples:\\n  cmd\\n\\n  cmd   --spaced  \\n\\n  cmd plain\\n\\n  cmd dedent\\n\\n  cmd last\\n    Final.\\n' is not stated in instruction.md\n- line 338: asserted literal 'Examples:\\n  tool go\\n    Go now.' is not stated in instruction.md\n- line 343: asserted literal 'Examples:\\n  tool go\\n    Go now.' is not stated in instruction.md",
+     "gate": null
+    },
+    {
+     "round": 1,
+     "failure": "1 feature test(s) FAIL with the reference patch applied: ['tests/test_feature_command_help_examples.py::test_invocation_verbatim_empty_and_entry_spacing']\n\npytest output (patched):\n..................F...                                                   [100%]\n=================================== FAILURES ===================================\n_______________ test_invocation_verbatim_empty_and_entry_spacing _______________\n\n    def test_invocation_verbatim_empty_and_entry_spacing():\n        entries = [\n            \"\",\n            \"  --spaced  \",\n            (\"plain\", \"\"),\n            (\"dedent\", \"\\n\\n      \\n\"),\n            (\"last\", \"Final.\"),\n        ]\n    \n        @click.command(help_examples=entries)\n        def cmd():\n            pass\n    \n        output = _help(cmd, [\"--help\"])\n        lines, idx = _section(output)\n        assert lines[idx - 1] == \"\"\n        # Descriptions that are empty after dedenting produce no lines.\n        expected = _examples_lines(\n            \"cmd\",\n            [\"\", \"  --spaced  \", (\"plain\", \"\"), (\"dedent\", \"\"), (\"last\", \"Final.\")],\n        )\n>       assert lines[idx:] == expected\nE       AssertionError: assert ['Examples:',...d plain', ...] == ['Examples:',...d plain', ...]\nE         \nE         At index 9 diff: '' != '  cmd last'\nE         Left contains one more item: '    Final.'\nE         Use -v to get more diff\n\ntests/test_feature_command_help_examples.py:320: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_command_help_examples.py::test_invocation_verbatim_empty_and_entry_spacing\n1 failed, 21 passed in 0.04s\n",
+     "gate": {
+      "feature_ids": [
+       "tests/test_feature_command_help_examples.py::test_command_help_renders_examples_section",
+       "tests/test_feature_command_help_examples.py::test_description_dedented_wrapped_and_paragraphs_preserved",
+       "tests/test_feature_command_help_examples.py::test_empty_examples_leave_help_output_unchanged",
+       "tests/test_feature_command_help_examples.py::test_get_help_and_format_help_include_examples",
+       "tests/test_feature_command_help_examples.py::test_group_examples_order_and_not_shown_in_parent_listing",
+       "tests/test_feature_command_help_examples.py::test_help_examples_attribute_storage_and_defaults",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[run-'help_examples' must be a sequence of examples, not a string.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value1-help_examples[1] must be a str or a (invocation, description) tuple, got list.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value10-help_examples[0] must contain only strings, got float.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value11-help_examples[1] must be a str or a (invocation, description) tuple, got int.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value2-help_examples[0] must be a str or a (invocation, description) tuple, got NoneType.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value3-help_examples[2] must be a str or a (invocation, description) tuple, got int.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value4-help_examples[0] must be a str or a (invocation, description) tuple, got dict.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value5-help_examples[0] must be a (invocation, description) tuple of length 2, got length 3.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value6-help_examples[1] must be a (invocation, description) tuple of length 2, got length 1.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value7-help_examples[0] must be a (invocation, description) tuple of length 2, got length 0.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value8-help_examples[0] must contain only strings, got NoneType.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value9-help_examples[1] must contain only strings, got int.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_rejected_via_decorators_and_group",
+       "tests/test_feature_command_help_examples.py::test_invocation_verbatim_empty_and_entry_spacing",
+       "tests/test_feature_command_help_examples.py::test_subcommand_examples_with_epilog_and_long_invocation",
+       "tests/test_feature_command_help_examples.py::test_to_info_dict_includes_help_examples"
+      ],
+      "f2p": [
+       "tests/test_feature_command_help_examples.py::test_command_help_renders_examples_section",
+       "tests/test_feature_command_help_examples.py::test_description_dedented_wrapped_and_paragraphs_preserved",
+       "tests/test_feature_command_help_examples.py::test_empty_examples_leave_help_output_unchanged",
+       "tests/test_feature_command_help_examples.py::test_get_help_and_format_help_include_examples",
+       "tests/test_feature_command_help_examples.py::test_group_examples_order_and_not_shown_in_parent_listing",
+       "tests/test_feature_command_help_examples.py::test_help_examples_attribute_storage_and_defaults",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[run-'help_examples' must be a sequence of examples, not a string.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value1-help_examples[1] must be a str or a (invocation, description) tuple, got list.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value10-help_examples[0] must contain only strings, got float.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value11-help_examples[1] must be a str or a (invocation, description) tuple, got int.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value2-help_examples[0] must be a str or a (invocation, description) tuple, got NoneType.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value3-help_examples[2] must be a str or a (invocation, description) tuple, got int.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value4-help_examples[0] must be a str or a (invocation, description) tuple, got dict.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value5-help_examples[0] must be a (invocation, description) tuple of length 2, got length 3.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value6-help_examples[1] must be a (invocation, description) tuple of length 2, got length 1.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value7-help_examples[0] must be a (invocation, description) tuple of length 2, got length 0.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value8-help_examples[0] must contain only strings, got NoneType.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value9-help_examples[1] must contain only strings, got int.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_rejected_via_decorators_and_group",
+       "tests/test_feature_command_help_examples.py::test_subcommand_examples_with_epilog_and_long_invocation",
+       "tests/test_feature_command_help_examples.py::test_to_info_dict_includes_help_examples"
+      ],
+      "passing_at_base": [],
+      "failing_with_patch": [
+       "tests/test_feature_command_help_examples.py::test_invocation_verbatim_empty_and_entry_spacing"
+      ],
+      "regressions": [],
+      "ok": false
+     }
+    },
+    {
+     "round": 2,
+     "failure": "The reference patch breaks 4 existing test(s): ['tests/test_info_dict.py::test_command[Command]', 'tests/test_info_dict.py::test_command[Group]', 'tests/test_info_dict.py::test_command[Nested Group]', 'tests/test_info_dict.py::test_context']\n\npytest output (full suite, patched):\n': None, 'hidden': False, ...}\n\n    @pytest.mark.parametrize(\n        (\"obj\", \"expect\"),\n        [\n            pytest.param(*HELLO_COMMAND, id=\"Command\"),\n            pytest.param(*HELLO_GROUP, id=\"Group\"),\n            pytest.param(\n                click.Group(\n                    \"base\",\n                    [click.Command(\"test\", params=[NAME_ARGUMENT[0]]), HELLO_GROUP[0]],\n                ),\n                {\n                    \"name\": \"base\",\n                    \"params\": [HELP_OPTION[1]],\n                    \"help\": None,\n                    \"epilog\": None,\n                    \"short_help\": None,\n                    \"hidden\": False,\n                    \"deprecated\": False,\n                    \"commands\": {\n                        \"cli\": HELLO_GROUP[1],\n                        \"test\": {\n                            \"name\": \"test\",\n                            \"params\": [NAME_ARGUMENT[1], HELP_OPTION[1]],\n                            \"help\": None,\n                            \"epilog\": None,\n                            \"short_help\": None,\n                            \"hidden\": False,\n                            \"deprecated\": False,\n                        },\n                    },\n                    \"chain\": False,\n                },\n                id=\"Nested Group\",\n            ),\n        ],\n    )\n    def test_command(obj, expect):\n        ctx = click.Context(obj)\n        out = obj.to_info_dict(ctx)\n>       assert out == expect\nE       AssertionError: assert {'deprecated'...les': [], ...} == {'deprecated'...': False, ...}\nE         \nE         Omitting 7 identical items, use -vv to show\nE         Left contains 1 more item:\nE         {'help_examples': []}\nE         Use -v to get more diff\n\ntests/test_info_dict.py:256: AssertionError\n_____________________________ test_command[Group] ______________________________\n\nobj = <Group cli>\nexpect = {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}, 'deprecated': False, 'epilog': None, ...}\n\n    @pytest.mark.parametrize(\n        (\"obj\", \"expect\"),\n        [\n            pytest.param(*HELLO_COMMAND, id=\"Command\"),\n            pytest.param(*HELLO_GROUP, id=\"Group\"),\n            pytest.param(\n                click.Group(\n                    \"base\",\n                    [click.Command(\"test\", params=[NAME_ARGUMENT[0]]), HELLO_GROUP[0]],\n                ),\n                {\n                    \"name\": \"base\",\n                    \"params\": [HELP_OPTION[1]],\n                    \"help\": None,\n                    \"epilog\": None,\n                    \"short_help\": None,\n                    \"hidden\": False,\n                    \"deprecated\": False,\n                    \"commands\": {\n                        \"cli\": HELLO_GROUP[1],\n                        \"test\": {\n                            \"name\": \"test\",\n                            \"params\": [NAME_ARGUMENT[1], HELP_OPTION[1]],\n                            \"help\": None,\n                            \"epilog\": None,\n                            \"short_help\": None,\n                            \"hidden\": False,\n                            \"deprecated\": False,\n                        },\n                    },\n                    \"chain\": False,\n                },\n                id=\"Nested Group\",\n            ),\n        ],\n    )\n    def test_command(obj, expect):\n        ctx = click.Context(obj)\n        out = obj.to_info_dict(ctx)\n>       assert out == expect\nE       AssertionError: assert {'chain': Fal...g': None, ...} == {'chain': Fal...g': None, ...}\nE         \nE         Omitting 8 identical items, use -vv to show\nE         Differing items:\nE         {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'help_examples': [], ...}}} != {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}}\nE         Left contains 1 more item:\nE         {'help_examples': []}\nE         Use -v to get more diff\n\ntests/test_info_dict.py:256: AssertionError\n__________________________ test_command[Nested Group] __________________________\n\nobj = <Group base>\nexpect = {'chain': False, 'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'hel...: {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}, 'deprecated': False, 'epilog': None, ...}\n\n    @pytest.mark.parametrize(\n        (\"obj\", \"expect\"),\n        [\n            pytest.param(*HELLO_COMMAND, id=\"Command\"),\n            pytest.param(*HELLO_GROUP, id=\"Group\"),\n            pytest.param(\n                click.Group(\n                    \"base\",\n                    [click.Command(\"test\", params=[NAME_ARGUMENT[0]]), HELLO_GROUP[0]],\n                ),\n                {\n                    \"name\": \"base\",\n                    \"params\": [HELP_OPTION[1]],\n                    \"help\": None,\n                    \"epilog\": None,\n                    \"short_help\": None,\n                    \"hidden\": False,\n                    \"deprecated\": False,\n                    \"commands\": {\n                        \"cli\": HELLO_GROUP[1],\n                        \"test\": {\n                            \"name\": \"test\",\n                            \"params\": [NAME_ARGUMENT[1], HELP_OPTION[1]],\n                            \"help\": None,\n                            \"epilog\": None,\n                            \"short_help\": None,\n                            \"hidden\": False,\n                            \"deprecated\": False,\n                        },\n                    },\n                    \"chain\": False,\n                },\n                id=\"Nested Group\",\n            ),\n        ],\n    )\n    def test_command(obj, expect):\n        ctx = click.Context(obj)\n        out = obj.to_info_dict(ctx)\n>       assert out == expect\nE       AssertionError: assert {'chain': Fal...g': None, ...} == {'chain': Fal...g': None, ...}\nE         \nE         Omitting 8 identical items, use -vv to show\nE         Differing items:\nE         {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'help_...': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'help_examples': [], ...}}} != {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidde...ated': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}}\nE         Left contains 1 more item:\nE         {'help_examples': []}\nE         Use -v to get more diff\n\ntests/test_info_dict.py:256: AssertionError\n_________________________________ test_context _________________________________\n\n    def test_context():\n        ctx = click.Context(HELLO_COMMAND[0])\n        out = ctx.to_info_dict()\n>       assert out == {\n            \"command\": HELLO_COMMAND[1],\n            \"info_name\": None,\n            \"allow_extra_args\": False,\n            \"allow_interspersed_args\": True,\n            \"ignore_unknown_options\": False,\n            \"auto_envvar_prefix\": None,\n        }\nE       AssertionError: assert {'allow_extra...[], ...}, ...} == {'allow_extra...se, ...}, ...}\nE         \nE         Omitting 5 identical items, use -vv to show\nE         Differing items:\nE         {'command': {'deprecated': False, 'epilog': None, 'help': None, 'help_examples': [], ...}} != {'command': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}\nE         Use -v to get more diff\n\ntests/test_info_dict.py:262: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_info_dict.py::test_command[Command] - AssertionError: asser...\nFAILED tests/test_info_dict.py::test_command[Group] - AssertionError: assert ...\nFAILED tests/test_info_dict.py::test_command[Nested Group] - AssertionError: ...\nFAILED tests/test_info_dict.py::test_context - AssertionError: assert {'allow...\n4 failed, 2452 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.10s\n",
+     "gate": {
+      "feature_ids": [
+       "tests/test_feature_command_help_examples.py::test_command_help_renders_examples_section",
+       "tests/test_feature_command_help_examples.py::test_description_dedented_wrapped_and_paragraphs_preserved",
+       "tests/test_feature_command_help_examples.py::test_empty_examples_leave_help_output_unchanged",
+       "tests/test_feature_command_help_examples.py::test_get_help_and_format_help_include_examples",
+       "tests/test_feature_command_help_examples.py::test_group_examples_order_and_not_shown_in_parent_listing",
+       "tests/test_feature_command_help_examples.py::test_help_examples_attribute_storage_and_defaults",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[run-'help_examples' must be a sequence of examples, not a string.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value1-help_examples[1] must be a str or a (invocation, description) tuple, got list.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value10-help_examples[0] must contain only strings, got float.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value11-help_examples[1] must be a str or a (invocation, description) tuple, got int.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value2-help_examples[0] must be a str or a (invocation, description) tuple, got NoneType.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value3-help_examples[2] must be a str or a (invocation, description) tuple, got int.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value4-help_examples[0] must be a str or a (invocation, description) tuple, got dict.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value5-help_examples[0] must be a (invocation, description) tuple of length 2, got length 3.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value6-help_examples[1] must be a (invocation, description) tuple of length 2, got length 1.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value7-help_examples[0] must be a (invocation, description) tuple of length 2, got length 0.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value8-help_examples[0] must contain only strings, got NoneType.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value9-help_examples[1] must contain only strings, got int.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_rejected_via_decorators_and_group",
+       "tests/test_feature_command_help_examples.py::test_invocation_verbatim_empty_and_entry_spacing",
+       "tests/test_feature_command_help_examples.py::test_subcommand_examples_with_epilog_and_long_invocation",
+       "tests/test_feature_command_help_examples.py::test_to_info_dict_includes_help_examples"
+      ],
+      "f2p": [
+       "tests/test_feature_command_help_examples.py::test_command_help_renders_examples_section",
+       "tests/test_feature_command_help_examples.py::test_description_dedented_wrapped_and_paragraphs_preserved",
+       "tests/test_feature_command_help_examples.py::test_empty_examples_leave_help_output_unchanged",
+       "tests/test_feature_command_help_examples.py::test_get_help_and_format_help_include_examples",
+       "tests/test_feature_command_help_examples.py::test_group_examples_order_and_not_shown_in_parent_listing",
+       "tests/test_feature_command_help_examples.py::test_help_examples_attribute_storage_and_defaults",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[run-'help_examples' must be a sequence of examples, not a string.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value1-help_examples[1] must be a str or a (invocation, description) tuple, got list.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value10-help_examples[0] must contain only strings, got float.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value11-help_examples[1] must be a str or a (invocation, description) tuple, got int.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value2-help_examples[0] must be a str or a (invocation, description) tuple, got NoneType.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value3-help_examples[2] must be a str or a (invocation, description) tuple, got int.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value4-help_examples[0] must be a str or a (invocation, description) tuple, got dict.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value5-help_examples[0] must be a (invocation, description) tuple of length 2, got length 3.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value6-help_examples[1] must be a (invocation, description) tuple of length 2, got length 1.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value7-help_examples[0] must be a (invocation, description) tuple of length 2, got length 0.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value8-help_examples[0] must contain only strings, got NoneType.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value9-help_examples[1] must contain only strings, got int.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_rejected_via_decorators_and_group",
+       "tests/test_feature_command_help_examples.py::test_invocation_verbatim_empty_and_entry_spacing",
+       "tests/test_feature_command_help_examples.py::test_subcommand_examples_with_epilog_and_long_invocation",
+       "tests/test_feature_command_help_examples.py::test_to_info_dict_includes_help_examples"
+      ],
+      "passing_at_base": [],
+      "failing_with_patch": [],
+      "regressions": [
+       "tests/test_info_dict.py::test_command[Command]",
+       "tests/test_info_dict.py::test_command[Group]",
+       "tests/test_info_dict.py::test_command[Nested Group]",
+       "tests/test_info_dict.py::test_context"
+      ],
+      "ok": false
+     }
+    },
+    {
+     "round": 3,
+     "failure": "The reference patch breaks 4 existing test(s): ['tests/test_info_dict.py::test_command[Command]', 'tests/test_info_dict.py::test_command[Group]', 'tests/test_info_dict.py::test_command[Nested Group]', 'tests/test_info_dict.py::test_context']\n\npytest output (full suite, patched):\n': None, 'hidden': False, ...}\n\n    @pytest.mark.parametrize(\n        (\"obj\", \"expect\"),\n        [\n            pytest.param(*HELLO_COMMAND, id=\"Command\"),\n            pytest.param(*HELLO_GROUP, id=\"Group\"),\n            pytest.param(\n                click.Group(\n                    \"base\",\n                    [click.Command(\"test\", params=[NAME_ARGUMENT[0]]), HELLO_GROUP[0]],\n                ),\n                {\n                    \"name\": \"base\",\n                    \"params\": [HELP_OPTION[1]],\n                    \"help\": None,\n                    \"epilog\": None,\n                    \"short_help\": None,\n                    \"hidden\": False,\n                    \"deprecated\": False,\n                    \"commands\": {\n                        \"cli\": HELLO_GROUP[1],\n                        \"test\": {\n                            \"name\": \"test\",\n                            \"params\": [NAME_ARGUMENT[1], HELP_OPTION[1]],\n                            \"help\": None,\n                            \"epilog\": None,\n                            \"short_help\": None,\n                            \"hidden\": False,\n                            \"deprecated\": False,\n                        },\n                    },\n                    \"chain\": False,\n                },\n                id=\"Nested Group\",\n            ),\n        ],\n    )\n    def test_command(obj, expect):\n        ctx = click.Context(obj)\n        out = obj.to_info_dict(ctx)\n>       assert out == expect\nE       AssertionError: assert {'deprecated'...les': [], ...} == {'deprecated'...': False, ...}\nE         \nE         Omitting 7 identical items, use -vv to show\nE         Left contains 1 more item:\nE         {'help_examples': []}\nE         Use -v to get more diff\n\ntests/test_info_dict.py:256: AssertionError\n_____________________________ test_command[Group] ______________________________\n\nobj = <Group cli>\nexpect = {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}, 'deprecated': False, 'epilog': None, ...}\n\n    @pytest.mark.parametrize(\n        (\"obj\", \"expect\"),\n        [\n            pytest.param(*HELLO_COMMAND, id=\"Command\"),\n            pytest.param(*HELLO_GROUP, id=\"Group\"),\n            pytest.param(\n                click.Group(\n                    \"base\",\n                    [click.Command(\"test\", params=[NAME_ARGUMENT[0]]), HELLO_GROUP[0]],\n                ),\n                {\n                    \"name\": \"base\",\n                    \"params\": [HELP_OPTION[1]],\n                    \"help\": None,\n                    \"epilog\": None,\n                    \"short_help\": None,\n                    \"hidden\": False,\n                    \"deprecated\": False,\n                    \"commands\": {\n                        \"cli\": HELLO_GROUP[1],\n                        \"test\": {\n                            \"name\": \"test\",\n                            \"params\": [NAME_ARGUMENT[1], HELP_OPTION[1]],\n                            \"help\": None,\n                            \"epilog\": None,\n                            \"short_help\": None,\n                            \"hidden\": False,\n                            \"deprecated\": False,\n                        },\n                    },\n                    \"chain\": False,\n                },\n                id=\"Nested Group\",\n            ),\n        ],\n    )\n    def test_command(obj, expect):\n        ctx = click.Context(obj)\n        out = obj.to_info_dict(ctx)\n>       assert out == expect\nE       AssertionError: assert {'chain': Fal...g': None, ...} == {'chain': Fal...g': None, ...}\nE         \nE         Omitting 8 identical items, use -vv to show\nE         Differing items:\nE         {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'help_examples': [], ...}}} != {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}}\nE         Left contains 1 more item:\nE         {'help_examples': []}\nE         Use -v to get more diff\n\ntests/test_info_dict.py:256: AssertionError\n__________________________ test_command[Nested Group] __________________________\n\nobj = <Group base>\nexpect = {'chain': False, 'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'hel...: {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}, 'deprecated': False, 'epilog': None, ...}\n\n    @pytest.mark.parametrize(\n        (\"obj\", \"expect\"),\n        [\n            pytest.param(*HELLO_COMMAND, id=\"Command\"),\n            pytest.param(*HELLO_GROUP, id=\"Group\"),\n            pytest.param(\n                click.Group(\n                    \"base\",\n                    [click.Command(\"test\", params=[NAME_ARGUMENT[0]]), HELLO_GROUP[0]],\n                ),\n                {\n                    \"name\": \"base\",\n                    \"params\": [HELP_OPTION[1]],\n                    \"help\": None,\n                    \"epilog\": None,\n                    \"short_help\": None,\n                    \"hidden\": False,\n                    \"deprecated\": False,\n                    \"commands\": {\n                        \"cli\": HELLO_GROUP[1],\n                        \"test\": {\n                            \"name\": \"test\",\n                            \"params\": [NAME_ARGUMENT[1], HELP_OPTION[1]],\n                            \"help\": None,\n                            \"epilog\": None,\n                            \"short_help\": None,\n                            \"hidden\": False,\n                            \"deprecated\": False,\n                        },\n                    },\n                    \"chain\": False,\n                },\n                id=\"Nested Group\",\n            ),\n        ],\n    )\n    def test_command(obj, expect):\n        ctx = click.Context(obj)\n        out = obj.to_info_dict(ctx)\n>       assert out == expect\nE       AssertionError: assert {'chain': Fal...g': None, ...} == {'chain': Fal...g': None, ...}\nE         \nE         Omitting 8 identical items, use -vv to show\nE         Differing items:\nE         {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'help_...': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'help_examples': [], ...}}} != {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidde...ated': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}}\nE         Left contains 1 more item:\nE         {'help_examples': []}\nE         Use -v to get more diff\n\ntests/test_info_dict.py:256: AssertionError\n_________________________________ test_context _________________________________\n\n    def test_context():\n        ctx = click.Context(HELLO_COMMAND[0])\n        out = ctx.to_info_dict()\n>       assert out == {\n            \"command\": HELLO_COMMAND[1],\n            \"info_name\": None,\n            \"allow_extra_args\": False,\n            \"allow_interspersed_args\": True,\n            \"ignore_unknown_options\": False,\n            \"auto_envvar_prefix\": None,\n        }\nE       AssertionError: assert {'allow_extra...[], ...}, ...} == {'allow_extra...se, ...}, ...}\nE         \nE         Omitting 5 identical items, use -vv to show\nE         Differing items:\nE         {'command': {'deprecated': False, 'epilog': None, 'help': None, 'help_examples': [], ...}} != {'command': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}\nE         Use -v to get more diff\n\ntests/test_info_dict.py:262: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_info_dict.py::test_command[Command] - AssertionError: asser...\nFAILED tests/test_info_dict.py::test_command[Group] - AssertionError: assert ...\nFAILED tests/test_info_dict.py::test_command[Nested Group] - AssertionError: ...\nFAILED tests/test_info_dict.py::test_context - AssertionError: assert {'allow...\n4 failed, 2452 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.10s\n",
+     "gate": {
+      "feature_ids": [
+       "tests/test_feature_command_help_examples.py::test_command_help_renders_examples_section",
+       "tests/test_feature_command_help_examples.py::test_description_dedented_wrapped_and_paragraphs_preserved",
+       "tests/test_feature_command_help_examples.py::test_empty_examples_leave_help_output_unchanged",
+       "tests/test_feature_command_help_examples.py::test_get_help_and_format_help_include_examples",
+       "tests/test_feature_command_help_examples.py::test_group_examples_order_and_not_shown_in_parent_listing",
+       "tests/test_feature_command_help_examples.py::test_help_examples_attribute_storage_and_defaults",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[run-'help_examples' must be a sequence of examples, not a string.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value1-help_examples[1] must be a str or a (invocation, description) tuple, got list.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value10-help_examples[0] must contain only strings, got float.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value11-help_examples[1] must be a str or a (invocation, description) tuple, got int.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value2-help_examples[0] must be a str or a (invocation, description) tuple, got NoneType.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value3-help_examples[2] must be a str or a (invocation, description) tuple, got int.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value4-help_examples[0] must be a str or a (invocation, description) tuple, got dict.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value5-help_examples[0] must be a (invocation, description) tuple of length 2, got length 3.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value6-help_examples[1] must be a (invocation, description) tuple of length 2, got length 1.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value7-help_examples[0] must be a (invocation, description) tuple of length 2, got length 0.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value8-help_examples[0] must contain only strings, got NoneType.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value9-help_examples[1] must contain only strings, got int.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_rejected_via_decorators_and_group",
+       "tests/test_feature_command_help_examples.py::test_invocation_verbatim_empty_and_entry_spacing",
+       "tests/test_feature_command_help_examples.py::test_subcommand_examples_with_epilog_and_long_invocation",
+       "tests/test_feature_command_help_examples.py::test_to_info_dict_includes_help_examples"
+      ],
+      "f2p": [
+       "tests/test_feature_command_help_examples.py::test_command_help_renders_examples_section",
+       "tests/test_feature_command_help_examples.py::test_description_dedented_wrapped_and_paragraphs_preserved",
+       "tests/test_feature_command_help_examples.py::test_empty_examples_leave_help_output_unchanged",
+       "tests/test_feature_command_help_examples.py::test_get_help_and_format_help_include_examples",
+       "tests/test_feature_command_help_examples.py::test_group_examples_order_and_not_shown_in_parent_listing",
+       "tests/test_feature_command_help_examples.py::test_help_examples_attribute_storage_and_defaults",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[run-'help_examples' must be a sequence of examples, not a string.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value1-help_examples[1] must be a str or a (invocation, description) tuple, got list.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value10-help_examples[0] must contain only strings, got float.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value11-help_examples[1] must be a str or a (invocation, description) tuple, got int.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value2-help_examples[0] must be a str or a (invocation, description) tuple, got NoneType.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value3-help_examples[2] must be a str or a (invocation, description) tuple, got int.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value4-help_examples[0] must be a str or a (invocation, description) tuple, got dict.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value5-help_examples[0] must be a (invocation, description) tuple of length 2, got length 3.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value6-help_examples[1] must be a (invocation, description) tuple of length 2, got length 1.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value7-help_examples[0] must be a (invocation, description) tuple of length 2, got length 0.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value8-help_examples[0] must contain only strings, got NoneType.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_raise_type_error[value9-help_examples[1] must contain only strings, got int.]",
+       "tests/test_feature_command_help_examples.py::test_invalid_help_examples_rejected_via_decorators_and_group",
+       "tests/test_feature_command_help_examples.py::test_invocation_verbatim_empty_and_entry_spacing",
+       "tests/test_feature_command_help_examples.py::test_subcommand_examples_with_epilog_and_long_invocation",
+       "tests/test_feature_command_help_examples.py::test_to_info_dict_includes_help_examples"
+      ],
+      "passing_at_base": [],
+      "failing_with_patch": [],
+      "regressions": [
+       "tests/test_info_dict.py::test_command[Command]",
+       "tests/test_info_dict.py::test_command[Group]",
+       "tests/test_info_dict.py::test_command[Nested Group]",
+       "tests/test_info_dict.py::test_context"
+      ],
+      "ok": false
+     }
+    }
+   ]
+  },
+  {
+   "slug": "envvar-value-separator-setting",
+   "ok": true,
+   "layout_problems": [],
+   "task_dir": ".work/staging_tasks/envvar-value-separator-setting",
+   "rounds": [
+    {
+     "round": 0,
+     "failure": "Hidden test module violates the test rules:\n- line 90: asserted literal \"Error: Invalid value for '--point': Takes 2 values but 1 was given.\" is not stated in instruction.md\n- line 266: asserted literal 'verbose=True' is not stated in instruction.md\n- line 267: asserted literal 'src=True' is not stated in instruction.md\n- line 275: asserted literal 'host=()' is not stated in instruction.md\n- line 276: asserted literal 'src=False' is not stated in instruction.md\n- line 235: asserted literal '/x,/y' is not stated in instruction.md\n- line 238: asserted literal 'a b,c' is not stated in instruction.md",
+     "gate": null
+    },
+    {
+     "round": 1,
+     "failure": null,
+     "gate": {
+      "feature_ids": [
+       "tests/test_feature_envvar_value_separator_setting.py::test_chained_group_auto_envvar_and_child_override",
+       "tests/test_feature_envvar_value_separator_setting.py::test_comma_separated_multiple_option_drops_empty_items",
+       "tests/test_feature_envvar_value_separator_setting.py::test_context_attribute_default_inheritance_and_invoke",
+       "tests/test_feature_envvar_value_separator_setting.py::test_empty_separator_raises_value_error",
+       "tests/test_feature_envvar_value_separator_setting.py::test_group_inheritance_with_nargs_two",
+       "tests/test_feature_envvar_value_separator_setting.py::test_items_not_stripped_and_separator_is_literal",
+       "tests/test_feature_envvar_value_separator_setting.py::test_multiple_with_nargs_groups_and_discards_incomplete",
+       "tests/test_feature_envvar_value_separator_setting.py::test_no_items_after_splitting",
+       "tests/test_feature_envvar_value_separator_setting.py::test_separator_overrides_path_and_custom_type_splitting",
+       "tests/test_feature_envvar_value_separator_setting.py::test_split_envvar_value_uses_active_context",
+       "tests/test_feature_envvar_value_separator_setting.py::test_unaffected_behaviours_and_parameter_source"
+      ],
+      "f2p": [
+       "tests/test_feature_envvar_value_separator_setting.py::test_chained_group_auto_envvar_and_child_override",
+       "tests/test_feature_envvar_value_separator_setting.py::test_comma_separated_multiple_option_drops_empty_items",
+       "tests/test_feature_envvar_value_separator_setting.py::test_context_attribute_default_inheritance_and_invoke",
+       "tests/test_feature_envvar_value_separator_setting.py::test_empty_separator_raises_value_error",
+       "tests/test_feature_envvar_value_separator_setting.py::test_group_inheritance_with_nargs_two",
+       "tests/test_feature_envvar_value_separator_setting.py::test_items_not_stripped_and_separator_is_literal",
+       "tests/test_feature_envvar_value_separator_setting.py::test_multiple_with_nargs_groups_and_discards_incomplete",
+       "tests/test_feature_envvar_value_separator_setting.py::test_no_items_after_splitting",
+       "tests/test_feature_envvar_value_separator_setting.py::test_separator_overrides_path_and_custom_type_splitting",
+       "tests/test_feature_envvar_value_separator_setting.py::test_split_envvar_value_uses_active_context",
+       "tests/test_feature_envvar_value_separator_setting.py::test_unaffected_behaviours_and_parameter_source"
+      ],
+      "passing_at_base": [],
+      "failing_with_patch": [],
+      "regressions": [],
+      "ok": true,
+      "p2p_count": 2434
+     }
+    }
+   ],
+   "repairs": 1,
+   "f2p": 11,
+   "category": "context-config",
+   "primary_file": "src/click/core.py"
+  },
+  {
+   "slug": "path-resolve-mode",
+   "ok": false,
+   "reason": "repair budget exhausted",
+   "rounds": [
+    {
+     "round": 0,
+     "failure": "7 feature test(s) FAIL with the reference patch applied: ['tests/test_feature_path_resolve_mode.py::test_absolute_mode_makes_absolute_and_keeps_symlinks', 'tests/test_feature_path_resolve_mode.py::test_dash_is_never_resolved', 'tests/test_feature_path_resolve_mode.py::test_default_and_none_mode_do_not_resolve', 'tests/test_feature_path_resolve_mode.py::test_error_message_shows_original_value', 'tests/test_feature_path_resolve_mode.py::test_real_mode_resolves_symlinks', 'tests/test_feature_path_resolve_mode.py::test_resolution_before_checks_and_path_type_and_input_types', 'tests/test_feature_path_resolve_mode.py::test_resolve_path_is_deprecated_and_maps_to_modes']\n\npytest output (patched):\nversionchanged:: 8.0\n            Added the ``temp_dir`` parameter.\n        \"\"\"\n        import warnings\n    \n>       warnings.warn(\n            \"'isolated_filesystem' is deprecated and will be removed in Click\"\n            \" 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path'\"\n            \" fixture with absolute paths instead.\",\n            DeprecationWarning,\n            stacklevel=3,\n        )\nE       DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n\nsrc/click/testing.py:773: DeprecationWarning\n___________________ test_error_message_shows_original_value ____________________\n\n    def test_error_message_shows_original_value():\n        runner = CliRunner()\n>       with runner.isolated_filesystem():\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_feature_path_resolve_mode.py:129: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/usr/local/lib/python3.12/contextlib.py:137: in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <click.testing.CliRunner object at 0xede1f7d60aa0>, temp_dir = None\n\n    @contextlib.contextmanager\n    def isolated_filesystem(\n        self, temp_dir: str | os.PathLike[str] | None = None\n    ) -> cabc.Generator[str]:\n        \"\"\"A context manager that creates a temporary directory and\n        changes the current working directory to it. This isolates tests\n        that affect the contents of the CWD to prevent them from\n        interfering with each other.\n    \n        .. warning::\n            This helper predates Python 3 and modern pytest, and is not thread-safe: it\n            relies on :func:`os.chdir`, which mutates process-global state, and\n            :meth:`invoke` swaps the process-global standard streams too. Parallelize\n            tests with processes (``pytest-xdist``), not threads. Locking the runner was\n            declined: a lock leaves the global-state mutation in place, and serializing\n            thread-unsafe tests is the job of the test framework. A ``set_filesystem()``\n            API was declined as unneeded: pytest's ``tmp_path`` and\n            ``monkeypatch.chdir()`` cover that case.\n    \n        :param temp_dir: Create the temporary directory under this\n            directory. If given, the created directory is not removed\n            when exiting.\n    \n        .. deprecated:: 8.5.0\n            Will be removed in Click 9.0. Use\n            :class:`tempfile.TemporaryDirectory` or pytest's\n            ``tmp_path`` fixture with absolute paths instead.\n    \n        .. versionchanged:: 8.0\n            Added the ``temp_dir`` parameter.\n        \"\"\"\n        import warnings\n    \n>       warnings.warn(\n            \"'isolated_filesystem' is deprecated and will be removed in Click\"\n            \" 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path'\"\n            \" fixture with absolute paths instead.\",\n            DeprecationWarning,\n            stacklevel=3,\n        )\nE       DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n\nsrc/click/testing.py:773: DeprecationWarning\n______________ test_resolve_path_is_deprecated_and_maps_to_modes _______________\n\n    def test_resolve_path_is_deprecated_and_maps_to_modes():\n        with pytest.warns(DeprecationWarning) as rec:\n            t_true = click.Path(resolve_path=True)\n        assert any(str(w.message) == DEPRECATION_MSG for w in rec)\n        assert t_true.path_resolve_mode == \"real\"\n        assert t_true.resolve_path is True\n    \n        with pytest.warns(DeprecationWarning) as rec:\n            t_false = click.Path(resolve_path=False)\n        assert any(str(w.message) == DEPRECATION_MSG for w in rec)\n        assert t_false.path_resolve_mode is None\n        assert t_false.resolve_path is False\n    \n        # Explicit None mode is not a conflict.\n        with pytest.warns(DeprecationWarning):\n            t_none = click.Path(resolve_path=True, path_resolve_mode=None)\n        assert t_none.path_resolve_mode == \"real\"\n    \n        # Reading attributes and constructing without resolve_path emits no warning.\n        with warnings.catch_warnings(record=True) as caught:\n            warnings.simplefilter(\"always\")\n            assert t_true.resolve_path is True\n            click.Path(path_resolve_mode=\"absolute\")\n            click.Path()\n        assert caught == []\n    \n        runner = CliRunner()\n>       with runner.isolated_filesystem():\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_feature_path_resolve_mode.py:177: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/usr/local/lib/python3.12/contextlib.py:137: in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <click.testing.CliRunner object at 0xede1f7d6e540>, temp_dir = None\n\n    @contextlib.contextmanager\n    def isolated_filesystem(\n        self, temp_dir: str | os.PathLike[str] | None = None\n    ) -> cabc.Generator[str]:\n        \"\"\"A context manager that creates a temporary directory and\n        changes the current working directory to it. This isolates tests\n        that affect the contents of the CWD to prevent them from\n        interfering with each other.\n    \n        .. warning::\n            This helper predates Python 3 and modern pytest, and is not thread-safe: it\n            relies on :func:`os.chdir`, which mutates process-global state, and\n            :meth:`invoke` swaps the process-global standard streams too. Parallelize\n            tests with processes (``pytest-xdist``), not threads. Locking the runner was\n            declined: a lock leaves the global-state mutation in place, and serializing\n            thread-unsafe tests is the job of the test framework. A ``set_filesystem()``\n            API was declined as unneeded: pytest's ``tmp_path`` and\n            ``monkeypatch.chdir()`` cover that case.\n    \n        :param temp_dir: Create the temporary directory under this\n            directory. If given, the created directory is not removed\n            when exiting.\n    \n        .. deprecated:: 8.5.0\n            Will be removed in Click 9.0. Use\n            :class:`tempfile.TemporaryDirectory` or pytest's\n            ``tmp_path`` fixture with absolute paths instead.\n    \n        .. versionchanged:: 8.0\n            Added the ``temp_dir`` parameter.\n        \"\"\"\n        import warnings\n    \n>       warnings.warn(\n            \"'isolated_filesystem' is deprecated and will be removed in Click\"\n            \" 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path'\"\n            \" fixture with absolute paths instead.\",\n            DeprecationWarning,\n            stacklevel=3,\n        )\nE       DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.\n\nsrc/click/testing.py:773: DeprecationWarning\n=========================== short test summary info ============================\nFAILED tests/test_feature_path_resolve_mode.py::test_absolute_mode_makes_absolute_and_keeps_symlinks\nFAILED tests/test_feature_path_resolve_mode.py::test_real_mode_resolves_symlinks\nFAILED tests/test_feature_path_resolve_mode.py::test_default_and_none_mode_do_not_resolve\nFAILED tests/test_feature_path_resolve_mode.py::test_dash_is_never_resolved\nFAILED tests/test_feature_path_resolve_mode.py::test_resolution_before_checks_and_path_type_and_input_types\nFAILED tests/test_feature_path_resolve_mode.py::test_error_message_shows_original_value\nFAILED tests/test_feature_path_resolve_mode.py::test_resolve_path_is_deprecated_and_maps_to_modes\n7 failed, 12 passed in 0.07s\n",
+     "gate": {
+      "feature_ids": [
+       "tests/test_feature_path_resolve_mode.py::test_absolute_mode_makes_absolute_and_keeps_symlinks",
+       "tests/test_feature_path_resolve_mode.py::test_conflict_check_precedes_mode_validation",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[False-absolute]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[False-real]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[True-absolute]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[True-real]",
+       "tests/test_feature_path_resolve_mode.py::test_dash_is_never_resolved",
+       "tests/test_feature_path_resolve_mode.py::test_default_and_none_mode_do_not_resolve",
+       "tests/test_feature_path_resolve_mode.py::test_error_message_shows_original_value",
+       "tests/test_feature_path_resolve_mode.py::test_real_mode_resolves_symlinks",
+       "tests/test_feature_path_resolve_mode.py::test_resolution_before_checks_and_path_type_and_input_types",
+       "tests/test_feature_path_resolve_mode.py::test_resolve_path_is_deprecated_and_maps_to_modes",
+       "tests/test_feature_path_resolve_mode.py::test_to_info_dict_includes_new_keys",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[1]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[ABSOLUTE]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[Real]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[True]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[abs]"
+      ],
+      "f2p": [
+       "tests/test_feature_path_resolve_mode.py::test_conflict_check_precedes_mode_validation",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[False-absolute]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[False-real]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[True-absolute]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[True-real]",
+       "tests/test_feature_path_resolve_mode.py::test_to_info_dict_includes_new_keys",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[1]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[ABSOLUTE]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[Real]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[True]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[abs]"
+      ],
+      "passing_at_base": [],
+      "failing_with_patch": [
+       "tests/test_feature_path_resolve_mode.py::test_absolute_mode_makes_absolute_and_keeps_symlinks",
+       "tests/test_feature_path_resolve_mode.py::test_dash_is_never_resolved",
+       "tests/test_feature_path_resolve_mode.py::test_default_and_none_mode_do_not_resolve",
+       "tests/test_feature_path_resolve_mode.py::test_error_message_shows_original_value",
+       "tests/test_feature_path_resolve_mode.py::test_real_mode_resolves_symlinks",
+       "tests/test_feature_path_resolve_mode.py::test_resolution_before_checks_and_path_type_and_input_types",
+       "tests/test_feature_path_resolve_mode.py::test_resolve_path_is_deprecated_and_maps_to_modes"
+      ],
+      "regressions": [],
+      "ok": false
+     }
+    },
+    {
+     "round": 1,
+     "failure": "The reference patch breaks 2 existing test(s): ['tests/test_info_dict.py::test_parameter[Path ParamType]', 'tests/test_types/test_Path.py::test_path_resolve_symlink']\n\npytest output (full suite, patched):\n....... [ 98%]\n..............................                                           [100%]\n=================================== FAILURES ===================================\n________________________ test_parameter[Path ParamType] ________________________\n\nobj = <click.types.Path object at 0xe3dbb4354a40>\nexpect = {'allow_dash': False, 'dir_okay': True, 'exists': False, 'file_okay': True, ...}\n\n    @pytest.mark.parametrize(\n        (\"obj\", \"expect\"),\n        [\n            pytest.param(\n                click.types.FuncParamType(range),\n                {\"param_type\": \"Func\", \"name\": \"range\", \"func\": range},\n                id=\"Func ParamType\",\n            ),\n            pytest.param(\n                click.UNPROCESSED,\n                {\"param_type\": \"Unprocessed\", \"name\": \"text\"},\n                id=\"UNPROCESSED ParamType\",\n            ),\n            pytest.param(*STRING_PARAM_TYPE, id=\"STRING ParamType\"),\n            pytest.param(\n                click.Choice((\"a\", \"b\")),\n                {\n                    \"param_type\": \"Choice\",\n                    \"name\": \"choice\",\n                    \"choices\": (\"a\", \"b\"),\n                    \"case_sensitive\": True,\n                },\n                id=\"Choice ParamType\",\n            ),\n            pytest.param(\n                click.DateTime([\"%Y-%m-%d\"]),\n                {\"param_type\": \"DateTime\", \"name\": \"datetime\", \"formats\": [\"%Y-%m-%d\"]},\n                id=\"DateTime ParamType\",\n            ),\n            pytest.param(*INT_PARAM_TYPE, id=\"INT ParamType\"),\n            pytest.param(\n                click.IntRange(0, 10, clamp=True),\n                {\n                    \"param_type\": \"IntRange\",\n                    \"name\": \"integer range\",\n                    \"min\": 0,\n                    \"max\": 10,\n                    \"min_open\": False,\n                    \"max_open\": False,\n                    \"clamp\": True,\n                },\n                id=\"IntRange ParamType\",\n            ),\n            pytest.param(\n                click.FLOAT, {\"param_type\": \"Float\", \"name\": \"float\"}, id=\"FLOAT ParamType\"\n            ),\n            pytest.param(\n                click.FloatRange(-0.5, 0.5),\n                {\n                    \"param_type\": \"FloatRange\",\n                    \"name\": \"float range\",\n                    \"min\": -0.5,\n                    \"max\": 0.5,\n                    \"min_open\": False,\n                    \"max_open\": False,\n                    \"clamp\": False,\n                },\n                id=\"FloatRange ParamType\",\n            ),\n            pytest.param(*BOOL_PARAM_TYPE, id=\"Bool ParamType\"),\n            pytest.param(\n                click.UUID, {\"param_type\": \"UUID\", \"name\": \"uuid\"}, id=\"UUID ParamType\"\n            ),\n            pytest.param(\n                click.File(),\n                {\"param_type\": \"File\", \"name\": \"filename\", \"mode\": \"r\", \"encoding\": None},\n                id=\"File ParamType\",\n            ),\n            pytest.param(\n                click.Path(),\n                {\n                    \"param_type\": \"Path\",\n                    \"name\": \"path\",\n                    \"exists\": False,\n                    \"file_okay\": True,\n                    \"dir_okay\": True,\n                    \"writable\": False,\n                    \"readable\": True,\n                    \"allow_dash\": False,\n                },\n                id=\"Path ParamType\",\n            ),\n            pytest.param(\n                click.Tuple((click.STRING, click.INT)),\n                {\n                    \"param_type\": \"Tuple\",\n                    \"name\": \"<text integer>\",\n                    \"types\": [STRING_PARAM_TYPE[1], INT_PARAM_TYPE[1]],\n                },\n                id=\"Tuple ParamType\",\n            ),\n            pytest.param(*NUMBER_OPTION, id=\"Option\"),\n            pytest.param(\n                click.Option([\"--cache/--no-cache\", \"-c/-u\"]),\n                {\n                    \"name\": \"cache\",\n                    \"param_type_name\": \"option\",\n                    \"opts\": [\"--cache\", \"-c\"],\n                    \"secondary_opts\": [\"--no-cache\", \"-u\"],\n                    \"type\": BOOL_PARAM_TYPE[1],\n                    \"required\": False,\n                    \"nargs\": 1,\n                    \"multiple\": False,\n                    \"default\": False,\n                    \"envvar\": None,\n                    \"help\": None,\n                    \"prompt\": None,\n                    \"is_flag\": True,\n                    \"flag_value\": True,\n                    \"count\": False,\n                    \"hidden\": False,\n                },\n                id=\"Flag Option\",\n            ),\n            pytest.param(*NAME_ARGUMENT, id=\"Argument\"),\n        ],\n    )\n    def test_parameter(obj, expect):\n        out = obj.to_info_dict()\n>       assert out == expect\nE       AssertionError: assert {'allow_dash'...y': True, ...} == {'allow_dash'...y': True, ...}\nE         \nE         Omitting 8 identical items, use -vv to show\nE         Left contains 2 more items:\nE         {'path_resolve_mode': None, 'resolve_path': False}\nE         Use -v to get more diff\n\ntests/test_info_dict.py:214: AssertionError\n__________________________ test_path_resolve_symlink ___________________________\n\ntmp_path = PosixPath('/tmp/pytest-of-nobody/pytest-0/test_path_resolve_symlink0')\nrunner = <click.testing.CliRunner object at 0xe3dbaead1c40>\n\n    @pytest.mark.skipif(\n        not _symlinks_supported(), reason=\"The current OS or FS doesn't support symlinks.\"\n    )\n    def test_path_resolve_symlink(tmp_path, runner):\n        test_file = tmp_path / \"file\"\n        test_file_str = os.fspath(test_file)\n        test_file.write_text(\"\")\n    \n>       path_type = click.Path(resolve_path=True)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_types/test_Path.py:58: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <click.types.Path object at 0xe3dbaead1cd0>, exists = False\nfile_okay = True, dir_okay = True, writable = False, readable = True\nresolve_path = True, allow_dash = False, path_type = None, executable = False\npath_resolve_mode = None\n\n    def __init__(\n        self,\n        exists: bool = False,\n        file_okay: bool = True,\n        dir_okay: bool = True,\n        writable: bool = False,\n        readable: bool = True,\n        resolve_path: bool = _RESOLVE_PATH_UNSET,\n        allow_dash: bool = False,\n        path_type: type[_PathT_co] | None = None,\n        executable: bool = False,\n        path_resolve_mode: t.Literal[\"absolute\", \"real\"] | None = None,\n    ) -> None:\n        resolve_path_passed = resolve_path is not _RESOLVE_PATH_UNSET\n    \n        if resolve_path_passed and path_resolve_mode is not None:\n            raise TypeError(\n                \"'resolve_path' and 'path_resolve_mode' cannot be used together.\"\n            )\n    \n        if not any(\n            path_resolve_mode is mode or (\n                isinstance(path_resolve_mode, str) and path_resolve_mode == mode\n            )\n            for mode in _PATH_RESOLVE_MODES\n        ):\n            raise ValueError(\n                f\"Invalid path_resolve_mode {path_resolve_mode!r}; expected\"\n                \" None, 'absolute', or 'real'.\"\n            )\n    \n        if resolve_path_passed:\n            import warnings\n    \n>           warnings.warn(\n                \"The 'resolve_path' parameter is deprecated and will be removed\"\n                \" in Click 9.0. Use 'path_resolve_mode' instead.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\nE           DeprecationWarning: The 'resolve_path' parameter is deprecated and will be removed in Click 9.0. Use 'path_resolve_mode' instead.\n\nsrc/click/types.py:1160: DeprecationWarning\n=========================== short test summary info ============================\nFAILED tests/test_info_dict.py::test_parameter[Path ParamType] - AssertionErr...\nFAILED tests/test_types/test_Path.py::test_path_resolve_symlink - Deprecation...\n2 failed, 2451 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.13s\n",
+     "gate": {
+      "feature_ids": [
+       "tests/test_feature_path_resolve_mode.py::test_absolute_mode_makes_absolute_and_keeps_symlinks",
+       "tests/test_feature_path_resolve_mode.py::test_conflict_check_precedes_mode_validation",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[False-absolute]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[False-real]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[True-absolute]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[True-real]",
+       "tests/test_feature_path_resolve_mode.py::test_dash_is_never_resolved",
+       "tests/test_feature_path_resolve_mode.py::test_default_and_none_mode_do_not_resolve",
+       "tests/test_feature_path_resolve_mode.py::test_error_message_shows_original_value",
+       "tests/test_feature_path_resolve_mode.py::test_real_mode_resolves_symlinks",
+       "tests/test_feature_path_resolve_mode.py::test_resolution_before_checks_and_path_type_and_input_types",
+       "tests/test_feature_path_resolve_mode.py::test_resolve_path_is_deprecated_and_maps_to_modes",
+       "tests/test_feature_path_resolve_mode.py::test_to_info_dict_includes_new_keys",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[1]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[ABSOLUTE]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[Real]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[True]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[abs]"
+      ],
+      "f2p": [
+       "tests/test_feature_path_resolve_mode.py::test_absolute_mode_makes_absolute_and_keeps_symlinks",
+       "tests/test_feature_path_resolve_mode.py::test_conflict_check_precedes_mode_validation",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[False-absolute]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[False-real]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[True-absolute]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[True-real]",
+       "tests/test_feature_path_resolve_mode.py::test_dash_is_never_resolved",
+       "tests/test_feature_path_resolve_mode.py::test_default_and_none_mode_do_not_resolve",
+       "tests/test_feature_path_resolve_mode.py::test_error_message_shows_original_value",
+       "tests/test_feature_path_resolve_mode.py::test_real_mode_resolves_symlinks",
+       "tests/test_feature_path_resolve_mode.py::test_resolution_before_checks_and_path_type_and_input_types",
+       "tests/test_feature_path_resolve_mode.py::test_resolve_path_is_deprecated_and_maps_to_modes",
+       "tests/test_feature_path_resolve_mode.py::test_to_info_dict_includes_new_keys",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[1]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[ABSOLUTE]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[Real]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[True]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[abs]"
+      ],
+      "passing_at_base": [],
+      "failing_with_patch": [],
+      "regressions": [
+       "tests/test_info_dict.py::test_parameter[Path ParamType]",
+       "tests/test_types/test_Path.py::test_path_resolve_symlink"
+      ],
+      "ok": false
+     }
+    },
+    {
+     "round": 2,
+     "failure": "The reference patch breaks 2 existing test(s): ['tests/test_info_dict.py::test_parameter[Path ParamType]', 'tests/test_types/test_Path.py::test_path_resolve_symlink']\n\npytest output (full suite, patched):\n....... [ 98%]\n..............................                                           [100%]\n=================================== FAILURES ===================================\n________________________ test_parameter[Path ParamType] ________________________\n\nobj = <click.types.Path object at 0xf74334410b00>\nexpect = {'allow_dash': False, 'dir_okay': True, 'exists': False, 'file_okay': True, ...}\n\n    @pytest.mark.parametrize(\n        (\"obj\", \"expect\"),\n        [\n            pytest.param(\n                click.types.FuncParamType(range),\n                {\"param_type\": \"Func\", \"name\": \"range\", \"func\": range},\n                id=\"Func ParamType\",\n            ),\n            pytest.param(\n                click.UNPROCESSED,\n                {\"param_type\": \"Unprocessed\", \"name\": \"text\"},\n                id=\"UNPROCESSED ParamType\",\n            ),\n            pytest.param(*STRING_PARAM_TYPE, id=\"STRING ParamType\"),\n            pytest.param(\n                click.Choice((\"a\", \"b\")),\n                {\n                    \"param_type\": \"Choice\",\n                    \"name\": \"choice\",\n                    \"choices\": (\"a\", \"b\"),\n                    \"case_sensitive\": True,\n                },\n                id=\"Choice ParamType\",\n            ),\n            pytest.param(\n                click.DateTime([\"%Y-%m-%d\"]),\n                {\"param_type\": \"DateTime\", \"name\": \"datetime\", \"formats\": [\"%Y-%m-%d\"]},\n                id=\"DateTime ParamType\",\n            ),\n            pytest.param(*INT_PARAM_TYPE, id=\"INT ParamType\"),\n            pytest.param(\n                click.IntRange(0, 10, clamp=True),\n                {\n                    \"param_type\": \"IntRange\",\n                    \"name\": \"integer range\",\n                    \"min\": 0,\n                    \"max\": 10,\n                    \"min_open\": False,\n                    \"max_open\": False,\n                    \"clamp\": True,\n                },\n                id=\"IntRange ParamType\",\n            ),\n            pytest.param(\n                click.FLOAT, {\"param_type\": \"Float\", \"name\": \"float\"}, id=\"FLOAT ParamType\"\n            ),\n            pytest.param(\n                click.FloatRange(-0.5, 0.5),\n                {\n                    \"param_type\": \"FloatRange\",\n                    \"name\": \"float range\",\n                    \"min\": -0.5,\n                    \"max\": 0.5,\n                    \"min_open\": False,\n                    \"max_open\": False,\n                    \"clamp\": False,\n                },\n                id=\"FloatRange ParamType\",\n            ),\n            pytest.param(*BOOL_PARAM_TYPE, id=\"Bool ParamType\"),\n            pytest.param(\n                click.UUID, {\"param_type\": \"UUID\", \"name\": \"uuid\"}, id=\"UUID ParamType\"\n            ),\n            pytest.param(\n                click.File(),\n                {\"param_type\": \"File\", \"name\": \"filename\", \"mode\": \"r\", \"encoding\": None},\n                id=\"File ParamType\",\n            ),\n            pytest.param(\n                click.Path(),\n                {\n                    \"param_type\": \"Path\",\n                    \"name\": \"path\",\n                    \"exists\": False,\n                    \"file_okay\": True,\n                    \"dir_okay\": True,\n                    \"writable\": False,\n                    \"readable\": True,\n                    \"allow_dash\": False,\n                },\n                id=\"Path ParamType\",\n            ),\n            pytest.param(\n                click.Tuple((click.STRING, click.INT)),\n                {\n                    \"param_type\": \"Tuple\",\n                    \"name\": \"<text integer>\",\n                    \"types\": [STRING_PARAM_TYPE[1], INT_PARAM_TYPE[1]],\n                },\n                id=\"Tuple ParamType\",\n            ),\n            pytest.param(*NUMBER_OPTION, id=\"Option\"),\n            pytest.param(\n                click.Option([\"--cache/--no-cache\", \"-c/-u\"]),\n                {\n                    \"name\": \"cache\",\n                    \"param_type_name\": \"option\",\n                    \"opts\": [\"--cache\", \"-c\"],\n                    \"secondary_opts\": [\"--no-cache\", \"-u\"],\n                    \"type\": BOOL_PARAM_TYPE[1],\n                    \"required\": False,\n                    \"nargs\": 1,\n                    \"multiple\": False,\n                    \"default\": False,\n                    \"envvar\": None,\n                    \"help\": None,\n                    \"prompt\": None,\n                    \"is_flag\": True,\n                    \"flag_value\": True,\n                    \"count\": False,\n                    \"hidden\": False,\n                },\n                id=\"Flag Option\",\n            ),\n            pytest.param(*NAME_ARGUMENT, id=\"Argument\"),\n        ],\n    )\n    def test_parameter(obj, expect):\n        out = obj.to_info_dict()\n>       assert out == expect\nE       AssertionError: assert {'allow_dash'...y': True, ...} == {'allow_dash'...y': True, ...}\nE         \nE         Omitting 8 identical items, use -vv to show\nE         Left contains 2 more items:\nE         {'path_resolve_mode': None, 'resolve_path': False}\nE         Use -v to get more diff\n\ntests/test_info_dict.py:214: AssertionError\n__________________________ test_path_resolve_symlink ___________________________\n\ntmp_path = PosixPath('/tmp/pytest-of-nobody/pytest-0/test_path_resolve_symlink0')\nrunner = <click.testing.CliRunner object at 0xf7432ec1dd60>\n\n    @pytest.mark.skipif(\n        not _symlinks_supported(), reason=\"The current OS or FS doesn't support symlinks.\"\n    )\n    def test_path_resolve_symlink(tmp_path, runner):\n        test_file = tmp_path / \"file\"\n        test_file_str = os.fspath(test_file)\n        test_file.write_text(\"\")\n    \n>       path_type = click.Path(resolve_path=True)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_types/test_Path.py:58: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <click.types.Path object at 0xf7432ec1de80>, exists = False\nfile_okay = True, dir_okay = True, writable = False, readable = True\nresolve_path = True, allow_dash = False, path_type = None, executable = False\npath_resolve_mode = None\n\n    def __init__(\n        self,\n        exists: bool = False,\n        file_okay: bool = True,\n        dir_okay: bool = True,\n        writable: bool = False,\n        readable: bool = True,\n        resolve_path: bool = _RESOLVE_PATH_UNSET,\n        allow_dash: bool = False,\n        path_type: type[_PathT_co] | None = None,\n        executable: bool = False,\n        path_resolve_mode: t.Literal[\"absolute\", \"real\"] | None = None,\n    ) -> None:\n        resolve_path_passed = resolve_path is not _RESOLVE_PATH_UNSET\n    \n        if resolve_path_passed and path_resolve_mode is not None:\n            raise TypeError(\n                \"'resolve_path' and 'path_resolve_mode' cannot be used together.\"\n            )\n    \n        if not any(\n            path_resolve_mode is mode or (\n                isinstance(path_resolve_mode, str) and path_resolve_mode == mode\n            )\n            for mode in _PATH_RESOLVE_MODES\n        ):\n            raise ValueError(\n                f\"Invalid path_resolve_mode {path_resolve_mode!r}; expected\"\n                \" None, 'absolute', or 'real'.\"\n            )\n    \n        if resolve_path_passed:\n            import warnings\n    \n>           warnings.warn(\n                \"The 'resolve_path' parameter is deprecated and will be removed\"\n                \" in Click 9.0. Use 'path_resolve_mode' instead.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\nE           DeprecationWarning: The 'resolve_path' parameter is deprecated and will be removed in Click 9.0. Use 'path_resolve_mode' instead.\n\nsrc/click/types.py:1160: DeprecationWarning\n=========================== short test summary info ============================\nFAILED tests/test_info_dict.py::test_parameter[Path ParamType] - AssertionErr...\nFAILED tests/test_types/test_Path.py::test_path_resolve_symlink - Deprecation...\n2 failed, 2451 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.09s\n",
+     "gate": {
+      "feature_ids": [
+       "tests/test_feature_path_resolve_mode.py::test_absolute_mode_makes_absolute_and_keeps_symlinks",
+       "tests/test_feature_path_resolve_mode.py::test_conflict_check_precedes_mode_validation",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[False-absolute]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[False-real]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[True-absolute]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[True-real]",
+       "tests/test_feature_path_resolve_mode.py::test_dash_is_never_resolved",
+       "tests/test_feature_path_resolve_mode.py::test_default_and_none_mode_do_not_resolve",
+       "tests/test_feature_path_resolve_mode.py::test_error_message_shows_original_value",
+       "tests/test_feature_path_resolve_mode.py::test_real_mode_resolves_symlinks",
+       "tests/test_feature_path_resolve_mode.py::test_resolution_before_checks_and_path_type_and_input_types",
+       "tests/test_feature_path_resolve_mode.py::test_resolve_path_is_deprecated_and_maps_to_modes",
+       "tests/test_feature_path_resolve_mode.py::test_to_info_dict_includes_new_keys",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[1]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[ABSOLUTE]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[Real]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[True]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[abs]"
+      ],
+      "f2p": [
+       "tests/test_feature_path_resolve_mode.py::test_absolute_mode_makes_absolute_and_keeps_symlinks",
+       "tests/test_feature_path_resolve_mode.py::test_conflict_check_precedes_mode_validation",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[False-absolute]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[False-real]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[True-absolute]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[True-real]",
+       "tests/test_feature_path_resolve_mode.py::test_dash_is_never_resolved",
+       "tests/test_feature_path_resolve_mode.py::test_default_and_none_mode_do_not_resolve",
+       "tests/test_feature_path_resolve_mode.py::test_error_message_shows_original_value",
+       "tests/test_feature_path_resolve_mode.py::test_real_mode_resolves_symlinks",
+       "tests/test_feature_path_resolve_mode.py::test_resolution_before_checks_and_path_type_and_input_types",
+       "tests/test_feature_path_resolve_mode.py::test_resolve_path_is_deprecated_and_maps_to_modes",
+       "tests/test_feature_path_resolve_mode.py::test_to_info_dict_includes_new_keys",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[1]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[ABSOLUTE]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[Real]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[True]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[abs]"
+      ],
+      "passing_at_base": [],
+      "failing_with_patch": [],
+      "regressions": [
+       "tests/test_info_dict.py::test_parameter[Path ParamType]",
+       "tests/test_types/test_Path.py::test_path_resolve_symlink"
+      ],
+      "ok": false
+     }
+    },
+    {
+     "round": 3,
+     "failure": "The reference patch breaks 2 existing test(s): ['tests/test_info_dict.py::test_parameter[Path ParamType]', 'tests/test_types/test_Path.py::test_path_resolve_symlink']\n\npytest output (full suite, patched):\n....... [ 98%]\n..............................                                           [100%]\n=================================== FAILURES ===================================\n________________________ test_parameter[Path ParamType] ________________________\n\nobj = <click.types.Path object at 0xf72fb52dcb30>\nexpect = {'allow_dash': False, 'dir_okay': True, 'exists': False, 'file_okay': True, ...}\n\n    @pytest.mark.parametrize(\n        (\"obj\", \"expect\"),\n        [\n            pytest.param(\n                click.types.FuncParamType(range),\n                {\"param_type\": \"Func\", \"name\": \"range\", \"func\": range},\n                id=\"Func ParamType\",\n            ),\n            pytest.param(\n                click.UNPROCESSED,\n                {\"param_type\": \"Unprocessed\", \"name\": \"text\"},\n                id=\"UNPROCESSED ParamType\",\n            ),\n            pytest.param(*STRING_PARAM_TYPE, id=\"STRING ParamType\"),\n            pytest.param(\n                click.Choice((\"a\", \"b\")),\n                {\n                    \"param_type\": \"Choice\",\n                    \"name\": \"choice\",\n                    \"choices\": (\"a\", \"b\"),\n                    \"case_sensitive\": True,\n                },\n                id=\"Choice ParamType\",\n            ),\n            pytest.param(\n                click.DateTime([\"%Y-%m-%d\"]),\n                {\"param_type\": \"DateTime\", \"name\": \"datetime\", \"formats\": [\"%Y-%m-%d\"]},\n                id=\"DateTime ParamType\",\n            ),\n            pytest.param(*INT_PARAM_TYPE, id=\"INT ParamType\"),\n            pytest.param(\n                click.IntRange(0, 10, clamp=True),\n                {\n                    \"param_type\": \"IntRange\",\n                    \"name\": \"integer range\",\n                    \"min\": 0,\n                    \"max\": 10,\n                    \"min_open\": False,\n                    \"max_open\": False,\n                    \"clamp\": True,\n                },\n                id=\"IntRange ParamType\",\n            ),\n            pytest.param(\n                click.FLOAT, {\"param_type\": \"Float\", \"name\": \"float\"}, id=\"FLOAT ParamType\"\n            ),\n            pytest.param(\n                click.FloatRange(-0.5, 0.5),\n                {\n                    \"param_type\": \"FloatRange\",\n                    \"name\": \"float range\",\n                    \"min\": -0.5,\n                    \"max\": 0.5,\n                    \"min_open\": False,\n                    \"max_open\": False,\n                    \"clamp\": False,\n                },\n                id=\"FloatRange ParamType\",\n            ),\n            pytest.param(*BOOL_PARAM_TYPE, id=\"Bool ParamType\"),\n            pytest.param(\n                click.UUID, {\"param_type\": \"UUID\", \"name\": \"uuid\"}, id=\"UUID ParamType\"\n            ),\n            pytest.param(\n                click.File(),\n                {\"param_type\": \"File\", \"name\": \"filename\", \"mode\": \"r\", \"encoding\": None},\n                id=\"File ParamType\",\n            ),\n            pytest.param(\n                click.Path(),\n                {\n                    \"param_type\": \"Path\",\n                    \"name\": \"path\",\n                    \"exists\": False,\n                    \"file_okay\": True,\n                    \"dir_okay\": True,\n                    \"writable\": False,\n                    \"readable\": True,\n                    \"allow_dash\": False,\n                },\n                id=\"Path ParamType\",\n            ),\n            pytest.param(\n                click.Tuple((click.STRING, click.INT)),\n                {\n                    \"param_type\": \"Tuple\",\n                    \"name\": \"<text integer>\",\n                    \"types\": [STRING_PARAM_TYPE[1], INT_PARAM_TYPE[1]],\n                },\n                id=\"Tuple ParamType\",\n            ),\n            pytest.param(*NUMBER_OPTION, id=\"Option\"),\n            pytest.param(\n                click.Option([\"--cache/--no-cache\", \"-c/-u\"]),\n                {\n                    \"name\": \"cache\",\n                    \"param_type_name\": \"option\",\n                    \"opts\": [\"--cache\", \"-c\"],\n                    \"secondary_opts\": [\"--no-cache\", \"-u\"],\n                    \"type\": BOOL_PARAM_TYPE[1],\n                    \"required\": False,\n                    \"nargs\": 1,\n                    \"multiple\": False,\n                    \"default\": False,\n                    \"envvar\": None,\n                    \"help\": None,\n                    \"prompt\": None,\n                    \"is_flag\": True,\n                    \"flag_value\": True,\n                    \"count\": False,\n                    \"hidden\": False,\n                },\n                id=\"Flag Option\",\n            ),\n            pytest.param(*NAME_ARGUMENT, id=\"Argument\"),\n        ],\n    )\n    def test_parameter(obj, expect):\n        out = obj.to_info_dict()\n>       assert out == expect\nE       AssertionError: assert {'allow_dash'...y': True, ...} == {'allow_dash'...y': True, ...}\nE         \nE         Omitting 8 identical items, use -vv to show\nE         Left contains 2 more items:\nE         {'path_resolve_mode': None, 'resolve_path': False}\nE         Use -v to get more diff\n\ntests/test_info_dict.py:214: AssertionError\n__________________________ test_path_resolve_symlink ___________________________\n\ntmp_path = PosixPath('/tmp/pytest-of-nobody/pytest-0/test_path_resolve_symlink0')\nrunner = <click.testing.CliRunner object at 0xf72fafa9de50>\n\n    @pytest.mark.skipif(\n        not _symlinks_supported(), reason=\"The current OS or FS doesn't support symlinks.\"\n    )\n    def test_path_resolve_symlink(tmp_path, runner):\n        test_file = tmp_path / \"file\"\n        test_file_str = os.fspath(test_file)\n        test_file.write_text(\"\")\n    \n>       path_type = click.Path(resolve_path=True)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_types/test_Path.py:58: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <click.types.Path object at 0xf72fafa9dee0>, exists = False\nfile_okay = True, dir_okay = True, writable = False, readable = True\nresolve_path = True, allow_dash = False, path_type = None, executable = False\npath_resolve_mode = None\n\n    def __init__(\n        self,\n        exists: bool = False,\n        file_okay: bool = True,\n        dir_okay: bool = True,\n        writable: bool = False,\n        readable: bool = True,\n        resolve_path: bool = _RESOLVE_PATH_UNSET,\n        allow_dash: bool = False,\n        path_type: type[_PathT_co] | None = None,\n        executable: bool = False,\n        path_resolve_mode: t.Literal[\"absolute\", \"real\"] | None = None,\n    ) -> None:\n        resolve_path_passed = resolve_path is not _RESOLVE_PATH_UNSET\n    \n        if resolve_path_passed and path_resolve_mode is not None:\n            raise TypeError(\n                \"'resolve_path' and 'path_resolve_mode' cannot be used together.\"\n            )\n    \n        if not any(\n            path_resolve_mode is mode or (\n                isinstance(path_resolve_mode, str) and path_resolve_mode == mode\n            )\n            for mode in _PATH_RESOLVE_MODES\n        ):\n            raise ValueError(\n                f\"Invalid path_resolve_mode {path_resolve_mode!r}; expected\"\n                \" None, 'absolute', or 'real'.\"\n            )\n    \n        if resolve_path_passed:\n            import warnings\n    \n>           warnings.warn(\n                \"The 'resolve_path' parameter is deprecated and will be removed\"\n                \" in Click 9.0. Use 'path_resolve_mode' instead.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\nE           DeprecationWarning: The 'resolve_path' parameter is deprecated and will be removed in Click 9.0. Use 'path_resolve_mode' instead.\n\nsrc/click/types.py:1160: DeprecationWarning\n=========================== short test summary info ============================\nFAILED tests/test_info_dict.py::test_parameter[Path ParamType] - AssertionErr...\nFAILED tests/test_types/test_Path.py::test_path_resolve_symlink - Deprecation...\n2 failed, 2451 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.05s\n",
+     "gate": {
+      "feature_ids": [
+       "tests/test_feature_path_resolve_mode.py::test_absolute_mode_makes_absolute_and_keeps_symlinks",
+       "tests/test_feature_path_resolve_mode.py::test_conflict_check_precedes_mode_validation",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[False-absolute]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[False-real]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[True-absolute]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[True-real]",
+       "tests/test_feature_path_resolve_mode.py::test_dash_is_never_resolved",
+       "tests/test_feature_path_resolve_mode.py::test_default_and_none_mode_do_not_resolve",
+       "tests/test_feature_path_resolve_mode.py::test_error_message_shows_original_value",
+       "tests/test_feature_path_resolve_mode.py::test_real_mode_resolves_symlinks",
+       "tests/test_feature_path_resolve_mode.py::test_resolution_before_checks_and_path_type_and_input_types",
+       "tests/test_feature_path_resolve_mode.py::test_resolve_path_is_deprecated_and_maps_to_modes",
+       "tests/test_feature_path_resolve_mode.py::test_to_info_dict_includes_new_keys",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[1]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[ABSOLUTE]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[Real]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[True]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[abs]"
+      ],
+      "f2p": [
+       "tests/test_feature_path_resolve_mode.py::test_absolute_mode_makes_absolute_and_keeps_symlinks",
+       "tests/test_feature_path_resolve_mode.py::test_conflict_check_precedes_mode_validation",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[False-absolute]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[False-real]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[True-absolute]",
+       "tests/test_feature_path_resolve_mode.py::test_conflicting_parameters_raise_type_error_without_warning[True-real]",
+       "tests/test_feature_path_resolve_mode.py::test_dash_is_never_resolved",
+       "tests/test_feature_path_resolve_mode.py::test_default_and_none_mode_do_not_resolve",
+       "tests/test_feature_path_resolve_mode.py::test_error_message_shows_original_value",
+       "tests/test_feature_path_resolve_mode.py::test_real_mode_resolves_symlinks",
+       "tests/test_feature_path_resolve_mode.py::test_resolution_before_checks_and_path_type_and_input_types",
+       "tests/test_feature_path_resolve_mode.py::test_resolve_path_is_deprecated_and_maps_to_modes",
+       "tests/test_feature_path_resolve_mode.py::test_to_info_dict_includes_new_keys",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[1]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[ABSOLUTE]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[Real]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[True]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[]",
+       "tests/test_feature_path_resolve_mode.py::test_unknown_mode_raises_value_error[abs]"
+      ],
+      "passing_at_base": [],
+      "failing_with_patch": [],
+      "regressions": [
+       "tests/test_info_dict.py::test_parameter[Path ParamType]",
+       "tests/test_types/test_Path.py::test_path_resolve_symlink"
+      ],
+      "ok": false
+     }
+    }
+   ]
+  },
+  {
+   "slug": "duration-param-type",
+   "ok": true,
+   "layout_problems": [],
+   "task_dir": ".work/staging_tasks/duration-param-type",
+   "rounds": [
+    {
+     "round": 0,
+     "failure": "Hidden test module violates the test rules:\n- line 91: asserted literal 'Duration cannot be negative: -5.' is not stated in instruction.md\n- line 92: asserted literal 'Duration cannot be negative: -1.5.' is not stated in instruction.md\n- line 94: asserted literal 'True is not a valid duration.' is not stated in instruction.md\n- line 95: asserted literal 'False is not a valid duration.' is not stated in instruction.md\n- line 96: asserted literal '[1] is not a valid duration.' is not stated in instruction.md\n- line 139: asserted literal \"Duration unit 'm' appears more than once in '1m1s1m'.\" is not stated in instruction.md\n- line 139: asserted literal '1m1s1m' is not stated in instruction.md\n- line 174: asserted literal \"Error: Invalid value for '--timeout': Duration cannot be empty.\" is not stated in instruction.md\n- line 186: asserted literal \"Error: Invalid value for 'ARG': Duration cannot be negative: '-5s'.\" is not stated in instruction.md\n- line 193: asserted literal \"Error: Invalid value for 'ARG': '1h30' is not a valid duration.\" is not stated in instruction.md\n- line 199: asserted literal \"Error: Invalid value for 'ARG': Duration unit 'h' appears more than once in '1h2h'.\" is not stated in instruction.md\n- line 220: asserted literal '--other TIME' is not stated in instruction.md\n- line 221: asserted literal 'Usage: cli [OPTIONS] DURATION' is not stated in instruction.md\n- line 230: asserted literal 'Usage: cli2 [OPTIONS] SPAN' is not stated in instruction.md\n- line 350: asserted literal \"Error: Invalid value for '--every': Duration units must be in descending order (w, d, h, m, s, ms): '1m1h1m'.\" is not stated in instruction.md\n- line 368: asserted literal \"Duration cannot be negative: '-5'.\" is not stated in instruction.md\n- line 380: asserted literal \"Unknown duration unit 'min' in '5min'. Valid units are: w, d, h, m, s, ms.\" is not stated in instruction.md",
+     "gate": null
+    },
+    {
+     "round": 1,
+     "failure": "1 feature test(s) FAIL with the reference patch applied: ['tests/test_feature_duration_param_type.py::test_command_line_usage_errors_for_option_and_argument']\n\npytest output (patched):\n....F......                                                              [100%]\n=================================== FAILURES ===================================\n____________ test_command_line_usage_errors_for_option_and_argument ____________\n\n    def test_command_line_usage_errors_for_option_and_argument():\n        @click.command()\n        @click.option(\"--timeout\", type=click.Duration(), default=\"30s\")\n        def cli(timeout):\n            click.echo(repr(timeout))\n    \n        runner = CliRunner()\n        opt = \"--timeout\"\n    \n        value = \"30m1h\"\n        result = runner.invoke(cli, [opt, value])\n        assert result.exit_code == 2\n        assert \"Usage: cli [OPTIONS]\" in result.output\n        assert \"Try 'cli --help' for help.\" in result.output\n        assert _cli_error(opt, ORDER.format(value=value)) in result.output\n    \n        value = \"5x\"\n        result = runner.invoke(cli, [opt, value])\n        assert result.exit_code == 2\n        assert _cli_error(opt, UNKNOWN.format(unit=\"x\", value=value)) in result.output\n    \n        value = \"\"\n        result = runner.invoke(cli, [opt, value])\n        assert result.exit_code == 2\n        assert _cli_error(opt, EMPTY) in result.output\n    \n        @click.command()\n        @click.argument(\"arg\", type=click.Duration())\n        def cmd(arg):\n            click.echo(repr(arg))\n    \n        arg = \"ARG\"\n    \n        value = \"-5s\"\n        result = runner.invoke(cmd, [\"--\", value])\n        assert result.exit_code == 2\n>       assert _cli_error(arg, NEGATIVE.format(value=value)) in result.output\nE       assert \"Error: Invalid value for 'ARG': Duration cannot be negative: '-5s'.\" in \"Usage: cmd [OPTIONS] DURATION\\nTry 'cmd --help' for help.\\n\\nError: Invalid value for 'DURATION': Duration cannot be negative: '-5s'.\\n\"\nE        +  where \"Error: Invalid value for 'ARG': Duration cannot be negative: '-5s'.\" = _cli_error('ARG', \"Duration cannot be negative: '-5s'.\")\nE        +    where \"Duration cannot be negative: '-5s'.\" = <built-in method format of str object at 0xf9d06a491840>(value='-5s')\nE        +      where <built-in method format of str object at 0xf9d06a491840> = 'Duration cannot be negative: {value!r}.'.format\nE        +  and   \"Usage: cmd [OPTIONS] DURATION\\nTry 'cmd --help' for help.\\n\\nError: Invalid value for 'DURATION': Duration cannot be negative: '-5s'.\\n\" = <Result SystemExit(2)>.output\n\ntests/test_feature_duration_param_type.py:188: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_duration_param_type.py::test_command_line_usage_errors_for_option_and_argument\n1 failed, 10 passed in 0.04s\n",
+     "gate": {
+      "feature_ids": [
+       "tests/test_feature_duration_param_type.py::test_command_line_usage_errors_for_option_and_argument",
+       "tests/test_feature_duration_param_type.py::test_defaults_string_timedelta_and_none",
+       "tests/test_feature_duration_param_type.py::test_direct_convert_non_string_inputs",
+       "tests/test_feature_duration_param_type.py::test_empty_negative_and_malformed_messages",
+       "tests/test_feature_duration_param_type.py::test_environment_variables_single_multiple_and_nargs",
+       "tests/test_feature_duration_param_type.py::test_help_metavar_and_override",
+       "tests/test_feature_duration_param_type.py::test_multiple_nargs_and_tuple_types",
+       "tests/test_feature_duration_param_type.py::test_name_repr_info_dict_and_import_paths",
+       "tests/test_feature_duration_param_type.py::test_option_parses_units_compounds_fractions_and_bare_numbers",
+       "tests/test_feature_duration_param_type.py::test_prompts_with_duration_type",
+       "tests/test_feature_duration_param_type.py::test_unknown_repeated_and_order_messages"
+      ],
+      "f2p": [
+       "tests/test_feature_duration_param_type.py::test_defaults_string_timedelta_and_none",
+       "tests/test_feature_duration_param_type.py::test_direct_convert_non_string_inputs",
+       "tests/test_feature_duration_param_type.py::test_empty_negative_and_malformed_messages",
+       "tests/test_feature_duration_param_type.py::test_environment_variables_single_multiple_and_nargs",
+       "tests/test_feature_duration_param_type.py::test_help_metavar_and_override",
+       "tests/test_feature_duration_param_type.py::test_multiple_nargs_and_tuple_types",
+       "tests/test_feature_duration_param_type.py::test_name_repr_info_dict_and_import_paths",
+       "tests/test_feature_duration_param_type.py::test_option_parses_units_compounds_fractions_and_bare_numbers",
+       "tests/test_feature_duration_param_type.py::test_prompts_with_duration_type",
+       "tests/test_feature_duration_param_type.py::test_unknown_repeated_and_order_messages"
+      ],
+      "passing_at_base": [],
+      "failing_with_patch": [
+       "tests/test_feature_duration_param_type.py::test_command_line_usage_errors_for_option_and_argument"
+      ],
+      "regressions": [],
+      "ok": false
+     }
+    },
+    {
+     "round": 2,
+     "failure": "Hidden test module violates the test rules:\n- line 196: asserted literal \"Try 'cmd --help' for help.\" is not stated in instruction.md",
+     "gate": null
+    },
+    {
+     "round": 3,
+     "failure": null,
+     "gate": {
+      "feature_ids": [
+       "tests/test_feature_duration_param_type.py::test_command_line_usage_errors_for_option_and_argument",
+       "tests/test_feature_duration_param_type.py::test_defaults_string_timedelta_and_none",
+       "tests/test_feature_duration_param_type.py::test_direct_convert_non_string_inputs",
+       "tests/test_feature_duration_param_type.py::test_empty_negative_and_malformed_messages",
+       "tests/test_feature_duration_param_type.py::test_environment_variables_single_multiple_and_nargs",
+       "tests/test_feature_duration_param_type.py::test_help_metavar_and_override",
+       "tests/test_feature_duration_param_type.py::test_multiple_nargs_and_tuple_types",
+       "tests/test_feature_duration_param_type.py::test_name_repr_info_dict_and_import_paths",
+       "tests/test_feature_duration_param_type.py::test_option_parses_units_compounds_fractions_and_bare_numbers",
+       "tests/test_feature_duration_param_type.py::test_prompts_with_duration_type",
+       "tests/test_feature_duration_param_type.py::test_unknown_repeated_and_order_messages"
+      ],
+      "f2p": [
+       "tests/test_feature_duration_param_type.py::test_command_line_usage_errors_for_option_and_argument",
+       "tests/test_feature_duration_param_type.py::test_defaults_string_timedelta_and_none",
+       "tests/test_feature_duration_param_type.py::test_direct_convert_non_string_inputs",
+       "tests/test_feature_duration_param_type.py::test_empty_negative_and_malformed_messages",
+       "tests/test_feature_duration_param_type.py::test_environment_variables_single_multiple_and_nargs",
+       "tests/test_feature_duration_param_type.py::test_help_metavar_and_override",
+       "tests/test_feature_duration_param_type.py::test_multiple_nargs_and_tuple_types",
+       "tests/test_feature_duration_param_type.py::test_name_repr_info_dict_and_import_paths",
+       "tests/test_feature_duration_param_type.py::test_option_parses_units_compounds_fractions_and_bare_numbers",
+       "tests/test_feature_duration_param_type.py::test_prompts_with_duration_type",
+       "tests/test_feature_duration_param_type.py::test_unknown_repeated_and_order_messages"
+      ],
+      "passing_at_base": [],
+      "failing_with_patch": [],
+      "regressions": [],
+      "ok": true,
+      "p2p_count": 2434
+     }
+    }
+   ],
+   "repairs": 3,
+   "f2p": 11,
+   "category": "value-conversion",
+   "primary_file": "src/click/types.py"
+  }
+ ],
+ "spec_neutrality": {
+  "at": "20261206-1618",
+  "rows": [
+   {
+    "task": "envvar-value-separator-setting",
+    "findings": [],
+    "status": "neutral"
+   },
+   {
+    "task": "duration-param-type",
+    "findings": [],
+    "status": "neutral"
+   }
+  ]
+ },
+ "blind_gate": {
+  "envvar-value-separator-setting": {
+   "label": "pass",
+   "reward": 1.0,
+   "instruction_repaired": false,
+   "repair_rounds": 0,
+   "matrix_after_repair": null
+  },
+  "duration-param-type": {
+   "label": "regression",
+   "reward": 0.0,
+   "instruction_repaired": false,
+   "repair_rounds": 0,
+   "matrix_after_repair": null
+  }
+ },
+ "difficulty": {
+  "envvar-value-separator-setting": {
+   "task": "envvar-value-separator-setting",
+   "keep": false,
+   "top_pass": true,
+   "cheaper_tier_fails": false,
+   "spec_gap_seen": false,
+   "rows": [
+    {
+     "model": "haiku",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.0203,
+     "harbor_out": ".work/harbor_jobs_blind/envvar-value-separator-setting__difficulty-haiku-a1__oracle__20261206-162340"
+    },
+    {
+     "model": "haiku",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.0201,
+     "harbor_out": ".work/harbor_jobs_blind/envvar-value-separator-setting__difficulty-haiku-a2__oracle__20261206-162443"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.3489,
+     "harbor_out": ".work/harbor_jobs_blind/envvar-value-separator-setting__difficulty-sonnet-a1__oracle__20261206-162535"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.3511,
+     "harbor_out": ".work/harbor_jobs_blind/envvar-value-separator-setting__difficulty-sonnet-a2__oracle__20261206-162629"
+    },
+    {
+     "model": "opus",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.7006,
+     "harbor_out": ".work/harbor_jobs_blind/envvar-value-separator-setting__difficulty-opus-a1__oracle__20261206-162652"
+    },
+    {
+     "model": "opus",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.7003,
+     "harbor_out": ".work/harbor_jobs_blind/envvar-value-separator-setting__difficulty-opus-a2__oracle__20261206-162747"
+    }
+   ],
+   "uncovered": [],
+   "solver_cost_usd": 2.1413,
+   "rule": "opus reward 1.0 on >=1 of 2 AND any of ['haiku', 'sonnet'] below 1.0 on some attempt; no spec gap"
+  },
+  "duration-param-type": {
+   "task": "duration-param-type",
+   "keep": false,
+   "top_pass": false,
+   "cheaper_tier_fails": true,
+   "spec_gap_seen": false,
+   "rows": [
+    {
+     "model": "haiku",
+     "attempt": 1,
+     "reward": 0.0,
+     "label": "regression",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 1,
+     "cost_usd": 0.0135,
+     "harbor_out": ".work/harbor_jobs_blind/duration-param-type__difficulty-haiku-a1__oracle__20261206-162915"
+    },
+    {
+     "model": "haiku",
+     "attempt": 2,
+     "reward": 0.0,
+     "label": "regression",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 1,
+     "cost_usd": 0.0148,
+     "harbor_out": ".work/harbor_jobs_blind/duration-param-type__difficulty-haiku-a2__oracle__20261206-163051"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 1,
+     "reward": 0.0,
+     "label": "regression",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 1,
+     "cost_usd": 0.1605,
+     "harbor_out": ".work/harbor_jobs_blind/duration-param-type__difficulty-sonnet-a1__oracle__20261206-163145"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 2,
+     "reward": 0.0,
+     "label": "regression",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 1,
+     "cost_usd": 0.1685,
+     "harbor_out": ".work/harbor_jobs_blind/duration-param-type__difficulty-sonnet-a2__oracle__20261206-163244"
+    },
+    {
+     "model": "opus",
+     "attempt": 1,
+     "reward": 0.0,
+     "label": "regression",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 1,
+     "cost_usd": 0.3341,
+     "harbor_out": ".work/harbor_jobs_blind/duration-param-type__difficulty-opus-a1__oracle__20261206-163307"
+    },
+    {
+     "model": "opus",
+     "attempt": 2,
+     "reward": 0.0,
+     "label": "regression",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 1,
+     "cost_usd": 0.3333,
+     "harbor_out": ".work/harbor_jobs_blind/duration-param-type__difficulty-opus-a2__oracle__20261206-163411"
+    }
+   ],
+   "uncovered": [],
+   "solver_cost_usd": 1.0247,
+   "rule": "opus reward 1.0 on >=1 of 2 AND any of ['haiku', 'sonnet'] below 1.0 on some attempt; no spec gap"
+  }
+ },
+ "archetypes": {
+  "choice-item-descriptions": "cross-module",
+  "command-help-examples": "behaviour-behind-flag",
+  "envvar-value-separator-setting": "config-plumbing",
+  "path-resolve-mode": "deprecation-migration",
+  "duration-param-type": "new-public-api"
+ },
+ "difficulty_regate": {
+  "envvar-value-separator-setting": {
+   "task": "envvar-value-separator-setting",
+   "keep": false,
+   "top_pass": true,
+   "cheaper_tier_fails": false,
+   "spec_gap_seen": false,
+   "rows": [
+    {
+     "model": "haiku",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.0203,
+     "harbor_out": ".work/harbor_jobs_blind/envvar-value-separator-setting__difficulty-haiku-a1__oracle__20261206-173316"
+    },
+    {
+     "model": "haiku",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.0201,
+     "harbor_out": ".work/harbor_jobs_blind/envvar-value-separator-setting__difficulty-haiku-a2__oracle__20261206-173341"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.3489,
+     "harbor_out": ".work/harbor_jobs_blind/envvar-value-separator-setting__difficulty-sonnet-a1__oracle__20261206-173407"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.3511,
+     "harbor_out": ".work/harbor_jobs_blind/envvar-value-separator-setting__difficulty-sonnet-a2__oracle__20261206-173432"
+    },
+    {
+     "model": "opus",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.7006,
+     "harbor_out": ".work/harbor_jobs_blind/envvar-value-separator-setting__difficulty-opus-a1__oracle__20261206-173458"
+    },
+    {
+     "model": "opus",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.7003,
+     "harbor_out": ".work/harbor_jobs_blind/envvar-value-separator-setting__difficulty-opus-a2__oracle__20261206-173523"
+    }
+   ],
+   "uncovered": [],
+   "solver_cost_usd": 2.1413,
+   "rule": "opus reward 1.0 on >=1 of 2 AND any of ['haiku', 'sonnet'] below 1.0 on some attempt; no spec gap"
+  },
+  "duration-param-type": {
+   "task": "duration-param-type",
+   "keep": false,
+   "top_pass": false,
+   "cheaper_tier_fails": true,
+   "spec_gap_seen": false,
+   "rows": [
+    {
+     "model": "haiku",
+     "attempt": 1,
+     "reward": 0.0,
+     "label": "regression",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 1,
+     "cost_usd": 0.0135,
+     "harbor_out": ".work/harbor_jobs_blind/duration-param-type__difficulty-haiku-a1__oracle__20261206-173548"
+    },
+    {
+     "model": "haiku",
+     "attempt": 2,
+     "reward": 0.0,
+     "label": "regression",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 1,
+     "cost_usd": 0.0148,
+     "harbor_out": ".work/harbor_jobs_blind/duration-param-type__difficulty-haiku-a2__oracle__20261206-173613"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 1,
+     "reward": 0.0,
+     "label": "regression",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 1,
+     "cost_usd": 0.1605,
+     "harbor_out": ".work/harbor_jobs_blind/duration-param-type__difficulty-sonnet-a1__oracle__20261206-173638"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 2,
+     "reward": 0.0,
+     "label": "regression",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 1,
+     "cost_usd": 0.1685,
+     "harbor_out": ".work/harbor_jobs_blind/duration-param-type__difficulty-sonnet-a2__oracle__20261206-173703"
+    },
+    {
+     "model": "opus",
+     "attempt": 1,
+     "reward": 0.0,
+     "label": "regression",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 1,
+     "cost_usd": 0.3341,
+     "harbor_out": ".work/harbor_jobs_blind/duration-param-type__difficulty-opus-a1__oracle__20261206-173728"
+    },
+    {
+     "model": "opus",
+     "attempt": 2,
+     "reward": 0.0,
+     "label": "regression",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 1,
+     "cost_usd": 0.3333,
+     "harbor_out": ".work/harbor_jobs_blind/duration-param-type__difficulty-opus-a2__oracle__20261206-173753"
+    }
+   ],
+   "uncovered": [],
+   "solver_cost_usd": 1.0247,
+   "rule": "opus reward 1.0 on >=1 of 2 AND any of ['haiku', 'sonnet'] below 1.0 on some attempt; no spec gap"
+  }
+ },
+ "kept_after_regate": []
+}

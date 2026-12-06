@@ -1,0 +1,45 @@
+{
+ "edits": [
+  {
+   "path": "src/click/core.py",
+   "search": "def _format_deprecated_suffix(deprecated: bool | str) -> str:",
+   "replace": "_COMPLETE_DEPRECATED_ITEMS_VALUES = (\"show\", \"mark\", \"hide\")\n\n\ndef _check_complete_deprecated_items(value: t.Any) -> str:\n    \"\"\"Validate the ``complete_deprecated_items`` context setting and\n    return it.\n    \"\"\"\n    if not isinstance(value, str) or value not in _COMPLETE_DEPRECATED_ITEMS_VALUES:\n        raise ValueError(\n            \"complete_deprecated_items must be 'show', 'mark' or 'hide',\"\n            f\" got {value!r}.\"\n        )\n    return value\n\n\ndef _mark_deprecated_completion_help(help: str | None) -> str:\n    \"\"\"Prefix the help of a deprecated completion item.\"\"\"\n    return f\"(Deprecated) {help}\" if help else \"(Deprecated)\"\n\n\ndef _complete_command_entries(\n    ctx: Context, incomplete: str, mode: str\n) -> cabc.Iterator[tuple[str, str]]:\n    \"\"\"Yield ``(name, help)`` pairs for the visible subcommands of the\n    group in ``ctx``, applying the deprecated items completion ``mode``.\n    \"\"\"\n    for name, command in _complete_visible_commands(ctx, incomplete):\n        help = command.get_short_help_str()\n\n        if command.deprecated:\n            if mode == \"hide\" and name != incomplete:\n                continue\n\n            if mode == \"mark\":\n                help = _mark_deprecated_completion_help(help)\n\n        yield name, help\n\n\ndef _format_deprecated_suffix(deprecated: bool | str) -> str:"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        specific command.\n\n    .. versionchanged:: 8.2\n        The ``protected_args`` attribute is deprecated",
+   "replace": "        specific command.\n    :param complete_deprecated_items: How shell completion treats\n        deprecated commands and options: ``\"show\"`` them as usual,\n        ``\"mark\"`` their help, or ``\"hide\"`` them. Defaults to the value\n        from the parent context, or ``\"show\"``.\n\n    .. versionchanged:: 8.2\n        The ``protected_args`` attribute is deprecated"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "    show_default: bool | None\n    _close_callbacks: list[t.Callable[[], t.Any]]",
+   "replace": "    show_default: bool | None\n    complete_deprecated_items: str\n    _close_callbacks: list[t.Callable[[], t.Any]]"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        show_default: bool | None = None,\n    ) -> None:\n        #: the parent context or `None` if none exists.",
+   "replace": "        show_default: bool | None = None,\n        complete_deprecated_items: str | None = None,\n    ) -> None:\n        #: the parent context or `None` if none exists."
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        self.show_default = show_default\n\n        self._close_callbacks = []",
+   "replace": "        self.show_default = show_default\n\n        if complete_deprecated_items is None:\n            if parent is not None:\n                complete_deprecated_items = parent.complete_deprecated_items\n            else:\n                complete_deprecated_items = \"show\"\n\n        #: How shell completion treats deprecated commands and options.\n        self.complete_deprecated_items = complete_deprecated_items\n\n        self._close_callbacks = []"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        from click.shell_completion import CompletionItem\n\n        results: list[CompletionItem] = []\n\n        if incomplete and not incomplete[0].isalnum():",
+   "replace": "        from click.shell_completion import CompletionItem\n\n        mode = _check_complete_deprecated_items(ctx.complete_deprecated_items)\n        results: list[CompletionItem] = []\n\n        if incomplete and not incomplete[0].isalnum():"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "                results.extend(\n                    CompletionItem(name, help=param.help)\n                    for name in [*param.opts, *param.secondary_opts]\n                    if name.startswith(incomplete)\n                )\n\n        while ctx.parent is not None:\n            ctx = ctx.parent\n\n            if isinstance(ctx.command, Group) and ctx.command.chain:\n                results.extend(\n                    CompletionItem(name, help=command.get_short_help_str())\n                    for name, command in _complete_visible_commands(ctx, incomplete)\n                    if name not in ctx._protected_args\n                )",
+   "replace": "                for name in [*param.opts, *param.secondary_opts]:\n                    if not name.startswith(incomplete):\n                        continue\n\n                    help = param.help\n\n                    if param.deprecated:\n                        if mode == \"hide\" and name != incomplete:\n                            continue\n\n                        if mode == \"mark\":\n                            help = _mark_deprecated_completion_help(help)\n\n                    results.append(CompletionItem(name, help=help))\n\n        while ctx.parent is not None:\n            ctx = ctx.parent\n\n            if isinstance(ctx.command, Group) and ctx.command.chain:\n                results.extend(\n                    CompletionItem(name, help=help)\n                    for name, help in _complete_command_entries(ctx, incomplete, mode)\n                    if name not in ctx._protected_args\n                )"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        results = [\n            CompletionItem(name, help=command.get_short_help_str())\n            for name, command in _complete_visible_commands(ctx, incomplete)\n        ]",
+   "replace": "        mode = _check_complete_deprecated_items(ctx.complete_deprecated_items)\n        results = [\n            CompletionItem(name, help=help)\n            for name, help in _complete_command_entries(ctx, incomplete, mode)\n        ]"
+  }
+ ],
+ "notes": "Context gains a `complete_deprecated_items` keyword that is inherited from the parent and falls back to \"show\". It is stored without validation, so it also works through `context_settings`. `Command.shell_complete` and `Group.shell_complete` validate the value on every call and raise ValueError with the repr-formatted message when it is invalid. Both read the mode from the context they are given; the mode is captured before the chained-sibling loop moves `ctx` up to the parent. A shared helper `_complete_command_entries` produces (name, help) pairs for subcommands and for chained sibling commands. It reuses the existing `get_short_help_str()` call, so \"show\" output is unchanged. In \"hide\" mode, deprecated items are dropped unless the name exactly equals the incomplete value. Options apply this check to each name separately. In \"mark\" mode, the existing help gets the prefix `(Deprecated) `, or becomes `(Deprecated)` when there is no help. Hidden items, value completion, help output, warnings and parsing are not touched."
+}

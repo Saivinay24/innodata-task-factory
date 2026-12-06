@@ -1,0 +1,1034 @@
+{
+ "at": "20261206-0252",
+ "models": [
+  "haiku",
+  "sonnet",
+  "opus"
+ ],
+ "k": 2,
+ "tasks": [
+  "bytesize-param-type",
+  "echo-table",
+  "nushell-completion",
+  "option-mutually-exclusive-with",
+  "prompt-max-attempts"
+ ],
+ "n_runs": 30,
+ "cells": {
+  "bytesize-param-type": {
+   "haiku": [
+    0.0,
+    0.0
+   ],
+   "sonnet": [
+    0.0,
+    0.0
+   ],
+   "opus": [
+    1.0,
+    1.0
+   ]
+  },
+  "echo-table": {
+   "haiku": [
+    1.0,
+    1.0
+   ],
+   "sonnet": [
+    1.0,
+    1.0
+   ],
+   "opus": [
+    1.0,
+    1.0
+   ]
+  },
+  "nushell-completion": {
+   "haiku": [
+    1.0,
+    1.0
+   ],
+   "sonnet": [
+    1.0,
+    1.0
+   ],
+   "opus": [
+    1.0,
+    1.0
+   ]
+  },
+  "option-mutually-exclusive-with": {
+   "haiku": [
+    1.0,
+    1.0
+   ],
+   "sonnet": [
+    1.0,
+    1.0
+   ],
+   "opus": [
+    1.0,
+    1.0
+   ]
+  },
+  "prompt-max-attempts": {
+   "haiku": [
+    1.0,
+    1.0
+   ],
+   "sonnet": [
+    1.0,
+    1.0
+   ],
+   "opus": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "per_model": {
+  "haiku": {
+   "runs": 10,
+   "mean_reward": 0.8,
+   "full_solves": 8,
+   "tasks_solved_any_attempt": 4,
+   "solver_cost_usd": 0.144,
+   "full_solves_per_dollar": 55.56,
+   "labels": {
+    "pass": 8,
+    "model-weakness": 0,
+    "regression": 2,
+    "spec-gap": 0
+   }
+  },
+  "sonnet": {
+   "runs": 10,
+   "mean_reward": 0.8,
+   "full_solves": 8,
+   "tasks_solved_any_attempt": 4,
+   "solver_cost_usd": 2.5477,
+   "full_solves_per_dollar": 3.14,
+   "labels": {
+    "pass": 8,
+    "model-weakness": 0,
+    "regression": 2,
+    "spec-gap": 0
+   }
+  },
+  "opus": {
+   "runs": 10,
+   "mean_reward": 1.0,
+   "full_solves": 10,
+   "tasks_solved_any_attempt": 5,
+   "solver_cost_usd": 4.3492,
+   "full_solves_per_dollar": 2.3,
+   "labels": {
+    "pass": 10,
+    "model-weakness": 0,
+    "regression": 0,
+    "spec-gap": 0
+   }
+  }
+ },
+ "discrimination": {
+  "bytesize-param-type": {
+   "mean_reward": {
+    "haiku": 0.0,
+    "sonnet": 0.0,
+    "opus": 1.0
+   },
+   "gap_strong_minus_weak": 1.0,
+   "separates": true,
+   "uncovered_tests": [
+    "test_direct_conversion_values",
+    "test_multiple_and_nargs_convert_each_item"
+   ]
+  },
+  "echo-table": {
+   "mean_reward": {
+    "haiku": 1.0,
+    "sonnet": 1.0,
+    "opus": 1.0
+   },
+   "gap_strong_minus_weak": 0.0,
+   "separates": false,
+   "uncovered_tests": []
+  },
+  "nushell-completion": {
+   "mean_reward": {
+    "haiku": 1.0,
+    "sonnet": 1.0,
+    "opus": 1.0
+   },
+   "gap_strong_minus_weak": 0.0,
+   "separates": false,
+   "uncovered_tests": []
+  },
+  "option-mutually-exclusive-with": {
+   "mean_reward": {
+    "haiku": 1.0,
+    "sonnet": 1.0,
+    "opus": 1.0
+   },
+   "gap_strong_minus_weak": 0.0,
+   "separates": false,
+   "uncovered_tests": []
+  },
+  "prompt-max-attempts": {
+   "mean_reward": {
+    "haiku": 1.0,
+    "sonnet": 1.0,
+    "opus": 1.0
+   },
+   "gap_strong_minus_weak": 0.0,
+   "separates": false,
+   "uncovered_tests": []
+  }
+ },
+ "total_solver_cost_usd": 7.0409,
+ "rows": [
+  {
+   "task": "bytesize-param-type",
+   "model": "haiku",
+   "attempt": 1,
+   "files": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.0101,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 95,
+   "reward": 0.0,
+   "harbor_out": ".work/harbor_jobs_blind/bytesize-param-type__ladder-haiku-a1__oracle__20261206-024213",
+   "seconds": 22.2,
+   "f2p_total": 51,
+   "f2p_passed": 51,
+   "failing": [],
+   "p2p_broken": [
+    "tests/test_imports.py::test_light_imports"
+   ],
+   "f2p_log_tail": "...................................................                      [100%]\n51 passed in 0.03s\n",
+   "classification": {
+    "label": "regression",
+    "spec_gap_tests": [],
+    "model_weakness": [
+     "regression:1 existing tests"
+    ]
+   }
+  },
+  {
+   "task": "bytesize-param-type",
+   "model": "haiku",
+   "attempt": 2,
+   "files": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.01,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 90,
+   "reward": 0.0,
+   "harbor_out": ".work/harbor_jobs_blind/bytesize-param-type__ladder-haiku-a2__oracle__20261206-024235",
+   "seconds": 21.2,
+   "f2p_total": 51,
+   "f2p_passed": 50,
+   "failing": [
+    "tests/test_feature_bytesize_param_type.py::test_argument_usage_metavar_and_error"
+   ],
+   "p2p_broken": [
+    "tests/test_imports.py::test_light_imports"
+   ],
+   "f2p_log_tail": "..............................................F....                      [100%]\n=================================== FAILURES ===================================\n____________________ test_argument_usage_metavar_and_error _____________________\n\n    def test_argument_usage_metavar_and_error():\n        @click.command()\n        @click.argument(\"limit\", type=click.ByteSize())\n        def cli(limit):\n            click.echo(repr(limit))\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"2MiB\"])\n        assert result.exit_code == 0, result.output\n        assert int(result.output.strip()) == 2 * 1024**2\n    \n        result = runner.invoke(cli, [\"MB\"])\n        assert result.exit_code == 2\n>       assert \"LIMIT\" in result.output\nE       assert 'LIMIT' in \"Usage: cli [OPTIONS] SIZE\\nTry 'cli --help' for help.\\n\\nError: Invalid value for 'SIZE': 'MB' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.\\n\"\nE        +  where \"Usage: cli [OPTIONS] SIZE\\nTry 'cli --help' for help.\\n\\nError: Invalid value for 'SIZE': 'MB' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.\\n\" = <Result SystemExit(2)>.output\n\ntests/test_feature_bytesize_param_type.py:189: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_bytesize_param_type.py::test_argument_usage_metavar_and_error\n1 failed, 50 passed in 0.03s\n",
+   "classification": {
+    "label": "regression",
+    "spec_gap_tests": [],
+    "model_weakness": [
+     "test_argument_usage_metavar_and_error",
+     "regression:1 existing tests"
+    ]
+   }
+  },
+  {
+   "task": "bytesize-param-type",
+   "model": "sonnet",
+   "attempt": 1,
+   "files": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.1779,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 114,
+   "reward": 0.0,
+   "harbor_out": ".work/harbor_jobs_blind/bytesize-param-type__ladder-sonnet-a1__oracle__20261206-024256",
+   "seconds": 21.2,
+   "f2p_total": 51,
+   "f2p_passed": 51,
+   "failing": [],
+   "p2p_broken": [
+    "tests/test_imports.py::test_light_imports"
+   ],
+   "f2p_log_tail": "...................................................                      [100%]\n51 passed in 0.03s\n",
+   "classification": {
+    "label": "regression",
+    "spec_gap_tests": [],
+    "model_weakness": [
+     "regression:1 existing tests"
+    ]
+   }
+  },
+  {
+   "task": "bytesize-param-type",
+   "model": "sonnet",
+   "attempt": 2,
+   "files": [
+    "src/click/types.py",
+    "src/click/__init__.py",
+    "src/click/core.py"
+   ],
+   "cost_usd": 0.3891,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 136,
+   "reward": 0.0,
+   "harbor_out": ".work/harbor_jobs_blind/bytesize-param-type__ladder-sonnet-a2__oracle__20261206-024317",
+   "seconds": 21.3,
+   "f2p_total": 51,
+   "f2p_passed": 51,
+   "failing": [],
+   "p2p_broken": [
+    "tests/test_imports.py::test_light_imports"
+   ],
+   "f2p_log_tail": "...................................................                      [100%]\n51 passed in 0.03s\n",
+   "classification": {
+    "label": "regression",
+    "spec_gap_tests": [],
+    "model_weakness": [
+     "regression:1 existing tests"
+    ]
+   }
+  },
+  {
+   "task": "bytesize-param-type",
+   "model": "opus",
+   "attempt": 1,
+   "files": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.3118,
+   "calls": 2,
+   "fresh_calls": 0,
+   "error": null,
+   "patch_lines": 111,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/bytesize-param-type__ladder-opus-a1__oracle__20261206-024338",
+   "seconds": 21.2,
+   "f2p_total": 51,
+   "f2p_passed": 51,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "...................................................                      [100%]\n51 passed in 0.03s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "bytesize-param-type",
+   "model": "opus",
+   "attempt": 2,
+   "files": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.3104,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 114,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/bytesize-param-type__ladder-opus-a2__oracle__20261206-024400",
+   "seconds": 21.2,
+   "f2p_total": 51,
+   "f2p_passed": 51,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "...................................................                      [100%]\n51 passed in 0.03s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "echo-table",
+   "model": "haiku",
+   "attempt": 1,
+   "files": [
+    "src/click/termui.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.0079,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 102,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/echo-table__ladder-haiku-a1__oracle__20261206-024421",
+   "seconds": 21.2,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "echo-table",
+   "model": "haiku",
+   "attempt": 2,
+   "files": [
+    "src/click/termui.py",
+    "src/click/__init__.py",
+    "src/click/formatting.py"
+   ],
+   "cost_usd": 0.0093,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 96,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/echo-table__ladder-haiku-a2__oracle__20261206-024442",
+   "seconds": 21.2,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "echo-table",
+   "model": "sonnet",
+   "attempt": 1,
+   "files": [
+    "src/click/utils.py",
+    "src/click/__init__.py",
+    "src/click/_compat.py"
+   ],
+   "cost_usd": 0.1457,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 109,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/echo-table__ladder-sonnet-a1__oracle__20261206-024503",
+   "seconds": 21.2,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "echo-table",
+   "model": "sonnet",
+   "attempt": 2,
+   "files": [
+    "src/click/utils.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.1235,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 107,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/echo-table__ladder-sonnet-a2__oracle__20261206-024524",
+   "seconds": 21.3,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "echo-table",
+   "model": "opus",
+   "attempt": 1,
+   "files": [
+    "src/click/termui.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.2535,
+   "calls": 2,
+   "fresh_calls": 0,
+   "error": null,
+   "patch_lines": 115,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/echo-table__ladder-opus-a1__oracle__20261206-024546",
+   "seconds": 21.3,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "echo-table",
+   "model": "opus",
+   "attempt": 2,
+   "files": [
+    "src/click/termui.py",
+    "src/click/__init__.py",
+    "src/click/utils.py",
+    "src/click/_compat.py"
+   ],
+   "cost_usd": 0.3762,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 107,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/echo-table__ladder-opus-a2__oracle__20261206-024607",
+   "seconds": 21.2,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "nushell-completion",
+   "model": "haiku",
+   "attempt": 1,
+   "files": [
+    "src/click/shell_completion.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.0075,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 73,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/nushell-completion__ladder-haiku-a1__oracle__20261206-024628",
+   "seconds": 21.3,
+   "f2p_total": 11,
+   "f2p_passed": 11,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "...........                                                              [100%]\n11 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "nushell-completion",
+   "model": "haiku",
+   "attempt": 2,
+   "files": [
+    "src/click/shell_completion.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.0072,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 71,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/nushell-completion__ladder-haiku-a2__oracle__20261206-024649",
+   "seconds": 21.2,
+   "f2p_total": 11,
+   "f2p_passed": 11,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "...........                                                              [100%]\n11 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "nushell-completion",
+   "model": "sonnet",
+   "attempt": 1,
+   "files": [
+    "src/click/shell_completion.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.1309,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 90,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/nushell-completion__ladder-sonnet-a1__oracle__20261206-024711",
+   "seconds": 21.3,
+   "f2p_total": 11,
+   "f2p_passed": 11,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "...........                                                              [100%]\n11 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "nushell-completion",
+   "model": "sonnet",
+   "attempt": 2,
+   "files": [
+    "src/click/shell_completion.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.138,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 108,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/nushell-completion__ladder-sonnet-a2__oracle__20261206-024732",
+   "seconds": 21.2,
+   "f2p_total": 11,
+   "f2p_passed": 11,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "...........                                                              [100%]\n11 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "nushell-completion",
+   "model": "opus",
+   "attempt": 1,
+   "files": [
+    "src/click/shell_completion.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.2464,
+   "calls": 2,
+   "fresh_calls": 0,
+   "error": null,
+   "patch_lines": 105,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/nushell-completion__ladder-opus-a1__oracle__20261206-024753",
+   "seconds": 21.3,
+   "f2p_total": 11,
+   "f2p_passed": 11,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "...........                                                              [100%]\n11 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "nushell-completion",
+   "model": "opus",
+   "attempt": 2,
+   "files": [
+    "src/click/shell_completion.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.2321,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 86,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/nushell-completion__ladder-opus-a2__oracle__20261206-024814",
+   "seconds": 21.2,
+   "f2p_total": 11,
+   "f2p_passed": 11,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "...........                                                              [100%]\n11 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "option-mutually-exclusive-with",
+   "model": "haiku",
+   "attempt": 1,
+   "files": [
+    "src/click/core.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.0212,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 143,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/option-mutually-exclusive-with__ladder-haiku-a1__oracle__20261206-024836",
+   "seconds": 21.2,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "option-mutually-exclusive-with",
+   "model": "haiku",
+   "attempt": 2,
+   "files": [
+    "src/click/core.py",
+    "src/click/decorators.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.0211,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 142,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/option-mutually-exclusive-with__ladder-haiku-a2__oracle__20261206-024857",
+   "seconds": 21.2,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "option-mutually-exclusive-with",
+   "model": "sonnet",
+   "attempt": 1,
+   "files": [
+    "src/click/core.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.3555,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 170,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/option-mutually-exclusive-with__ladder-sonnet-a1__oracle__20261206-024918",
+   "seconds": 21.3,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "option-mutually-exclusive-with",
+   "model": "sonnet",
+   "attempt": 2,
+   "files": [
+    "src/click/core.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.3415,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 157,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/option-mutually-exclusive-with__ladder-sonnet-a2__oracle__20261206-024939",
+   "seconds": 21.3,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.03s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "option-mutually-exclusive-with",
+   "model": "opus",
+   "attempt": 1,
+   "files": [
+    "src/click/core.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.5804,
+   "calls": 2,
+   "fresh_calls": 0,
+   "error": null,
+   "patch_lines": 161,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/option-mutually-exclusive-with__ladder-opus-a1__oracle__20261206-025001",
+   "seconds": 21.2,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "option-mutually-exclusive-with",
+   "model": "opus",
+   "attempt": 2,
+   "files": [
+    "src/click/core.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.5934,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 164,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/option-mutually-exclusive-with__ladder-opus-a2__oracle__20261206-025022",
+   "seconds": 21.2,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "prompt-max-attempts",
+   "model": "haiku",
+   "attempt": 1,
+   "files": [
+    "src/click/termui.py",
+    "src/click/core.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.0219,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 166,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/prompt-max-attempts__ladder-haiku-a1__oracle__20261206-025043",
+   "seconds": 21.2,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.03s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "prompt-max-attempts",
+   "model": "haiku",
+   "attempt": 2,
+   "files": [
+    "src/click/termui.py",
+    "src/click/core.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.0278,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 193,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/prompt-max-attempts__ladder-haiku-a2__oracle__20261206-025104",
+   "seconds": 21.3,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.03s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "prompt-max-attempts",
+   "model": "sonnet",
+   "attempt": 1,
+   "files": [
+    "src/click/termui.py",
+    "src/click/core.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.3705,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 197,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/prompt-max-attempts__ladder-sonnet-a1__oracle__20261206-025126",
+   "seconds": 21.2,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.03s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "prompt-max-attempts",
+   "model": "sonnet",
+   "attempt": 2,
+   "files": [
+    "src/click/termui.py",
+    "src/click/core.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.3751,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 207,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/prompt-max-attempts__ladder-sonnet-a2__oracle__20261206-025147",
+   "seconds": 21.3,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "prompt-max-attempts",
+   "model": "opus",
+   "attempt": 1,
+   "files": [
+    "src/click/termui.py",
+    "src/click/core.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.7319,
+   "calls": 2,
+   "fresh_calls": 0,
+   "error": null,
+   "patch_lines": 214,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/prompt-max-attempts__ladder-opus-a1__oracle__20261206-025208",
+   "seconds": 21.2,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  },
+  {
+   "task": "prompt-max-attempts",
+   "model": "opus",
+   "attempt": 2,
+   "files": [
+    "src/click/termui.py",
+    "src/click/core.py",
+    "src/click/exceptions.py",
+    "src/click/__init__.py"
+   ],
+   "cost_usd": 0.7131,
+   "calls": 2,
+   "fresh_calls": 2,
+   "error": null,
+   "patch_lines": 142,
+   "reward": 1.0,
+   "harbor_out": ".work/harbor_jobs_blind/prompt-max-attempts__ladder-opus-a2__oracle__20261206-025229",
+   "seconds": 21.3,
+   "f2p_total": 12,
+   "f2p_passed": 12,
+   "failing": [],
+   "p2p_broken": [],
+   "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.03s\n",
+   "classification": {
+    "label": "pass",
+    "spec_gap_tests": [],
+    "model_weakness": []
+   }
+  }
+ ],
+ "resummarised_from": "ladder_20261206-0252.json"
+}

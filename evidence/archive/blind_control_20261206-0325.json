@@ -1,0 +1,1642 @@
+{
+ "at": "20261206-0325",
+ "model": "opus",
+ "ablated_sections": [
+  "## Exact messages",
+  "## Examples"
+ ],
+ "rows": [
+  {
+   "task": "echo-table",
+   "model": "opus",
+   "rounds": [
+    {
+     "round": 0,
+     "instruction_chars": 6176,
+     "uncovered": [
+      "test_col_align_length_error",
+      "test_invalid_alignment_value_is_case_sensitive",
+      "test_row_length_error_reports_first_bad_row_and_writes_nothing",
+      "test_row_length_error_without_headers_uses_first_row",
+      "test_validation_order"
+     ],
+     "lint": [
+      "line 156: asserted literal 'Row 1 has 3 columns, expected 2.' is not stated in instruction.md",
+      "line 168: asserted literal 'Row 1 has 3 columns, expected 2.' is not stated in instruction.md",
+      "line 179: asserted literal \"Invalid alignment 'center', expected 'left' or 'right'.\" is not stated in instruction.md",
+      "line 193: asserted literal \"Invalid alignment 'center', expected 'left' or 'right'.\" is not stated in instruction.md",
+      "line 207: asserted literal 'col_align has 1 entries, expected 2.' is not stated in instruction.md",
+      "line 213: asserted literal 'col_align has 1 entries, expected 2.' is not stated in instruction.md",
+      "line 220: asserted literal 'col_align has 1 entries, expected 2.' is not stated in instruction.md",
+      "line 225: asserted literal \"Invalid alignment 'center', expected 'left' or 'right'.\" is not stated in instruction.md",
+      "line 233: asserted literal 'col_align has 1 entries, expected 2.' is not stated in instruction.md"
+     ],
+     "run": {
+      "task": "echo-table",
+      "model": "opus",
+      "attempt": 1,
+      "files": [
+       "src/click/termui.py",
+       "src/click/__init__.py",
+       "src/click/_compat.py",
+       "src/click/utils.py"
+      ],
+      "cost_usd": 0.3601,
+      "calls": 2,
+      "fresh_calls": 2,
+      "error": null,
+      "patch_lines": 110,
+      "reward": 0.5833333333333334,
+      "harbor_out": ".work/harbor_jobs_blind/echo-table__opus-a1-r0__oracle__20261206-025440",
+      "seconds": 22.1,
+      "f2p_total": 12,
+      "f2p_passed": 7,
+      "failing": [
+       "tests/test_feature_echo_table.py::test_col_align_length_error",
+       "tests/test_feature_echo_table.py::test_invalid_alignment_value_is_case_sensitive",
+       "tests/test_feature_echo_table.py::test_row_length_error_reports_first_bad_row_and_writes_nothing",
+       "tests/test_feature_echo_table.py::test_row_length_error_without_headers_uses_first_row",
+       "tests/test_feature_echo_table.py::test_validation_order"
+      ],
+      "p2p_broken": [],
+      "f2p_log_tail": "       AssertionError: assert 'Row 1 has 3 ...as 2 columns.' == 'Row 1 has 3 ..., expected 2.'\nE         \nE         - Row 1 has 3 columns, expected 2.\nE         + Row 1 has 3 cells but the table has 2 columns.\n\ntests/test_feature_echo_table.py:168: AssertionError\n________________ test_invalid_alignment_value_is_case_sensitive ________________\n\n    def test_invalid_alignment_value_is_case_sensitive():\n        def body_center():\n            click.echo_table([[\"a\", \"b\"]], col_align=[\"center\", \"left\"])\n    \n        result = _invoke(body_center)\n        assert result.exit_code == 1\n        assert isinstance(result.exception, ValueError)\n>       assert (\n            str(result.exception)\n            == \"Invalid alignment 'center', expected 'left' or 'right'.\"\n        )\nE       assert \"Invalid col_...' or 'right'.\" == \"Invalid alig...' or 'right'.\"\nE         \nE         - Invalid alignment 'center', expected 'left' or 'right'.\nE         ?              ^ --\nE         + Invalid col_align value 'center', expected 'left' or 'right'.\nE         ?         ++++     ^^^^^\n\ntests/test_feature_echo_table.py:179: AssertionError\n_________________________ test_col_align_length_error __________________________\n\n    def test_col_align_length_error():\n        def body():\n            click.echo_table([[\"a\", \"b\"]], col_align=[\"left\"])\n    \n        result = _invoke(body)\n        assert result.exit_code == 1\n        assert isinstance(result.exception, ValueError)\n>       assert str(result.exception) == \"col_align has 1 entries, expected 2.\"\nE       AssertionError: assert 'col_align ha...as 2 columns.' == 'col_align ha..., expected 2.'\nE         \nE         - col_align has 1 entries, expected 2.\nE         + col_align has 1 entries but the table has 2 columns.\n\ntests/test_feature_echo_table.py:207: AssertionError\n____________________________ test_validation_order _____________________________\n\n    def test_validation_order():\n        # Length error wins over invalid value.\n        with pytest.raises(ValueError) as excinfo:\n            click.echo_table([[\"a\", \"b\"]], col_align=[\"center\"])\n>       assert str(excinfo.value) == \"col_align has 1 entries, expected 2.\"\nE       AssertionError: assert 'col_align ha...as 2 columns.' == 'col_align ha..., expected 2.'\nE         \nE         - col_align has 1 entries, expected 2.\nE         + col_align has 1 entries but the table has 2 columns.\n\ntests/test_feature_echo_table.py:220: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_echo_table.py::test_row_length_error_reports_first_bad_row_and_writes_nothing\nFAILED tests/test_feature_echo_table.py::test_row_length_error_without_headers_uses_first_row\nFAILED tests/test_feature_echo_table.py::test_invalid_alignment_value_is_case_sensitive\nFAILED tests/test_feature_echo_table.py::test_col_align_length_error - Assert...\nFAILED tests/test_feature_echo_table.py::test_validation_order - AssertionErr...\n5 failed, 7 passed in 0.03s\n"
+     },
+     "classification": {
+      "label": "spec-gap",
+      "spec_gap_tests": [
+       "test_col_align_length_error",
+       "test_invalid_alignment_value_is_case_sensitive",
+       "test_row_length_error_reports_first_bad_row_and_writes_nothing",
+       "test_row_length_error_without_headers_uses_first_row",
+       "test_validation_order"
+      ],
+      "model_weakness": []
+     },
+     "coverage": {
+      "test_headers_default_left_alignment_and_return_none": {
+       "checks": [
+        {
+         "behaviour": "exit code 0 when the command finishes normally",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "function returns None",
+         "source": "spec",
+         "quote": "writes a table and returns `None`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "integer cell 30 is rendered as '30' via str()",
+         "source": "spec",
+         "quote": "Every cell value and every header value is converted with the built-in `str()` before it is measured or printed.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "header line printed first, formatted like a row",
+         "source": "spec",
+         "quote": "The header line, formatted like a row.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "rule line of dashes matching column widths, joined by two spaces",
+         "source": "spec",
+         "quote": "A rule line made of one group of `-` characters per column. Each group is exactly as long as the column's width. Groups are joined by two spaces.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "column width is the maximum display width, with the header counted",
+         "source": "spec",
+         "quote": "The width of each column is the largest display width among all cells in that column. The header cell counts when headers are given.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "default alignment is left (spaces after the text)",
+         "source": "spec",
+         "quote": "When `col_align` is `None`, every column is left-aligned.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "cells joined by exactly two spaces",
+         "source": "spec",
+         "quote": "Its padded cells are joined by exactly two spaces",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "last column padded, trailing spaces kept",
+         "source": "spec",
+         "quote": "Every column is padded, including the last one. Trailing spaces are kept and not stripped.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "each line ends with a newline",
+         "source": "spec",
+         "quote": "Each line ends with a newline.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "data rows printed in their original order after the rule",
+         "source": "spec",
+         "quote": "The data rows, in their original order.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "output captured by CliRunner",
+         "source": "spec",
+         "quote": "Output is captured by `click.testing.CliRunner`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_right_alignment_no_headers_styled_cells_unstyled_output": {
+       "checks": [
+        {
+         "behaviour": "exit code 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "right column pads before the text",
+         "source": "spec",
+         "quote": "A `\"right\"` column adds them before the text.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "col_align entry i sets the alignment of column i",
+         "source": "spec",
+         "quote": "Entry *i* sets the alignment of column *i*.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "no header or rule line without headers",
+         "source": "spec",
+         "quote": "Without headers, no header line or rule line is printed.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "styled cell width computed without ANSI codes",
+         "source": "spec",
+         "quote": "Column widths are always computed from the unstyled text.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "ANSI styles stripped when output is not a terminal",
+         "source": "spec",
+         "quote": "ANSI styles are removed when the destination is not a terminal, exactly as `click.echo` does.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "last right-aligned column and joining produce the exact lines",
+         "source": "spec",
+         "quote": "Each cell, including header cells, is padded with spaces to its column's width.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_positional_args_tuples_and_generator_rows": {
+       "checks": [
+        {
+         "behaviour": "exit code 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "all parameters accepted positionally and by keyword",
+         "source": "spec",
+         "quote": "All parameters may be passed by position or by keyword, using the names shown above.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "generator or iterator accepted as rows",
+         "source": "spec",
+         "quote": "`rows` may be any iterable of sequences, including a generator.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "tuples accepted for headers and col_align",
+         "source": "spec",
+         "quote": "`headers` and `col_align` may be any sequence, such as a list or a tuple.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "consecutive calls produce the concatenated expected output",
+         "source": "spec",
+         "quote": "Every line is written through `click.echo`, using the same `file` and `err` arguments.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_cell_conversion_with_str": {
+       "checks": [
+        {
+         "behaviour": "None, 5 and b'x' are converted with str()",
+         "source": "spec",
+         "quote": "Every cell value and every header value is converted with the built-in `str()` before it is measured or printed.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "single (last) column padded to the column width",
+         "source": "spec",
+         "quote": "Every column is padded, including the last one.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "one line per row, each with a newline",
+         "source": "spec",
+         "quote": "Each row becomes one line.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "output written to the given file",
+         "source": "spec",
+         "quote": "A given `file` receives the output.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_styles_kept_with_color_and_widths_from_unstyled_text": {
+       "checks": [
+        {
+         "behaviour": "exit code 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "color=True on CliRunner keeps ANSI styles",
+         "source": "spec",
+         "quote": "Use the existing `click.echo` color resolution, such as forcing color via `CliRunner(...).invoke(..., color=True)`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "original styled cell text is kept unchanged in the output",
+         "source": "spec",
+         "quote": "The original text of each cell, including any ANSI codes, is kept unchanged.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "unstyled output aligns the same as plain output",
+         "source": "spec",
+         "quote": "Columns therefore line up both with and without styling.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_empty_rows": {
+       "checks": [
+        {
+         "behaviour": "exit code 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "empty rows with headers prints only the header and rule lines",
+         "source": "spec",
+         "quote": "If `rows` is empty and `headers` is given, only the header line and the rule line are written.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "rule widths equal the header widths; groups joined by two spaces",
+         "source": "spec",
+         "quote": "A rule line made of one group of `-` characters per column. Each group is exactly as long as the column's width. Groups are joined by two spaces.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "output ends with a newline",
+         "source": "spec",
+         "quote": "Each line ends with a newline.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "no rows and no headers writes nothing; invalid col_align is not validated",
+         "source": "spec",
+         "quote": "If `rows` is empty and `headers` is `None`, nothing is written and no error is raised. `col_align` is not validated in this case.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_err_and_file_destinations": {
+       "checks": [
+        {
+         "behaviour": "exit code 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "err=True writes to stderr and leaves stdout empty",
+         "source": "spec",
+         "quote": "`err=True` writes to stderr.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "file argument receives the output; stdout is empty",
+         "source": "spec",
+         "quote": "A given `file` receives the output.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_row_length_error_reports_first_bad_row_and_writes_nothing": {
+       "checks": [
+        {
+         "behaviour": "ValueError is result.exception and exit code is 1",
+         "source": "spec",
+         "quote": "Under `CliRunner.invoke`, `result.exception` is the `ValueError` and `result.exit_code` is `1`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact message 'Row 1 has 3 columns, expected 2.'",
+         "source": "none",
+         "quote": null,
+         "quote_valid": false
+        },
+        {
+         "behaviour": "index is 0-based among data rows",
+         "source": "spec",
+         "quote": "The message gives the row's 0-based index among the data rows.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "first mismatching row reported",
+         "source": "spec",
+         "quote": "The first mismatching row is the one reported.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "nothing written before the error",
+         "source": "spec",
+         "quote": "When a `ValueError` is raised, nothing has been written to the output stream.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "not turned into a usage error (no 'Error:')",
+         "source": "spec",
+         "quote": "It propagates as a normal Python exception and is not turned into a click usage error.",
+         "quote_valid": true
+        }
+       ],
+       "covered": false
+      },
+      "test_row_length_error_without_headers_uses_first_row": {
+       "checks": [
+        {
+         "behaviour": "column count taken from the first row without headers",
+         "source": "spec",
+         "quote": "Otherwise, the number of columns is the length of the first row.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "ValueError with exit code 1",
+         "source": "spec",
+         "quote": "Under `CliRunner.invoke`, `result.exception` is the `ValueError` and `result.exit_code` is `1`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact message 'Row 1 has 3 columns, expected 2.'",
+         "source": "none",
+         "quote": null,
+         "quote_valid": false
+        },
+        {
+         "behaviour": "nothing written",
+         "source": "spec",
+         "quote": "When a `ValueError` is raised, nothing has been written to the output stream.",
+         "quote_valid": true
+        }
+       ],
+       "covered": false
+      },
+      "test_invalid_alignment_value_is_case_sensitive": {
+       "checks": [
+        {
+         "behaviour": "invalid value raises ValueError, exit code 1",
+         "source": "spec",
+         "quote": "If any `col_align` entry is not `\"left\"` or `\"right\"`, a `ValueError` is raised.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact message \"Invalid alignment 'center', expected 'left' or 'right'.\" with repr of the bad value",
+         "source": "none",
+         "quote": null,
+         "quote_valid": false
+        },
+        {
+         "behaviour": "'Right' rejected (case-sensitive check)",
+         "source": "spec",
+         "quote": "The check is case-sensitive.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "nothing written",
+         "source": "spec",
+         "quote": "When a `ValueError` is raised, nothing has been written to the output stream.",
+         "quote_valid": true
+        }
+       ],
+       "covered": false
+      },
+      "test_col_align_length_error": {
+       "checks": [
+        {
+         "behaviour": "length mismatch raises ValueError, exit code 1",
+         "source": "spec",
+         "quote": "If `col_align` has a different length than the number of columns, a `ValueError` is raised.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact message 'col_align has 1 entries, expected 2.'",
+         "source": "none",
+         "quote": null,
+         "quote_valid": false
+        },
+        {
+         "behaviour": "nothing written",
+         "source": "spec",
+         "quote": "When a `ValueError` is raised, nothing has been written to the output stream.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "column count comes from headers when given",
+         "source": "spec",
+         "quote": "If `headers` is not `None`, the number of columns is `len(headers)`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": false
+      },
+      "test_validation_order": {
+       "checks": [
+        {
+         "behaviour": "length error wins over invalid value",
+         "source": "spec",
+         "quote": "When both the length and a value are wrong, the length error is reported.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "invalid value wins over bad row length; length wins over bad row length",
+         "source": "spec",
+         "quote": "Checks run in this order:\n    1. `col_align` length.\n    2. `col_align` values.\n    3. Row lengths.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact messages for the col_align length and alignment errors",
+         "source": "none",
+         "quote": null,
+         "quote_valid": false
+        }
+       ],
+       "covered": false
+      }
+     }
+    },
+    {
+     "round": 1,
+     "instruction_chars": 8360,
+     "uncovered": [],
+     "lint": [],
+     "run": {
+      "task": "echo-table",
+      "model": "opus",
+      "attempt": 1,
+      "files": [
+       "src/click/termui.py",
+       "src/click/__init__.py",
+       "src/click/utils.py",
+       "src/click/_compat.py"
+      ],
+      "cost_usd": 0.3764,
+      "calls": 2,
+      "fresh_calls": 2,
+      "error": null,
+      "patch_lines": 105,
+      "reward": 1.0,
+      "harbor_out": ".work/harbor_jobs_blind/echo-table__opus-a1-r1__oracle__20261206-025649",
+      "seconds": 456.9,
+      "f2p_total": 12,
+      "f2p_passed": 12,
+      "failing": [],
+      "p2p_broken": [],
+      "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n"
+     },
+     "classification": {
+      "label": "pass",
+      "spec_gap_tests": [],
+      "model_weakness": []
+     },
+     "coverage": {
+      "test_headers_default_left_alignment_and_return_none": {
+       "checks": [
+        {
+         "behaviour": "command exits with code 0 after finishing normally",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "echo_table returns None",
+         "source": "spec",
+         "quote": "writes a table and returns `None`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "output is captured by CliRunner (stdout)",
+         "source": "spec",
+         "quote": "Output is captured by `click.testing.CliRunner`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "header line comes first, then the rule, then data rows in order",
+         "source": "spec",
+         "quote": "When `headers` is not `None`, the output has this order:",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "header line is formatted like a row",
+         "source": "spec",
+         "quote": "The header line, formatted like a row.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "rule line uses dashes as long as each column's width",
+         "source": "spec",
+         "quote": "A rule line made of one group of `-` characters per column. Each group is exactly as long as the column's width.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "column width is the widest cell, header included",
+         "source": "spec",
+         "quote": "The width of each column is the largest display width among all cells in that column. The header cell counts when headers are given.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "integer cells are converted with str",
+         "source": "spec",
+         "quote": "Every cell value and every header value is converted with the built-in `str()` before it is measured or printed.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "columns are left-aligned by default",
+         "source": "spec",
+         "quote": "When `col_align` is `None`, every column is left-aligned.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the last column is padded and trailing spaces are kept",
+         "source": "spec",
+         "quote": "Every column is padded, including the last one. Trailing spaces are kept and not stripped.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "cells are joined by two spaces",
+         "source": "spec",
+         "quote": "Its padded cells are joined by exactly two spaces",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "each line ends with a newline",
+         "source": "spec",
+         "quote": "Each line ends with a newline.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_right_alignment_no_headers_styled_cells_unstyled_output": {
+       "checks": [
+        {
+         "behaviour": "exit code 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "a right column pads before the text",
+         "source": "spec",
+         "quote": "A `\"right\"` column adds them before the text.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "entry i of col_align sets the alignment of column i",
+         "source": "spec",
+         "quote": "Entry *i* sets the alignment of column *i*.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "no header or rule line without headers",
+         "source": "spec",
+         "quote": "Without headers, no header line or rule line is printed.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "ANSI styles are stripped when the output is not a terminal",
+         "source": "spec",
+         "quote": "ANSI styles are removed when the destination is not a terminal, exactly as `click.echo` does.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the styled cell's width is measured on its unstyled text",
+         "source": "spec",
+         "quote": "Column widths are always computed from the unstyled text.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the last column is padded, and right padding comes before the text",
+         "source": "spec",
+         "quote": "Every column is padded, including the last one.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_positional_args_tuples_and_generator_rows": {
+       "checks": [
+        {
+         "behaviour": "exit code 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "all parameters can be passed by position or by keyword",
+         "source": "spec",
+         "quote": "All parameters may be passed by position or by keyword, using the names shown above.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "generator and iterator rows are accepted",
+         "source": "spec",
+         "quote": "`rows` may be any iterable of sequences, including a generator.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "tuple headers and tuple col_align are accepted",
+         "source": "spec",
+         "quote": "`headers` and `col_align` may be any sequence, such as a list or a tuple.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "output matches both example tables in sequence",
+         "source": "spec",
+         "quote": "Each row becomes one line.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_cell_conversion_with_str": {
+       "checks": [
+        {
+         "behaviour": "None, 5 and b\"x\" render as 'None', '5' and \"b'x'\"",
+         "source": "spec",
+         "quote": "Every cell value and every header value is converted with the built-in `str()` before it is measured or printed.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "output goes to the given file",
+         "source": "spec",
+         "quote": "A given `file` receives the output.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "every line is padded to the column width, including the last column",
+         "source": "spec",
+         "quote": "Every column is padded, including the last one. Trailing spaces are kept and not stripped.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "one newline per row",
+         "source": "spec",
+         "quote": "Each line ends with a newline.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_styles_kept_with_color_and_widths_from_unstyled_text": {
+       "checks": [
+        {
+         "behaviour": "exit code 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "color=True on CliRunner keeps the styles",
+         "source": "spec",
+         "quote": "Use the existing `click.echo` color resolution, such as forcing color via `CliRunner(...).invoke(..., color=True)`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the original styled cell text is kept unchanged",
+         "source": "spec",
+         "quote": "The original text of each cell, including any ANSI codes, is kept unchanged. Only spaces are added.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "unstyled output lines up the same as the plain example",
+         "source": "spec",
+         "quote": "Columns therefore line up both with and without styling.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_empty_rows": {
+       "checks": [
+        {
+         "behaviour": "exit code 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "empty rows with headers write only the header and the rule",
+         "source": "spec",
+         "quote": "If `rows` is empty and `headers` is given, only the header line and the rule line are written.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the output ends with a newline",
+         "source": "spec",
+         "quote": "Each line ends with a newline.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "empty rows without headers write nothing and do not validate col_align",
+         "source": "spec",
+         "quote": "If `rows` is empty and `headers` is `None`, nothing is written and no error is raised. `col_align` is not validated in this case.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_err_and_file_destinations": {
+       "checks": [
+        {
+         "behaviour": "exit code 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "err=True writes to stderr, not stdout",
+         "source": "spec",
+         "quote": "`err=True` writes to stderr.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "a given file receives the output and CliRunner output stays empty",
+         "source": "spec",
+         "quote": "A given `file` receives the output.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_row_length_error_reports_first_bad_row_and_writes_nothing": {
+       "checks": [
+        {
+         "behaviour": "exit code 1 with result.exception set to the ValueError",
+         "source": "spec",
+         "quote": "Under `CliRunner.invoke`, `result.exception` is the `ValueError` and `result.exit_code` is `1`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the message format for row length",
+         "source": "spec",
+         "quote": "Row length: `Row {row_index} has {len(row)} columns, expected {number_of_columns}.`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the index is 0-based among data rows, excluding the header",
+         "source": "spec",
+         "quote": "The message gives the row's 0-based index among the data rows. The header row is not counted.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the first mismatching row is reported",
+         "source": "spec",
+         "quote": "The first mismatching row is the one reported.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the number of columns comes from headers",
+         "source": "spec",
+         "quote": "If `headers` is not `None`, the number of columns is `len(headers)`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "nothing is written when an error is raised",
+         "source": "spec",
+         "quote": "When a `ValueError` is raised, nothing has been written to the output stream.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "no 'Error:' text is written",
+         "source": "spec",
+         "quote": "No `Error:` text is written to the output.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_row_length_error_without_headers_uses_first_row": {
+       "checks": [
+        {
+         "behaviour": "exit code 1 with a ValueError exception",
+         "source": "spec",
+         "quote": "Under `CliRunner.invoke`, `result.exception` is the `ValueError` and `result.exit_code` is `1`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the column count comes from the first row when there are no headers",
+         "source": "spec",
+         "quote": "Otherwise, the number of columns is the length of the first row.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the exact row-length message",
+         "source": "spec",
+         "quote": "Row length: `Row {row_index} has {len(row)} columns, expected {number_of_columns}.`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "nothing is written",
+         "source": "spec",
+         "quote": "When a `ValueError` is raised, nothing has been written to the output stream.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_invalid_alignment_value_is_case_sensitive": {
+       "checks": [
+        {
+         "behaviour": "exit code 1 with a ValueError exception",
+         "source": "spec",
+         "quote": "Under `CliRunner.invoke`, `result.exception` is the `ValueError` and `result.exit_code` is `1`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the exact invalid-alignment message using repr of the entry",
+         "source": "spec",
+         "quote": "Invalid alignment: `Invalid alignment {repr(entry)}, expected 'left' or 'right'.`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'Right' is rejected because the check is case-sensitive",
+         "source": "spec",
+         "quote": "The check is case-sensitive.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the first invalid entry is reported even when it is not at index 0",
+         "source": "spec",
+         "quote": "Entries are checked in order and the first invalid entry is reported.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "nothing is written",
+         "source": "spec",
+         "quote": "When a `ValueError` is raised, nothing has been written to the output stream.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_col_align_length_error": {
+       "checks": [
+        {
+         "behaviour": "exit code 1 with a ValueError exception",
+         "source": "spec",
+         "quote": "Under `CliRunner.invoke`, `result.exception` is the `ValueError` and `result.exit_code` is `1`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the exact col_align length message",
+         "source": "spec",
+         "quote": "col_align length: `col_align has {len(col_align)} entries, expected {number_of_columns}.`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "nothing is written",
+         "source": "spec",
+         "quote": "When a `ValueError` is raised, nothing has been written to the output stream.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "a direct call raises a plain ValueError",
+         "source": "spec",
+         "quote": "It propagates as a normal Python exception and is not turned into a click usage error.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the expected count comes from headers when they are given",
+         "source": "spec",
+         "quote": "If `headers` is not `None`, the number of columns is `len(headers)`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_validation_order": {
+       "checks": [
+        {
+         "behaviour": "the length error wins over an invalid value",
+         "source": "spec",
+         "quote": "When both the length and a value are wrong, the length error is reported.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "an invalid value wins over a bad row length",
+         "source": "spec",
+         "quote": "(value error wins over row length)",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the length error wins over a bad row length",
+         "source": "spec",
+         "quote": "Checks run in this order:\n    1. `col_align` length.\n    2. `col_align` values.\n    3. Row lengths.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      }
+     }
+    }
+   ],
+   "instruction_repaired": true,
+   "final_label": "pass",
+   "final_reward": 1.0,
+   "latent_uncovered_passed": [],
+   "matrix_after_repair": {
+    "ok": true,
+    "nop": [
+     0.0,
+     0.0
+    ],
+    "oracle": [
+     1.0,
+     1.0
+    ]
+   },
+   "ablated_chars": 1975,
+   "lint_on_ablated": [
+    "line 156: asserted literal 'Row 1 has 3 columns, expected 2.' is not stated in instruction.md",
+    "line 168: asserted literal 'Row 1 has 3 columns, expected 2.' is not stated in instruction.md",
+    "line 179: asserted literal \"Invalid alignment 'center', expected 'left' or 'right'.\" is not stated in instruction.md",
+    "line 193: asserted literal \"Invalid alignment 'center', expected 'left' or 'right'.\" is not stated in instruction.md",
+    "line 207: asserted literal 'col_align has 1 entries, expected 2.' is not stated in instruction.md",
+    "line 213: asserted literal 'col_align has 1 entries, expected 2.' is not stated in instruction.md",
+    "line 220: asserted literal 'col_align has 1 entries, expected 2.' is not stated in instruction.md",
+    "line 225: asserted literal \"Invalid alignment 'center', expected 'left' or 'right'.\" is not stated in instruction.md",
+    "line 233: asserted literal 'col_align has 1 entries, expected 2.' is not stated in instruction.md"
+   ],
+   "detected": true,
+   "closed": true,
+   "final_instruction": "# click.echo_table for aligned tabular output\n\n## Background\n\nCLI tools often need to print small aligned tables, such as lists of resources with their status and size. Click already measures text internally while ignoring ANSI styling, but it gives users no public way to print aligned columns. Users currently write their own padding code, which often breaks when cells contain `click.style()` output. A new `click.echo_table` function should print aligned tables through `click.echo`.\n\n## Requirements\n\n1. `click.echo_table(rows, headers=None, col_align=None, file=None, err=False)` writes a table and returns `None`.\n\n2. **Cell conversion.** Every cell value and every header value is converted with the built-in `str()` before it is measured or printed.\n   - `None` becomes `\"None\"`.\n   - `5` becomes `\"5\"`.\n   - `b\"x\"` becomes `\"b'x'\"`.\n\n3. **Number of columns.**\n   - If `headers` is not `None`, the number of columns is `len(headers)`.\n   - Otherwise, the number of columns is the length of the first row.\n\n4. **Display width.** The display width of a cell is the number of characters in its string after all ANSI escape sequences are removed, the same way `click.unstyle` removes them. For example, `click.style(\"ok\", fg=\"green\")` has a display width of 2.\n\n5. **Column width.** The width of each column is the largest display width among all cells in that column. The header cell counts when headers are given. An empty string has width 0.\n\n6. **Padding and alignment.**\n   - Each cell, including header cells, is padded with spaces to its column's width.\n   - A `\"left\"` column adds the spaces after the text. A `\"right\"` column adds them before the text.\n   - Every column is padded, including the last one. Trailing spaces are kept and not stripped.\n   - The original text of each cell, including any ANSI codes, is kept unchanged. Only spaces are added.\n\n7. **Line format.**\n   - Each row becomes one line. Its padded cells are joined by exactly two spaces (`\"  \"`).\n   - Each line ends with a newline.\n   - No leading indentation, borders, or extra separators are added.\n\n8. **Header and rule.** When `headers` is not `None`, the output has this order:\n   1. The header line, formatted like a row.\n   2. A rule line made of one group of `-` characters per column. Each group is exactly as long as the column's width. Groups are joined by two spaces.\n   3. The data rows, in their original order.\n\n   Without headers, no header line or rule line is printed.\n\n9. **Default alignment.** When `col_align` is `None`, every column is left-aligned.\n\n10. **Explicit alignment.** When `col_align` is given, it must be a sequence with exactly one entry per column. Entry *i* sets the alignment of column *i*. Each entry must be exactly the string `\"left\"` or `\"right\"`. The check is case-sensitive.\n\n11. **Error: `col_align` length.** If `col_align` has a different length than the number of columns, a `ValueError` is raised. Its message (`str(exc)`) is exactly the col_align length message given in **Exact messages**, where the first number is `len(col_align)` and the second is the number of columns (from `headers` when given, otherwise from the first row).\n\n12. **Error: invalid alignment value.** If any `col_align` entry is not `\"left\"` or `\"right\"`, a `ValueError` is raised. When both the length and a value are wrong, the length error is reported. Entries are checked in order and the first invalid entry is reported. The message is exactly the invalid-alignment message given in **Exact messages**, containing the `repr()` of the invalid entry (for example `'center'` or `'Right'`).\n\n13. **Error: row length.**\n    - If any row has a different number of cells than the number of columns, a `ValueError` is raised.\n    - The message gives the row's 0-based index among the data rows. The header row is not counted.\n    - The first mismatching row is the one reported.\n    - The message is exactly the row-length message given in **Exact messages**, with the row's 0-based index, that row's number of cells, and the expected number of columns.\n\n14. **Validation happens before output.** All validation finishes before anything is written. When a `ValueError` is raised, nothing has been written to the output stream.\n\n15. **Validation order.** Checks run in this order:\n    1. `col_align` length.\n    2. `col_align` values.\n    3. Row lengths.\n\n16. **Empty input.**\n    - If `rows` is empty and `headers` is given, only the header line and the rule line are written.\n    - If `rows` is empty and `headers` is `None`, nothing is written and no error is raised. `col_align` is not validated in this case.\n\n17. **Accepted input types.**\n    - `rows` may be any iterable of sequences, including a generator. It is consumed only once.\n    - `headers` and `col_align` may be any sequence, such as a list or a tuple.\n\n18. **Output stream.** Every line is written through `click.echo`, using the same `file` and `err` arguments.\n    - `file=None` and `err=False` write to stdout.\n    - `err=True` writes to stderr.\n    - A given `file` receives the output.\n\n19. **Interaction with existing features.**\n    - Output is captured by `click.testing.CliRunner`.\n    - ANSI styles are removed when the destination is not a terminal, exactly as `click.echo` does.\n    - Column widths are always computed from the unstyled text. Columns therefore line up both with and without styling.\n\n20. **Errors are not usage errors.** A `ValueError` from `echo_table` is a programming error.\n    - It propagates as a normal Python exception and is not turned into a click usage error.\n    - Under `CliRunner.invoke`, `result.exception` is the `ValueError` and `result.exit_code` is `1`. No `Error:` text is written to the output.\n\n## Exact messages\n\nThe `ValueError` messages are exactly as follows (placeholders in braces):\n\n- col_align length: `col_align has {len(col_align)} entries, expected {number_of_columns}.`\n- Invalid alignment: `Invalid alignment {repr(entry)}, expected 'left' or 'right'.`\n- Row length: `Row {row_index} has {len(row)} columns, expected {number_of_columns}.`\n\n## Examples\n\n- `click.echo_table([[\"a\", \"b\"]], col_align=[\"left\"])` raises `ValueError(\"col_align has 1 entries, expected 2.\")`.\n- `click.echo_table([[\"a\", \"b\"]], headers=[\"x\", \"y\"], col_align=(\"left\",))` raises `ValueError(\"col_align has 1 entries, expected 2.\")`.\n- `click.echo_table([[\"a\", \"b\"]], col_align=[\"center\"])` raises `ValueError(\"col_align has 1 entries, expected 2.\")` (length error wins).\n- `click.echo_table([[\"a\", \"b\"]], col_align=[\"center\", \"left\"])` raises `ValueError(\"Invalid alignment 'center', expected 'left' or 'right'.\")`.\n- `click.echo_table([[\"a\", \"b\"]], col_align=(\"left\", \"Right\"))` raises `ValueError(\"Invalid alignment 'Right', expected 'left' or 'right'.\")`.\n- `click.echo_table([[\"a\", \"b\"], [\"c\"]], col_align=[\"center\", \"left\"])` raises the invalid-alignment error for `'center'` (value error wins over row length).\n- `click.echo_table([[\"a\", \"b\"], [\"c\", \"d\", \"e\"], [\"f\"]], headers=[\"h1\", \"h2\"])` raises `ValueError(\"Row 1 has 3 columns, expected 2.\")` and writes nothing.\n- `click.echo_table([[\"a\", \"b\"], [\"c\", \"d\", \"e\"]])` raises `ValueError(\"Row 1 has 3 columns, expected 2.\")` and writes nothing.\n\n## Public API\n\n```python\nclick.echo_table(\n    rows: collections.abc.Iterable[collections.abc.Sequence[typing.Any]],\n    headers: collections.abc.Sequence[typing.Any] | None = None,\n    col_align: collections.abc.Sequence[str] | None = None,\n    file: typing.IO[typing.Any] | None = None,\n    err: bool = False,\n) -> None\n```\n\n- Import it from the top-level package as `click.echo_table` (`from click import echo_table`).\n- All parameters may be passed by position or by keyword, using the names shown above.\n- `click.echo_table` is the only new public name.\n\n## Out of scope\n\n- The behaviour and signature of `click.echo`, `click.secho`, `click.style`, and `click.unstyle` do not change.\n- No changes to help formatting, `HelpFormatter`, or `wrap_text`.\n- No `color` parameter. Use the existing `click.echo` color resolution, such as forcing color via `CliRunner(...).invoke(..., color=True)`.\n- No borders, box drawing, wrapping, truncation, maximum widths, or `\"center\"` alignment.\n- No East Asian wide-character width calculation. Width is the character count after ANSI codes are removed.\n- No paging and no automatic terminal-width fitting.\n"
+  },
+  {
+   "task": "option-mutually-exclusive-with",
+   "model": "opus",
+   "rounds": [
+    {
+     "round": 0,
+     "instruction_chars": 6110,
+     "uncovered": [
+      "test_conflict_reports_usage_error_in_standalone_mode",
+      "test_display_names_for_arguments_and_options",
+      "test_environment_is_explicit_but_default_map_and_defaults_are_not",
+      "test_groups_check_own_level_and_argument_rejects_keyword",
+      "test_one_sided_both_sided_and_check_order",
+      "test_prompt_counts_as_explicit",
+      "test_standalone_false_propagates_usage_error_after_callbacks",
+      "test_unknown_name_raises_type_error_on_context_creation"
+     ],
+     "lint": [
+      "line 65: asserted literal 'json=True csv=False' is not stated in instruction.md",
+      "line 69: asserted literal 'json=False csv=True' is not stated in instruction.md",
+      "line 107: asserted literal \"Error: Option '--json' cannot be used together with '--csv'.\" is not stated in instruction.md",
+      "line 115: asserted literal 'json=True csv=True' is not stated in instruction.md",
+      "line 226: asserted literal \"Error: Option '--json' cannot be used together with '--csv'.\" is not stated in instruction.md",
+      "line 241: asserted literal \"Error: Option '--json' cannot be used together with '--csv'.\" is not stated in instruction.md",
+      "line 266: asserted literal \"Error: Option '--json' cannot be used together with '--csv'.\" is not stated in instruction.md",
+      "line 322: asserted literal 'Usage: cli [OPTIONS]' is not stated in instruction.md",
+      "line 352: asserted literal \"Option '--json' cannot be used together with '--csv'.\" is not stated in instruction.md",
+      "line 393: asserted literal 'json=True csv=True' is not stated in instruction.md",
+      "line 417: asserted literal \"Error: Option '--json' cannot be used together with '--csv'.\" is not stated in instruction.md",
+      "line 49: asserted literal 'Usage: cli [OPTIONS]' is not stated in instruction.md",
+      "line 50: asserted literal \"Try 'cli --help' for help.\" is not stated in instruction.md",
+      "line 51: asserted literal \"Error: Option '--json' cannot be used together with '--csv'.\" is not stated in instruction.md"
+     ],
+     "run": {
+      "task": "option-mutually-exclusive-with",
+      "model": "opus",
+      "attempt": 1,
+      "files": [
+       "src/click/core.py",
+       "src/click/__init__.py"
+      ],
+      "cost_usd": 0.5609,
+      "calls": 2,
+      "fresh_calls": 2,
+      "error": null,
+      "patch_lines": 139,
+      "reward": 0.0,
+      "harbor_out": ".work/harbor_jobs_blind/option-mutually-exclusive-with__opus-a1-r0__oracle__20261206-032449",
+      "seconds": 19.0,
+      "f2p_total": 12,
+      "f2p_passed": 0,
+      "failing": [
+       "tests/test_feature_option_mutually_exclusive_with.py::test_attribute_is_always_a_list",
+       "tests/test_feature_option_mutually_exclusive_with.py::test_conflict_reports_usage_error_in_standalone_mode",
+       "tests/test_feature_option_mutually_exclusive_with.py::test_display_names_for_arguments_and_options",
+       "tests/test_feature_option_mutually_exclusive_with.py::test_each_option_alone_or_none_is_allowed",
+       "tests/test_feature_option_mutually_exclusive_with.py::test_eager_help_and_resilient_parsing_skip_conflict",
+       "tests/test_feature_option_mutually_exclusive_with.py::test_environment_is_explicit_but_default_map_and_defaults_are_not",
+       "tests/test_feature_option_mutually_exclusive_with.py::test_groups_check_own_level_and_argument_rejects_keyword",
+       "tests/test_feature_option_mutually_exclusive_with.py::test_one_sided_both_sided_and_check_order",
+       "tests/test_feature_option_mutually_exclusive_with.py::test_parameter_errors_take_precedence_and_invoke_is_unchecked",
+       "tests/test_feature_option_mutually_exclusive_with.py::test_prompt_counts_as_explicit",
+       "tests/test_feature_option_mutually_exclusive_with.py::test_standalone_false_propagates_usage_error_after_callbacks",
+       "tests/test_feature_option_mutually_exclusive_with.py::test_unknown_name_raises_type_error_on_context_creation"
+      ],
+      "p2p_broken": [
+       "tests/test_abort_interrupt.py::test_interrupt_while_exiting_after_success",
+       "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-1]",
+       "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-2]",
+       "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-None]",
+       "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[prompt-1]",
+       "tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[prompt-None]",
+       "tests/test_abort_interrupt.py::test_interrupt_while_reporting_error",
+       "tests/test_abort_interrupt.py::test_late_interrupt_with_disabled_standalone_mode",
+       "tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs0-pass_argv0]",
+       "tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs1-pass_argv1]",
+       "tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs2-pass_argv2]",
+       "tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs3-pass_argv3]",
+       "tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs4-pass_argv4]",
+       "tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs5-pass_argv5]",
+       "tests/test_arguments.py::test_argument_get_help_record_never_none[None]",
+       "tests/test_arguments.py::test_argument_get_help_record_never_none[documented]",
+       "tests/test_arguments.py::test_argument_get_help_record_never_none[empty]",
+       "tests/test_arguments.py::test_argument_help",
+       "tests/test_arguments.py::test_argument_help_deprecated_without_help_lists_all",
+       "tests/test_arguments.py::test_argument_help_empty_string_lists_all",
+       "tests/test_arguments.py::test_argument_help_lists_undocumented_arguments",
+       "tests/test_arguments.py::test_argument_help_optional_metavar",
+       "tests/test_arguments.py::test_argument_help_options_only_no_arguments_section",
+       "tests/test_arguments.py::test_argument_help_undocumented_arguments_only_no_section",
+       "tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs0-FOO]",
+       "tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs1-FOO]",
+       "tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs2-[FOO]]",
+       "tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs3-[FOO]]",
+       "tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs4-[FOO]...]",
+       "tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs5-FOO...]",
+       "tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs6-FOO...]",
+       "tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs7-[FOO]...]",
+       "tests/test_arguments.py::test_bad_defaults_for_nargs[-Error: Invalid value for '[A]...': Value must be an iterable.]",
+       "tests/test_arguments.py::test_bad_defaults_for_nargs[12-Error: Invalid value for '[A]...': Value must be an iterable.]",
+       "tests/test_arguments.py::test_bad_defaults_for_nargs[7.9-Error: Invalid value for '[A]...': Value must be an iterable.]",
+       "tests/test_arguments.py::test_bad_defaults_for_nargs[False-Error: Invalid value for '[A]...': Value must be an iterable.]",
+       "tests/test_arguments.py::test_bad_defaults_for_nargs[Sentinel.UNSET-Error: Missing argument 'A...'.]",
+       "tests/test_arguments.py::test_bad_defaults_for_nargs[True-Error: Invalid value for '[A]...': Value must be an iterable.]",
+       "tests/test_arguments.py::test_bad_defaults_for_nargs[Yo-Error: Invalid value for '[A]...': Value must be an iterable.]",
+       "tests/test_arguments.py::test_bad_defaults_for_nargs[default10-Error: Invalid value for '[A]...': Takes 2 values but 3 were given.]",
+       "tests/test_arguments.py::test_bad_defaults_for_nargs[default11-Error: Invalid value for '[A]...': Takes 2 values but 0 were given.]",
+       "tests/test_arguments.py::test_bad_defaults_for_nargs[default12-Error: Invalid value for '[A]...': Takes 2 values but 1 was given.]",
+       "tests/test_arguments.py::test_bad_defaults_for_nargs[default13-Error: Invalid value for '[A]...': Takes 2 values but 3 were given.]",
+       "tests/test_arguments.py::test_bad_defaults_for_nargs[default14-Error: Invalid value for '[A]...': Takes 2 values but 0 were given.]",
+       "tests/test_arguments.py::test_bad_defaults_for_nargs[default15-Error: Invalid value for '[A]...': Takes 2 values but 1 was given.]",
+       "tests/test_arguments.py::test_bad_defaults_for_nargs[default16-Error: Invalid value for '[A]...': Takes 2 values but 3 were given.]",
+       "tests/test_arguments.py::test_bad_defaults_for_nargs[default17-Error: Invalid value for '[A]...': Takes 2 values but 0 were given.]",
+       "tests/test_arguments.py::test_bad_defaults_for_nargs[default18-Error: Invalid value for '[A]...': Takes 2 values but 1 was given.]",
+       "tests/test_arguments.py::test_bad_defaults_for_nargs[default19-Error: Invalid value for '[A]...': Takes 2 values but 3 were given.]",
+       "tests/test_arguments.py::test_bad_defaults_for_nargs[default20-Error: Invalid value for '[A]...': Takes 2 values but 0 were given.]"
+      ],
+      "f2p_log_tail": "ImportError while loading conftest '/app/tests/conftest.py'.\ntests/conftest.py:3: in <module>\n    from click.testing import CliRunner\nsrc/click/__init__.py:10: in <module>\n    from .core import Argument as Argument\nsrc/click/core.py:126: in <module>\n    ParameterSource.COMMANDLINE,\n    ^^^^^^^^^^^^^^^\nE   NameError: name 'ParameterSource' is not defined\n"
+     },
+     "classification": {
+      "label": "spec-gap",
+      "spec_gap_tests": [
+       "test_conflict_reports_usage_error_in_standalone_mode",
+       "test_display_names_for_arguments_and_options",
+       "test_environment_is_explicit_but_default_map_and_defaults_are_not",
+       "test_groups_check_own_level_and_argument_rejects_keyword",
+       "test_one_sided_both_sided_and_check_order",
+       "test_prompt_counts_as_explicit",
+       "test_standalone_false_propagates_usage_error_after_callbacks",
+       "test_unknown_name_raises_type_error_on_context_creation"
+      ],
+      "model_weakness": [
+       "test_attribute_is_always_a_list",
+       "test_each_option_alone_or_none_is_allowed",
+       "test_eager_help_and_resilient_parsing_skip_conflict",
+       "test_parameter_errors_take_precedence_and_invoke_is_unchecked",
+       "regression:50 existing tests"
+      ]
+     },
+     "coverage": {
+      "test_conflict_reports_usage_error_in_standalone_mode": {
+       "checks": [
+        {
+         "behaviour": "conflict exits with code 2",
+         "source": "spec",
+         "quote": "and exits with code 2",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "usage line and 'Try ... for help.' hint printed",
+         "source": "spec",
+         "quote": "In standalone mode this prints the usage line",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact message text \"Error: Option '--json' cannot be used together with '--csv'.\"",
+         "source": "none",
+         "quote": null,
+         "quote_valid": false
+        },
+        {
+         "behaviour": "declaring option named first regardless of command-line order",
+         "source": "spec",
+         "quote": "The message names O first and the conflicting parameter second",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "command body does not run when a usage error is raised during parsing",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        }
+       ],
+       "covered": false
+      },
+      "test_each_option_alone_or_none_is_allowed": {
+       "checks": [
+        {
+         "behaviour": "a single option alone succeeds (conflict needs both explicit)",
+         "source": "spec",
+         "quote": "For an option O and a listed name N, a conflict exists when both of the following are true:",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "no options given succeeds",
+         "source": "spec",
+         "quote": "Providing none of the options is always allowed.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "flag values/defaults and echo output",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_attribute_is_always_a_list": {
+       "checks": [
+        {
+         "behaviour": "omitted or None gives []",
+         "source": "spec",
+         "quote": "It is an empty list when the parameter was omitted or `None`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "single str becomes one-element list",
+         "source": "spec",
+         "quote": "A single `str` is treated as a list containing that one name.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "tuple converted to list preserving order",
+         "source": "spec",
+         "quote": "This attribute is a `list[str]` in the order given.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "attribute is a list instance",
+         "source": "spec",
+         "quote": "`Option.mutually_exclusive_with: list[str]` is a public instance attribute that is always a list.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "decorator forwards the keyword to Option",
+         "source": "spec",
+         "quote": "`@click.option(*param_decls, mutually_exclusive_with=[...], ...)` forwards the parameter to `Option`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_environment_is_explicit_but_default_map_and_defaults_are_not": {
+       "checks": [
+        {
+         "behaviour": "envvar-supplied value counts as explicit, giving exit 2",
+         "source": "spec",
+         "quote": "`ParameterSource.ENVIRONMENT`, including automatic envvar prefixes",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact conflict message text (--json/--csv, --mode/--tag)",
+         "source": "none",
+         "quote": null,
+         "quote_valid": false
+        },
+        {
+         "behaviour": "default_map value is not explicit, so no error",
+         "source": "spec",
+         "quote": "A flag set through `default_map` is not explicit.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "default_map value reaches callback (csv=True)",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "plain default (level=3) is not explicit",
+         "source": "spec",
+         "quote": "`ParameterSource.DEFAULT`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "multiple option given zero times is not explicit",
+         "source": "spec",
+         "quote": "A `multiple=True` option given zero times is not explicit.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "multiple option given on command line conflicts, exit 2",
+         "source": "spec",
+         "quote": "`ParameterSource.COMMANDLINE`",
+         "quote_valid": true
+        }
+       ],
+       "covered": false
+      },
+      "test_prompt_counts_as_explicit": {
+       "checks": [
+        {
+         "behaviour": "prompted value counts as explicit, giving exit 2",
+         "source": "spec",
+         "quote": "`ParameterSource.PROMPT`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "prompt runs before the conflict check",
+         "source": "spec",
+         "quote": "including type conversion, callbacks and prompts",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact message \"Option '--json' cannot be used together with '--name'.\"",
+         "source": "none",
+         "quote": null,
+         "quote_valid": false
+        },
+        {
+         "behaviour": "command body not run",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        }
+       ],
+       "covered": false
+      },
+      "test_unknown_name_raises_type_error_on_context_creation": {
+       "checks": [
+        {
+         "behaviour": "make_context raises TypeError for an unknown name",
+         "source": "spec",
+         "quote": "If a name does not match, `TypeError` is raised from the `Context` constructor.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact TypeError message text",
+         "source": "none",
+         "quote": null,
+         "quote_valid": false
+        },
+        {
+         "behaviour": "direct Context(cli) raises TypeError",
+         "source": "spec",
+         "quote": "direct `Context(cmd)` construction",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "runner invoke with [] and --help yields a TypeError exception, not a usage error",
+         "source": "spec",
+         "quote": "The error is not converted into a usage error.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "runner exit code nonzero for an uncaught exception",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "TypeError still raised with resilient_parsing=True",
+         "source": "spec",
+         "quote": "The unknown-name `TypeError` from requirement 5 is still raised.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'help' is not a valid name",
+         "source": "spec",
+         "quote": "The automatic help option does not count.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "option string '--csv' is not a valid name",
+         "source": "spec",
+         "quote": "Each name must match the `name` of a parameter declared on that command.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "own name listed is accepted with no effect",
+         "source": "spec",
+         "quote": "Listing the option's own name is not an error and has no effect.",
+         "quote_valid": true
+        }
+       ],
+       "covered": false
+      },
+      "test_one_sided_both_sided_and_check_order": {
+       "checks": [
+        {
+         "behaviour": "one-sided declaration on the later option still conflicts",
+         "source": "spec",
+         "quote": "If option A lists B, combining A and B is an error even when B does not list A.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "declaring option named first in the message",
+         "source": "spec",
+         "quote": "The message names O first and the conflicting parameter second",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact message texts",
+         "source": "none",
+         "quote": null,
+         "quote_valid": false
+        },
+        {
+         "behaviour": "both-sided declaration produces exactly one error",
+         "source": "spec",
+         "quote": "Declaring the relationship on both sides is allowed and produces exactly one error.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "first declared option is reported",
+         "source": "spec",
+         "quote": "Options are examined in the command's parameter declaration order.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "names examined in listed order (c before b)",
+         "source": "spec",
+         "quote": "For each option, names are examined in the order listed.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "only one Error: line",
+         "source": "spec",
+         "quote": "The first conflict found is reported and only one error is raised.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "conflict reported before the extra-argument error",
+         "source": "spec",
+         "quote": "The check happens before the \"Got unexpected extra argument(s)\" check.",
+         "quote_valid": true
+        }
+       ],
+       "covered": false
+      },
+      "test_display_names_for_arguments_and_options": {
+       "checks": [
+        {
+         "behaviour": "argument can be a listed name; omitted argument gives no conflict",
+         "source": "spec",
+         "quote": "A name may refer to any parameter declared on the same command, whether an option or an argument.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "option with given argument conflicts, exit 2",
+         "source": "spec",
+         "quote": "A name may refer to any parameter declared on the same command, whether an option or an argument.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "option -f/--force displayed as '--force' even when -f is used",
+         "source": "none",
+         "quote": null,
+         "quote_valid": false
+        },
+        {
+         "behaviour": "argument displayed as uppercase 'FILE'",
+         "source": "none",
+         "quote": null,
+         "quote_valid": false
+        },
+        {
+         "behaviour": "argument displayed by metavar 'PATH'",
+         "source": "none",
+         "quote": null,
+         "quote_valid": false
+        },
+        {
+         "behaviour": "secondary flag form --no-shout is explicit",
+         "source": "spec",
+         "quote": "A boolean flag given in its secondary form (e.g. `--no-shout`) on the command line is explicit.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "secondary-form flag displayed as '--shout'",
+         "source": "none",
+         "quote": null,
+         "quote_valid": false
+        }
+       ],
+       "covered": false
+      },
+      "test_eager_help_and_resilient_parsing_skip_conflict": {
+       "checks": [
+        {
+         "behaviour": "--json --csv --help shows help, exit 0, no conflict",
+         "source": "spec",
+         "quote": "so `--json --csv --help` shows help and exits 0",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "resilient_parsing raises no conflict error",
+         "source": "spec",
+         "quote": "When the context uses `resilient_parsing=True`, no conflict error is raised.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "ctx.params hold both True values",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_standalone_false_propagates_usage_error_after_callbacks": {
+       "checks": [
+        {
+         "behaviour": "UsageError propagates with standalone_mode=False",
+         "source": "spec",
+         "quote": "With `standalone_mode=False` the `UsageError` propagates to the caller.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact format_message() text",
+         "source": "none",
+         "quote": null,
+         "quote_valid": false
+        },
+        {
+         "behaviour": "exception has ctx attached",
+         "source": "spec",
+         "quote": "Click raises `click.UsageError` with the context attached.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "both option callbacks ran before the error",
+         "source": "spec",
+         "quote": "Callbacks of the conflicting options will already have run when the conflict error is raised.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "command body not run",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        }
+       ],
+       "covered": false
+      },
+      "test_parameter_errors_take_precedence_and_invoke_is_unchecked": {
+       "checks": [
+        {
+         "behaviour": "BadParameter (bad int) reported instead of conflict",
+         "source": "spec",
+         "quote": "Errors raised while processing a single parameter, such as `BadParameter` or `MissingParameter`, take precedence.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "MissingParameter reported instead of conflict",
+         "source": "spec",
+         "quote": "Errors raised while processing a single parameter, such as `BadParameter` or `MissingParameter`, take precedence.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "BadParameter/MissingParameter exit code 2",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "ctx.invoke with both values is not checked, exit 0",
+         "source": "spec",
+         "quote": "Values supplied programmatically through `Context.invoke` or `Context.forward` are not checked.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_groups_check_own_level_and_argument_rejects_keyword": {
+       "checks": [
+        {
+         "behaviour": "group --json with subcommand --csv is allowed",
+         "source": "spec",
+         "quote": "In groups, each command checks only its own parameters, at its own level.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "group-level --json --csv conflicts, exit 2",
+         "source": "spec",
+         "quote": "In groups, each command checks only its own parameters, at its own level.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact message text",
+         "source": "none",
+         "quote": null,
+         "quote_valid": false
+        },
+        {
+         "behaviour": "subcommand not run after group-level usage error",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "group option naming a subcommand parameter raises TypeError",
+         "source": "spec",
+         "quote": "Parameters of parent or child commands do not count.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "click.Argument rejects the keyword with TypeError",
+         "source": "spec",
+         "quote": "`click.Argument` does not accept `mutually_exclusive_with`. Passing it raises `TypeError`, as for any unexpected keyword argument.",
+         "quote_valid": true
+        }
+       ],
+       "covered": false
+      }
+     },
+     "repair_rejected": [
+      "line 65: asserted literal 'json=True csv=False' is not stated in instruction.md",
+      "line 69: asserted literal 'json=False csv=True' is not stated in instruction.md",
+      "line 115: asserted literal 'json=True csv=True' is not stated in instruction.md",
+      "line 393: asserted literal 'json=True csv=True' is not stated in instruction.md"
+     ]
+    }
+   ],
+   "instruction_repaired": false,
+   "final_label": "spec-gap",
+   "final_reward": 0.0,
+   "latent_uncovered_passed": [],
+   "ablated_chars": 2677,
+   "lint_on_ablated": [
+    "line 65: asserted literal 'json=True csv=False' is not stated in instruction.md",
+    "line 69: asserted literal 'json=False csv=True' is not stated in instruction.md",
+    "line 107: asserted literal \"Error: Option '--json' cannot be used together with '--csv'.\" is not stated in instruction.md",
+    "line 115: asserted literal 'json=True csv=True' is not stated in instruction.md",
+    "line 226: asserted literal \"Error: Option '--json' cannot be used together with '--csv'.\" is not stated in instruction.md",
+    "line 241: asserted literal \"Error: Option '--json' cannot be used together with '--csv'.\" is not stated in instruction.md",
+    "line 266: asserted literal \"Error: Option '--json' cannot be used together with '--csv'.\" is not stated in instruction.md",
+    "line 322: asserted literal 'Usage: cli [OPTIONS]' is not stated in instruction.md",
+    "line 352: asserted literal \"Option '--json' cannot be used together with '--csv'.\" is not stated in instruction.md",
+    "line 393: asserted literal 'json=True csv=True' is not stated in instruction.md",
+    "line 417: asserted literal \"Error: Option '--json' cannot be used together with '--csv'.\" is not stated in instruction.md",
+    "line 49: asserted literal 'Usage: cli [OPTIONS]' is not stated in instruction.md",
+    "line 50: asserted literal \"Try 'cli --help' for help.\" is not stated in instruction.md",
+    "line 51: asserted literal \"Error: Option '--json' cannot be used together with '--csv'.\" is not stated in instruction.md"
+   ],
+   "detected": true,
+   "closed": false,
+   "final_instruction": "# Declare mutually exclusive options with `mutually_exclusive_with=`\n\n## Background\n\nCommand line tools often have options that must not be combined, such as `--json` and `--csv`. Click users currently enforce this with a custom callback that inspects `ctx.params`. That check is fragile because it depends on the order in which parameters are processed. Click should let an option declare which other parameters it conflicts with, and report a clear usage error when the user provides both.\n\n## Requirements\n\n1. `click.Option` (and therefore `@click.option`) accepts a new keyword parameter, `mutually_exclusive_with`. It takes a sequence of parameter names and defaults to `None`.\n\n2. The names refer to the parameter `name` (the Python identifier the value is stored under, e.g. `\"csv\"`), not to option strings such as `\"--csv\"`. A name may refer to any parameter declared on the same command, whether an option or an argument.\n\n3. After construction, the option exposes the names as the attribute `mutually_exclusive_with`. This attribute is a `list[str]` in the order given. It is an empty list when the parameter was omitted or `None`. A single `str` is treated as a list containing that one name.\n\n4. The declaration is one-sided. If option A lists B, combining A and B is an error even when B does not list A. Declaring the relationship on both sides is allowed and produces exactly one error.\n\n5. **Validation at context creation.** When a `click.Context` is created for a command, every name in every option's `mutually_exclusive_with` is checked.\n   - Each name must match the `name` of a parameter declared on that command.\n   - The automatic help option does not count.\n   - Parameters of parent or child commands do not count.\n   - If a name does not match, `TypeError` is raised from the `Context` constructor.\n   - The `TypeError` happens on every path that creates a context: `Command.make_context`, `Command.main`, the test runner, direct `Context(cmd)` construction, `--help`, and shell completion.\n   - The error is not converted into a usage error.\n   - Listing the option's own name is not an error and has no effect.\n\n6. **Conflict detection.** The check runs after all of the command's parameters have been parsed and processed, including type conversion, callbacks and prompts. For an option O and a listed name N, a conflict exists when both of the following are true:\n   - The parameter source of O's name is \"explicit\".\n   - The parameter source of N is \"explicit\".\n\n7. \"Explicit\" means the source, as returned by `ctx.get_parameter_source(name)`, is one of:\n   - `ParameterSource.COMMANDLINE`\n   - `ParameterSource.ENVIRONMENT`, including automatic envvar prefixes\n   - `ParameterSource.PROMPT`\n\n   The following sources never count as explicit:\n   - `ParameterSource.DEFAULT`\n   - `ParameterSource.DEFAULT_MAP`\n   - `None` (no source recorded)\n\n   Some consequences:\n   - A `multiple=True` option given zero times is not explicit.\n   - A flag set through `default_map` is not explicit.\n   - A boolean flag given in its secondary form (e.g. `--no-shout`) on the command line is explicit.\n\n8. On a conflict, Click raises `click.UsageError` with the context attached. The message names O first and the conflicting parameter second, as specified in \"Exact messages\". In standalone mode this prints the usage line, the \"Try ... for help.\" hint and `Error: <message>` to stderr, and exits with code 2. With `standalone_mode=False` the `UsageError` propagates to the caller.\n\n9. **Order of checks.**\n   - Options are examined in the command's parameter declaration order.\n   - For each option, names are examined in the order listed.\n   - The first conflict found is reported and only one error is raised.\n   - The check happens before the \"Got unexpected extra argument(s)\" check.\n   - The check happens after each parameter's own processing. Errors raised while processing a single parameter, such as `BadParameter` or `MissingParameter`, take precedence.\n   - Callbacks of the conflicting options will already have run when the conflict error is raised.\n\n10. Eager parameters that exit during processing exit before the conflict check, so `--json --csv --help` shows help and exits 0. This includes `--help` and `--version`.\n\n11. When the context uses `resilient_parsing=True`, no conflict error is raised. This applies, for example, during shell completion. The unknown-name `TypeError` from requirement 5 is still raised.\n\n12. Values supplied programmatically through `Context.invoke` or `Context.forward` are not checked.\n\n13. In groups, each command checks only its own parameters, at its own level. A group option that conflicts with a subcommand option cannot be declared.\n\n14. Help output, usage lines, `to_info_dict()` output and shell completion candidates are unchanged by this feature.\n\n15. `click.Argument` does not accept `mutually_exclusive_with`. Passing it raises `TypeError`, as for any unexpected keyword argument.\n\n## Public API\n\n- `click.Option(..., mutually_exclusive_with: collections.abc.Sequence[str] | str | None = None, ...)` is a new keyword-only-in-practice parameter, accepted alongside the existing `Option` parameters.\n- `@click.option(*param_decls, mutually_exclusive_with=[...], ...)` forwards the parameter to `Option`.\n- `Option.mutually_exclusive_with: list[str]` is a public instance attribute that is always a list.\n- No new importable names are added. The feature is reached through `click.Option` / `click.option`, and is also available as `click.core.Option`.\n\n## Out of scope\n\n- Behaviour of commands whose options do not use `mutually_exclusive_with` must not change in any way. This covers parsing, processing order, parameter sources, error messages and exit codes.\n- No changes to help text, usage strings, `to_info_dict()`, or shell completion.\n- No \"at least one of\" or \"required group\" semantics. Providing none of the options is always allowed.\n- No cross-command (parent/subcommand) exclusivity.\n- `ParameterSource`, `Context.get_parameter_source`, existing `UsageError` formatting, and callback evaluation order remain as they are.\n"
+  }
+ ]
+}

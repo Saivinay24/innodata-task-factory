@@ -1,0 +1,118 @@
+[
+ {
+  "slug": "multiple-occurrence-bounds",
+  "title": "Minimum and maximum occurrence counts for multiple=True options",
+  "category": "parse-validation",
+  "primary_file": "src/click/core.py",
+  "files": [
+   "src/click/core.py"
+  ],
+  "summary": "With multiple=True there is no way to require 'at least 2' or 'at most 3' values for an option like --tag without a custom callback. Add the Option parameters min_occurrences and max_occurrences, both ints defaulting to None. They are valid only together with multiple=True; using them otherwise raises TypeError at declaration. After values are processed from any source, a tuple shorter than min_occurrences raises BadParameter such as \"requires at least 2 values, got 1\". A tuple longer than max_occurrences raises a matching 'at most' error. A min_occurrences larger than max_occurrences raises ValueError at declaration.",
+  "new_symbols": [
+   "min_occurrences",
+   "max_occurrences"
+  ],
+  "archetype": "behaviour-behind-flag"
+ },
+ {
+  "slug": "option-help-section",
+  "title": "Group options under custom headings in --help via help_section=",
+  "category": "help-rendering",
+  "primary_file": "src/click/core.py",
+  "files": [
+   "src/click/core.py"
+  ],
+  "summary": "Commands with many options print one long 'Options:' list, which is hard to scan. Add a help_section parameter to Parameter/Option taking a heading string such as 'Network options'. Command.format_options renders options without help_section under 'Options:' as today. It then renders one additional definition-list section per distinct help_section, in order of first appearance. Hidden options are still omitted, and a section with no visible options is not printed. The help option itself always stays in the default section.",
+  "new_symbols": [
+   "help_section"
+  ],
+  "archetype": "behaviour-behind-flag"
+ },
+ {
+  "slug": "group-prefix-matching",
+  "title": "Resolve subcommands by unique prefix",
+  "category": "command-dispatch",
+  "primary_file": "src/click/core.py",
+  "files": [
+   "src/click/core.py"
+  ],
+  "summary": "Many users copy the 'AliasedGroup' recipe from the docs just to let `cli st` run `cli status`. Add allow_prefix_matching=False to Group. When enabled and no exact match exists, resolve_command picks the single command from list_commands whose name starts with the given token, ignoring hidden commands. An exact match always wins. If more than one command matches, click raises UsageError listing the candidates in sorted order: \"Ambiguous command 'st': start, status.\" If nothing matches, the existing NoSuchCommand error is kept. ctx.invoked_subcommand reports the full resolved name.",
+  "new_symbols": [
+   "allow_prefix_matching"
+  ],
+  "archetype": "behaviour-behind-flag"
+ },
+ {
+  "slug": "command-aliases",
+  "title": "Alternate names for subcommands via command_aliases=",
+  "category": "command-dispatch",
+  "primary_file": "src/click/core.py",
+  "files": [
+   "src/click/core.py",
+   "src/click/decorators.py"
+  ],
+  "summary": "Users want `cli rm` and `cli remove` to run the same command without registering it twice, which also lists it twice in help. Add a command_aliases parameter to Command, a sequence of extra names, honoured by Group.add_command and Group.get_command. Aliases resolve to the command but are left out of list_commands. In the commands list of --help they appear after the name, as in 'remove (rm)'. If an alias collides with an existing command name or another alias in the same group, add_command raises ValueError. ctx.info_name keeps the name the user actually typed.",
+  "new_symbols": [
+   "command_aliases"
+  ],
+  "archetype": "cross-module"
+ },
+ {
+  "slug": "strict-default-map",
+  "title": "Reject unknown keys in default_map with strict_default_map",
+  "category": "context-config",
+  "primary_file": "src/click/core.py",
+  "files": [
+   "src/click/core.py"
+  ],
+  "summary": "When defaults are loaded from a config file into default_map, a typo such as 'prot' instead of 'port' is silently ignored. Add strict_default_map=False to Context, which can also be set through context_settings and is inherited by child contexts. When enabled, Command.make_context checks every key in the context's default_map. A key is accepted if it matches a parameter name of the command or, for groups, a subcommand name whose value is a dict. Unknown keys raise UsageError listing them in sorted order. When disabled, behaviour is unchanged.",
+  "new_symbols": [
+   "strict_default_map"
+  ],
+  "archetype": "config-plumbing"
+ },
+ {
+  "slug": "help-first-column-max",
+  "title": "Context setting to control maximum width of the option column in help",
+  "archetype": "config-plumbing",
+  "category": "help-rendering",
+  "primary_file": "src/click/formatting.py",
+  "files": [
+   "src/click/core.py",
+   "src/click/formatting.py"
+  ],
+  "summary": "HelpFormatter.write_dl hard-codes col_max=30. Options with long names, such as --very-long-option-name TEXT, push their help text onto the next line, and users cannot change this without subclassing the formatter. This adds a help_first_column_max Context setting, which defaults to 30 and is inherited by subcontexts. Context.make_formatter passes it to HelpFormatter, which uses it as the default col_max in write_dl for the options, arguments and commands sections. Values below 1 raise ValueError at Context creation. Rendered output is identical to today's output when the setting is not provided.",
+  "new_symbols": [
+   "help_first_column_max"
+  ]
+ },
+ {
+  "slug": "complete-deprecated-items",
+  "title": "Hide or mark deprecated commands and options in shell completion",
+  "archetype": "cross-module",
+  "category": "shell-completion",
+  "primary_file": "src/click/shell_completion.py",
+  "files": [
+   "src/click/core.py",
+   "src/click/shell_completion.py"
+  ],
+  "summary": "Deprecated commands and options are still offered by shell completion with no indication that they are deprecated, so users keep discovering and using them. This adds a Context setting, complete_deprecated_items, that accepts 'show' (the default, current behaviour), 'mark' or 'hide'. Group.shell_complete and Command.shell_complete consult the setting. 'hide' omits deprecated subcommands and options from the completion results unless the incomplete value already matches a name exactly. 'mark' prefixes the CompletionItem help text with '(Deprecated)'. Any other value raises ValueError.",
+  "new_symbols": [
+   "complete_deprecated_items"
+  ]
+ },
+ {
+  "slug": "choice-prefix-matching",
+  "title": "Accept unambiguous prefixes for Choice values",
+  "archetype": "behaviour-behind-flag",
+  "category": "value-conversion",
+  "primary_file": "src/click/types.py",
+  "files": [
+   "src/click/types.py"
+  ],
+  "summary": "Users of options like --level [debug|info|warning] often want to type --level warn. This adds Choice(..., choice_prefix_matching=True). When enabled, convert first tries an exact match, then accepts input that is a prefix of exactly one choice, honouring case_sensitive, and returns the original choice. An ambiguous prefix fails with a BadParameter that lists every matching candidate, and input with no match produces the existing invalid-choice message. The default of False keeps current behaviour, and the flag is reported in to_info_dict.",
+  "new_symbols": [
+   "choice_prefix_matching"
+  ]
+ }
+]

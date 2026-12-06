@@ -1,0 +1,22 @@
+{
+ "slug": "duration-param-type",
+ "title": "Duration parameter type returning datetime.timedelta",
+ "category": "value-conversion",
+ "primary_file": "src/click/types.py",
+ "files": [
+  "src/click/types.py",
+  "src/click/__init__.py"
+ ],
+ "summary": "Timeouts and retention periods are usually typed as '1h30m' or '45s', but click only offers numeric types. Add click.Duration(), which parses compound durations made of the units w, d, h, m, s and ms into a datetime.timedelta. Units must appear in descending order and each at most once. A bare number is interpreted as seconds. An existing timedelta passes through unchanged. Empty strings, repeated or out-of-order units, unknown suffixes and negative values raise BadParameter with an explanatory message. Its metavar is DURATION.",
+ "new_symbols": [
+  "Duration"
+ ],
+ "archetype": "new-public-api",
+ "upstream": {
+  "ok": true,
+  "hits": {},
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_ref": "origin/main",
+  "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+ }
+}

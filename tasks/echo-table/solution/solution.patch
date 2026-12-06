@@ -1,0 +1,106 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..cf6a14c 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -68,6 +68,7 @@ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+ from .utils import echo as echo
++from .utils import echo_table as echo_table
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
+ from .utils import open_file as open_file
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..20aafb9 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -334,6 +334,89 @@ def echo(
+     file.flush()
+ 
+ 
++def echo_table(
++    rows: cabc.Iterable[cabc.Sequence[t.Any]],
++    headers: cabc.Sequence[t.Any] | None = None,
++    col_align: cabc.Sequence[str] | None = None,
++    file: t.IO[t.Any] | None = None,
++    err: bool = False,
++) -> None:
++    """Print rows as an aligned table using :func:`echo`.
++
++    Cells are converted with :func:`str`. Column widths ignore ANSI
++    style codes, so styled cells line up. Cells are joined by two
++    spaces. If headers are given, a header line and a rule of ``-``
++    characters are printed before the rows.
++
++    :param rows: An iterable of rows, each a sequence of cells.
++    :param headers: Optional header cells. Sets the number of columns.
++    :param col_align: One ``"left"`` or ``"right"`` entry per column.
++        Defaults to all left.
++    :param file: The file to write to. Defaults to ``stdout``.
++    :param err: Write to ``stderr`` instead of ``stdout``.
++    :raises ValueError: If ``col_align`` or a row does not match the
++        number of columns, or an alignment is invalid. Nothing is
++        written in that case.
++
++    .. versionadded:: 8.5.0
++    """
++    str_rows = [[str(cell) for cell in row] for row in rows]
++    header_cells: list[str] | None = None
++
++    if headers is not None:
++        header_cells = [str(cell) for cell in headers]
++        ncols = len(header_cells)
++    elif str_rows:
++        ncols = len(str_rows[0])
++    else:
++        return
++
++    if col_align is None:
++        aligns = ["left"] * ncols
++    else:
++        aligns = list(col_align)
++
++        if len(aligns) != ncols:
++            raise ValueError(
++                f"col_align has {len(aligns)} entries, expected {ncols}."
++            )
++
++        for value in aligns:
++            if value not in ("left", "right"):
++                raise ValueError(
++                    f"Invalid alignment {value!r}, expected 'left' or 'right'."
++                )
++
++    for index, row in enumerate(str_rows):
++        if len(row) != ncols:
++            raise ValueError(
++                f"Row {index} has {len(row)} columns, expected {ncols}."
++            )
++
++    all_rows = str_rows if header_cells is None else [header_cells, *str_rows]
++    widths = [0] * ncols
++
++    for row in all_rows:
++        for i, cell in enumerate(row):
++            widths[i] = max(widths[i], len(strip_ansi(cell)))
++
++    def format_row(row: list[str]) -> str:
++        cells = []
++
++        for cell, width, align in zip(row, widths, aligns):
++            pad = " " * (width - len(strip_ansi(cell)))
++            cells.append(cell + pad if align == "left" else pad + cell)
++
++        return "  ".join(cells)
++
++    if header_cells is not None:
++        echo(format_row(header_cells), file=file, err=err)
++        echo("  ".join("-" * width for width in widths), file=file, err=err)
++
++    for row in str_rows:
++        echo(format_row(row), file=file, err=err)
++
++
+ def _get_binary_stream(name: t.Literal["stdin", "stdout", "stderr"]) -> t.BinaryIO:
+     """Returns a system stream for byte processing.
+ 

@@ -1,0 +1,459 @@
+{
+ "at": "20261206-0226",
+ "model": "opus",
+ "rows": [
+  {
+   "task": "echo-table",
+   "model": "opus",
+   "rounds": [
+    {
+     "round": 0,
+     "instruction_chars": 8151,
+     "uncovered": [
+      "test_empty_rows",
+      "test_err_and_file_destinations",
+      "test_headers_default_left_alignment_and_return_none",
+      "test_positional_args_tuples_and_generator_rows",
+      "test_right_alignment_no_headers_styled_cells_unstyled_output",
+      "test_styles_kept_with_color_and_widths_from_unstyled_text"
+     ],
+     "lint": [],
+     "run": {
+      "task": "echo-table",
+      "model": "opus",
+      "attempt": 1,
+      "files": [
+       "src/click/termui.py",
+       "src/click/__init__.py"
+      ],
+      "cost_usd": 0.2535,
+      "calls": 2,
+      "fresh_calls": 2,
+      "error": null,
+      "patch_lines": 115,
+      "reward": 1.0,
+      "harbor_out": ".work/harbor_jobs_blind/echo-table__opus-a1-r0__oracle__20261206-022551",
+      "seconds": 22.1,
+      "f2p_total": 12,
+      "f2p_passed": 12,
+      "failing": [],
+      "p2p_broken": [],
+      "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n"
+     },
+     "classification": {
+      "label": "pass",
+      "spec_gap_tests": [],
+      "model_weakness": []
+     },
+     "coverage": {
+      "test_headers_default_left_alignment_and_return_none": {
+       "checks": [
+        {
+         "behaviour": "exit_code is 0 on success",
+         "quote": null,
+         "quote_valid": false
+        },
+        {
+         "behaviour": "exact output lines for Example 1, including trailing spaces",
+         "quote": "\"name   age\\n\"\n    \"-----  ---\\n\"\n    \"alice  30 \\n\"\n    \"bob    4  \\n\"",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "default alignment is left",
+         "quote": "When `col_align` is `None`, every column is left-aligned.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "header cells are padded like data cells",
+         "quote": "Each cell, including header cells, is padded with spaces to its column's width.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "rule line of dashes follows the header",
+         "quote": "A rule line made of one group of `-` characters per column.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the function returns None",
+         "quote": "writes a table and returns `None`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": false
+      },
+      "test_right_alignment_no_headers_styled_cells_unstyled_output": {
+       "checks": [
+        {
+         "behaviour": "exit_code is 0 on success",
+         "quote": null,
+         "quote_valid": false
+        },
+        {
+         "behaviour": "exact output lines for Example 2",
+         "quote": "\"ok      1500\\n\"\n    \"failed     7\\n\"",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "right-aligned column pads on the left",
+         "quote": "A `\"right\"` column adds them before the text.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "styles are stripped when output is not a tty",
+         "quote": "ANSI styles are removed when the destination is not a terminal, exactly as `click.echo` does.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "column widths use the unstyled text",
+         "quote": "Column widths are always computed from the unstyled text.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "no header or rule line without headers",
+         "quote": "Without headers, no header line or rule line is printed.",
+         "quote_valid": true
+        }
+       ],
+       "covered": false
+      },
+      "test_positional_args_tuples_and_generator_rows": {
+       "checks": [
+        {
+         "behaviour": "exit_code is 0 on success",
+         "quote": null,
+         "quote_valid": false
+        },
+        {
+         "behaviour": "all five parameters accepted positionally and by keyword name",
+         "quote": "All parameters may be passed by position or by keyword, using the names shown above.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "rows may be a generator or iterator",
+         "quote": "`rows` may be any iterable of sequences, including a generator.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "headers and col_align accepted as tuples",
+         "quote": "`headers` and `col_align` may be any sequence, such as a list or a tuple.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "concatenated output equals Example 1 plus Example 2 lines",
+         "quote": "Every line is written through `click.echo`, using the same `file` and `err` arguments.",
+         "quote_valid": true
+        }
+       ],
+       "covered": false
+      },
+      "test_cell_conversion_with_str": {
+       "checks": [
+        {
+         "behaviour": "None is rendered as 'None'",
+         "quote": "`None` becomes `\"None\"`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "5 is rendered as '5'",
+         "quote": "`5` becomes `\"5\"`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "b\"x\" is rendered as \"b'x'\"",
+         "quote": "`b\"x\"` becomes `\"b'x'\"`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the last (only) column is padded to full width",
+         "quote": "Every column is padded, including the last one.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "one newline-terminated line per row",
+         "quote": "Each row becomes one line.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "each line ends with a newline",
+         "quote": "Each line ends with a newline.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "output goes to the given file",
+         "quote": "A given `file` receives the output.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_styles_kept_with_color_and_widths_from_unstyled_text": {
+       "checks": [
+        {
+         "behaviour": "exit_code is 0 on success",
+         "quote": null,
+         "quote_valid": false
+        },
+        {
+         "behaviour": "color=True on invoke keeps the ANSI styles",
+         "quote": "No `color` parameter. Use the existing `click.echo` color resolution, such as forcing color via `CliRunner(...).invoke(..., color=True)`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "styled cell text appears unchanged in the output",
+         "quote": "The original text of each cell, including any ANSI codes, is kept unchanged.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "unstyled colored output matches the plain layout",
+         "quote": "Columns therefore line up both with and without styling.",
+         "quote_valid": true
+        }
+       ],
+       "covered": false
+      },
+      "test_empty_rows": {
+       "checks": [
+        {
+         "behaviour": "exit_code is 0 on success",
+         "quote": null,
+         "quote_valid": false
+        },
+        {
+         "behaviour": "empty rows with headers prints only the header line and rule line",
+         "quote": "If `rows` is empty and `headers` is given, only the header line and the rule line are written.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "column width equals header length when there are no rows",
+         "quote": "The header cell counts when headers are given.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "header cells are joined by two spaces",
+         "quote": "Its padded cells are joined by exactly two spaces (`\"  \"`).",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "rule group length equals the column width",
+         "quote": "Each group is exactly as long as the column's width.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "output ends with a newline",
+         "quote": "Each line ends with a newline.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "no rows and no headers writes nothing without error",
+         "quote": "If `rows` is empty and `headers` is `None`, nothing is written and no error is raised.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "invalid col_align is ignored when there are no rows and no headers",
+         "quote": "`col_align` is not validated in this case.",
+         "quote_valid": true
+        }
+       ],
+       "covered": false
+      },
+      "test_err_and_file_destinations": {
+       "checks": [
+        {
+         "behaviour": "exit_code is 0 on success",
+         "quote": null,
+         "quote_valid": false
+        },
+        {
+         "behaviour": "err=True writes the table to stderr",
+         "quote": "`err=True` writes to stderr.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "stdout is empty when err=True",
+         "quote": "Every line is written through `click.echo`, using the same `file` and `err` arguments.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "file receives the table",
+         "quote": "A given `file` receives the output.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "CliRunner output is empty when a file is given",
+         "quote": null,
+         "quote_valid": false
+        }
+       ],
+       "covered": false
+      },
+      "test_row_length_error_reports_first_bad_row_and_writes_nothing": {
+       "checks": [
+        {
+         "behaviour": "exit_code is 1 and result.exception is a ValueError",
+         "quote": "Under `CliRunner.invoke`, `result.exception` is the `ValueError` and `result.exit_code` is `1`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact row-length error message",
+         "quote": "Row 1 has 3 columns, expected 2.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "first mismatching row is reported",
+         "quote": "The first mismatching row is the one reported.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "index is 0-based and excludes the header row",
+         "quote": "The header row is not counted.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "number of columns comes from headers",
+         "quote": "If `headers` is not `None`, the number of columns is `len(headers)`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "nothing is written on error",
+         "quote": "When a `ValueError` is raised, nothing has been written to the output stream.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "no 'Error:' usage-error prefix",
+         "quote": "These are not usage errors, so exit code 2 and an `Error:` prefix do not apply.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_row_length_error_without_headers_uses_first_row": {
+       "checks": [
+        {
+         "behaviour": "exit_code is 1 and result.exception is a ValueError",
+         "quote": "Under `CliRunner.invoke`, `result.exception` is the `ValueError` and `result.exit_code` is `1`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "number of columns comes from the first row",
+         "quote": "Otherwise, the number of columns is the length of the first row.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact row-length error message",
+         "quote": "Row 1 has 3 columns, expected 2.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "nothing is written on error",
+         "quote": "When a `ValueError` is raised, nothing has been written to the output stream.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_invalid_alignment_value_is_case_sensitive": {
+       "checks": [
+        {
+         "behaviour": "exit_code is 1 and result.exception is a ValueError",
+         "quote": "Under `CliRunner.invoke`, `result.exception` is the `ValueError` and `result.exit_code` is `1`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact invalid-alignment message for 'center'",
+         "quote": "Invalid alignment 'center', expected 'left' or 'right'.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'Right' is rejected because the check is case-sensitive",
+         "quote": "The check is case-sensitive.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "message uses repr of the bad entry",
+         "quote": "`{value!r}` is the `repr()` of the bad entry.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "nothing is written on error",
+         "quote": "When a `ValueError` is raised, nothing has been written to the output stream.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_col_align_length_error": {
+       "checks": [
+        {
+         "behaviour": "exit_code is 1 and result.exception is a ValueError",
+         "quote": "Under `CliRunner.invoke`, `result.exception` is the `ValueError` and `result.exit_code` is `1`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact col_align length message",
+         "quote": "col_align has 1 entries, expected 2.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "nothing is written on error",
+         "quote": "When a `ValueError` is raised, nothing has been written to the output stream.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "expected column count comes from headers",
+         "quote": "If `headers` is not `None`, the number of columns is `len(headers)`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "ValueError is raised directly at call time outside a command",
+         "quote": "It propagates as a normal Python exception and is not turned into a click usage error.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_validation_order": {
+       "checks": [
+        {
+         "behaviour": "length error wins over an invalid value",
+         "quote": "When both the length and a value are wrong, the length error is reported.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "invalid value wins over a bad row length",
+         "quote": "1. `col_align` length.\n    2. `col_align` values.\n    3. Row lengths.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "length error wins over a bad row length (with headers)",
+         "quote": "1. `col_align` length.\n    2. `col_align` values.\n    3. Row lengths.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      }
+     }
+    }
+   ],
+   "instruction_repaired": false,
+   "final_label": "pass",
+   "final_reward": 1.0,
+   "latent_uncovered_passed": [
+    "test_empty_rows",
+    "test_err_and_file_destinations",
+    "test_headers_default_left_alignment_and_return_none",
+    "test_positional_args_tuples_and_generator_rows",
+    "test_right_alignment_no_headers_styled_cells_unstyled_output",
+    "test_styles_kept_with_color_and_widths_from_unstyled_text"
+   ]
+  }
+ ],
+ "summary": {
+  "echo-table": {
+   "label": "pass",
+   "reward": 1.0,
+   "instruction_repaired": false,
+   "repair_rounds": 0,
+   "matrix_after_repair": null
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "diagnosis": "`inspect.cleandoc` does not remove whitespace-only lines when no line has content (here `\"\\n\\n      \\n\"` becomes `\"      \"`). That string is truthy, so `format_examples` wrote a blank description line and emitted an extra blank line between entries. The spec says a description must be dedented with leading and trailing blank lines stripped, and that a description empty after dedenting produces no lines, so the implementation is wrong and the test is correct.",
+ "fault": "implementation",
+ "src_edits": [
+  {
+   "path": "src/click/core.py",
+   "search": "                if description is not None:\n                    text = inspect.cleandoc(description)\n\n                    if text:\n                        with formatter.indentation():\n                            formatter.write_text(text)",
+   "replace": "                if description is not None:\n                    desc_lines = inspect.cleandoc(description).splitlines()\n\n                    while desc_lines and not desc_lines[0].strip():\n                        desc_lines.pop(0)\n\n                    while desc_lines and not desc_lines[-1].strip():\n                        desc_lines.pop()\n\n                    text = \"\\n\".join(desc_lines)\n\n                    if text:\n                        with formatter.indentation():\n                            formatter.write_text(text)"
+  }
+ ],
+ "test_module": null
+}

@@ -1,0 +1,22 @@
+{
+ "slug": "complete-deprecated-items",
+ "title": "Hide or mark deprecated commands and options in shell completion",
+ "archetype": "cross-module",
+ "category": "shell-completion",
+ "primary_file": "src/click/shell_completion.py",
+ "files": [
+  "src/click/core.py",
+  "src/click/shell_completion.py"
+ ],
+ "summary": "Deprecated commands and options are still offered by shell completion with no indication that they are deprecated, so users keep discovering and using them. This adds a Context setting, complete_deprecated_items, that accepts 'show' (the default, current behaviour), 'mark' or 'hide'. Group.shell_complete and Command.shell_complete consult the setting. 'hide' omits deprecated subcommands and options from the completion results unless the incomplete value already matches a name exactly. 'mark' prefixes the CompletionItem help text with '(Deprecated)'. Any other value raises ValueError.",
+ "new_symbols": [
+  "complete_deprecated_items"
+ ],
+ "upstream": {
+  "ok": true,
+  "hits": {},
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_ref": "origin/main",
+  "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+ }
+}

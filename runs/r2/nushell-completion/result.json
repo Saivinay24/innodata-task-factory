@@ -1,0 +1,91 @@
+{
+ "slug": "nushell-completion",
+ "ok": true,
+ "layout_problems": [],
+ "task_dir": "tasks/nushell-completion",
+ "rounds": [
+  {
+   "round": 0,
+   "failure": "Hidden test module violates the test rules:\n- line 134: asserted literal '\\\\u00e9' is not stated in instruction.md\n- line 140: asserted literal '{\"value\": \"somedir\", \"description\": \"\"}' is not stated in instruction.md\n- line 222: asserted literal 'custom-nushell-script foo' is not stated in instruction.md",
+   "gate": null
+  },
+  {
+   "round": 1,
+   "failure": "1 feature test(s) FAIL with the reference patch applied: ['tests/test_feature_nushell_completion.py::test_class_is_registered_by_default']\n\npytest output (patched):\nF..........                                                              [100%]\n=================================== FAILURES ===================================\n_____________________ test_class_is_registered_by_default ______________________\n\n    def test_class_is_registered_by_default():\n>       sc = click.shell_completion\n             ^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_feature_nushell_completion.py:31: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nname = 'shell_completion'\n\n    def __getattr__(name: str) -> object:\n        import warnings\n    \n        if name == \"BaseCommand\":\n            from .core import _BaseCommand\n    \n            warnings.warn(\n                \"'BaseCommand' is deprecated and will be removed in Click 9.0. Use\"\n                \" 'Command' instead.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _BaseCommand\n    \n        if name == \"MultiCommand\":\n            from .core import _MultiCommand\n    \n            warnings.warn(\n                \"'MultiCommand' is deprecated and will be removed in Click 9.0. Use\"\n                \" 'Group' instead.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _MultiCommand\n    \n        if name == \"OptionParser\":\n            from .parser import _OptionParser\n    \n            warnings.warn(\n                \"'OptionParser' is deprecated and will be removed in Click 9.0. The\"\n                \" old parser is available in 'optparse'.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _OptionParser\n    \n        if name == \"__version__\":\n            import importlib.metadata\n    \n            warnings.warn(\n                \"The '__version__' attribute is deprecated and will be removed in\"\n                \" Click 9.1. Use feature detection or\"\n                \" 'importlib.metadata.version(\\\"click\\\")' instead.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return importlib.metadata.version(\"click\")\n    \n        if name == \"get_binary_stream\":\n            from .utils import _get_binary_stream\n    \n            warnings.warn(\n                \"'get_binary_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_binary_stream\n    \n        if name == \"get_text_stream\":\n            from .utils import _get_text_stream\n    \n            warnings.warn(\n                \"'get_text_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_text_stream\n    \n>       raise AttributeError(name)\nE       AttributeError: shell_completion\n\nsrc/click/__init__.py:144: AttributeError\n=========================== short test summary info ============================\nFAILED tests/test_feature_nushell_completion.py::test_class_is_registered_by_default\n1 failed, 10 passed in 0.03s\n",
+   "gate": {
+    "feature_ids": [
+     "tests/test_feature_nushell_completion.py::test_class_is_registered_by_default",
+     "tests/test_feature_nushell_completion.py::test_complete_no_results_outputs_newline",
+     "tests/test_feature_nushell_completion.py::test_complete_option",
+     "tests/test_feature_nushell_completion.py::test_complete_subcommands",
+     "tests/test_feature_nushell_completion.py::test_format_completion_json_rules",
+     "tests/test_feature_nushell_completion.py::test_get_completion_args",
+     "tests/test_feature_nushell_completion.py::test_get_completion_args_errors",
+     "tests/test_feature_nushell_completion.py::test_source_instruction_prints_script",
+     "tests/test_feature_nushell_completion.py::test_source_script_contains_custom_names",
+     "tests/test_feature_nushell_completion.py::test_unknown_instruction_and_unknown_shell",
+     "tests/test_feature_nushell_completion.py::test_user_registration_overrides_nushell"
+    ],
+    "f2p": [
+     "tests/test_feature_nushell_completion.py::test_complete_no_results_outputs_newline",
+     "tests/test_feature_nushell_completion.py::test_complete_option",
+     "tests/test_feature_nushell_completion.py::test_complete_subcommands",
+     "tests/test_feature_nushell_completion.py::test_format_completion_json_rules",
+     "tests/test_feature_nushell_completion.py::test_get_completion_args",
+     "tests/test_feature_nushell_completion.py::test_get_completion_args_errors",
+     "tests/test_feature_nushell_completion.py::test_source_instruction_prints_script",
+     "tests/test_feature_nushell_completion.py::test_source_script_contains_custom_names",
+     "tests/test_feature_nushell_completion.py::test_unknown_instruction_and_unknown_shell",
+     "tests/test_feature_nushell_completion.py::test_user_registration_overrides_nushell"
+    ],
+    "passing_at_base": [],
+    "failing_with_patch": [
+     "tests/test_feature_nushell_completion.py::test_class_is_registered_by_default"
+    ],
+    "regressions": [],
+    "ok": false
+   }
+  },
+  {
+   "round": 2,
+   "failure": null,
+   "gate": {
+    "feature_ids": [
+     "tests/test_feature_nushell_completion.py::test_class_is_registered_by_default",
+     "tests/test_feature_nushell_completion.py::test_complete_no_results_outputs_newline",
+     "tests/test_feature_nushell_completion.py::test_complete_option",
+     "tests/test_feature_nushell_completion.py::test_complete_subcommands",
+     "tests/test_feature_nushell_completion.py::test_format_completion_json_rules",
+     "tests/test_feature_nushell_completion.py::test_get_completion_args",
+     "tests/test_feature_nushell_completion.py::test_get_completion_args_errors",
+     "tests/test_feature_nushell_completion.py::test_source_instruction_prints_script",
+     "tests/test_feature_nushell_completion.py::test_source_script_contains_custom_names",
+     "tests/test_feature_nushell_completion.py::test_unknown_instruction_and_unknown_shell",
+     "tests/test_feature_nushell_completion.py::test_user_registration_overrides_nushell"
+    ],
+    "f2p": [
+     "tests/test_feature_nushell_completion.py::test_class_is_registered_by_default",
+     "tests/test_feature_nushell_completion.py::test_complete_no_results_outputs_newline",
+     "tests/test_feature_nushell_completion.py::test_complete_option",
+     "tests/test_feature_nushell_completion.py::test_complete_subcommands",
+     "tests/test_feature_nushell_completion.py::test_format_completion_json_rules",
+     "tests/test_feature_nushell_completion.py::test_get_completion_args",
+     "tests/test_feature_nushell_completion.py::test_get_completion_args_errors",
+     "tests/test_feature_nushell_completion.py::test_source_instruction_prints_script",
+     "tests/test_feature_nushell_completion.py::test_source_script_contains_custom_names",
+     "tests/test_feature_nushell_completion.py::test_unknown_instruction_and_unknown_shell",
+     "tests/test_feature_nushell_completion.py::test_user_registration_overrides_nushell"
+    ],
+    "passing_at_base": [],
+    "failing_with_patch": [],
+    "regressions": [],
+    "ok": true,
+    "p2p_count": 2434
+   }
+  }
+ ],
+ "repairs": 2,
+ "f2p": 11,
+ "category": "shell-completion",
+ "primary_file": "src/click/shell_completion.py"
+}

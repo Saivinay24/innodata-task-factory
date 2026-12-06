@@ -1,0 +1,85 @@
+{
+ "rows": [
+  {
+   "task": "bytesize-param-type",
+   "symbols": [
+    "ByteSize"
+   ],
+   "declared_symbols_in_patch": {
+    "ByteSize": true
+   },
+   "ok": true,
+   "hits": {},
+   "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+   "upstream_ref": "origin/main",
+   "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+  },
+  {
+   "task": "echo-table",
+   "symbols": [
+    "echo_table"
+   ],
+   "declared_symbols_in_patch": {
+    "echo_table": true
+   },
+   "ok": true,
+   "hits": {},
+   "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+   "upstream_ref": "origin/main",
+   "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+  },
+  {
+   "task": "nushell-completion",
+   "symbols": [
+    "NushellComplete",
+    "get_completion_class"
+   ],
+   "declared_symbols_in_patch": {
+    "NushellComplete": true
+   },
+   "ok": false,
+   "hits": {
+    "get_completion_class": {
+     "base": [
+      "src/click/shell_completion.py"
+     ],
+     "upstream": [
+      "src/click/shell_completion.py"
+     ]
+    }
+   },
+   "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+   "upstream_ref": "origin/main",
+   "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+  },
+  {
+   "task": "option-mutually-exclusive-with",
+   "symbols": [
+    "mutually_exclusive_with"
+   ],
+   "declared_symbols_in_patch": {
+    "mutually_exclusive_with": true
+   },
+   "ok": true,
+   "hits": {},
+   "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+   "upstream_ref": "origin/main",
+   "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+  },
+  {
+   "task": "prompt-max-attempts",
+   "symbols": [
+    "max_prompt_attempts"
+   ],
+   "declared_symbols_in_patch": {
+    "max_prompt_attempts": true
+   },
+   "ok": true,
+   "hits": {},
+   "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+   "upstream_ref": "origin/main",
+   "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+  }
+ ],
+ "all_absent": false
+}

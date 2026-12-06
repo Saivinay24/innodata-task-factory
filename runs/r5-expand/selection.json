@@ -1,0 +1,45 @@
+{
+ "order": [
+  [
+   "choice-item-descriptions",
+   "cross-module",
+   [
+    "src/click/types.py",
+    "src/click/core.py",
+    "src/click/shell_completion.py"
+   ]
+  ],
+  [
+   "command-help-examples",
+   "behaviour-behind-flag",
+   [
+    "src/click/core.py",
+    "src/click/decorators.py"
+   ]
+  ],
+  [
+   "envvar-value-separator-setting",
+   "config-plumbing",
+   [
+    "src/click/core.py",
+    "src/click/types.py"
+   ]
+  ],
+  [
+   "path-resolve-mode",
+   "deprecation-migration",
+   [
+    "src/click/types.py"
+   ]
+  ],
+  [
+   "duration-param-type",
+   "new-public-api",
+   [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ]
+  ]
+ ],
+ "rejected": []
+}

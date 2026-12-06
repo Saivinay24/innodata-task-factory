@@ -1,0 +1,33 @@
+{
+ "upstream": "evidence/upstream_absence_20261206-0137.json",
+ "mutation": "evidence/mutation_20261206-0138.json",
+ "variation": "evidence/variation_20261206-0138.json",
+ "llm": {
+  "calls": 22,
+  "cost_usd": 6.8792,
+  "input_tokens": 596736,
+  "output_tokens": 105276,
+  "by_step": {
+   "spec": {
+    "calls": 5,
+    "cost_usd": 1.7021
+   },
+   "repair": {
+    "calls": 6,
+    "cost_usd": 2.602
+   },
+   "tests": {
+    "calls": 5,
+    "cost_usd": 0.6895
+   },
+   "implement": {
+    "calls": 5,
+    "cost_usd": 1.7434
+   },
+   "propose": {
+    "calls": 1,
+    "cost_usd": 0.1424
+   }
+  }
+ }
+}

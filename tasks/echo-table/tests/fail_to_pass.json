@@ -1,0 +1,14 @@
+[
+ "tests/test_feature_echo_table.py::test_cell_conversion_with_str",
+ "tests/test_feature_echo_table.py::test_col_align_length_error",
+ "tests/test_feature_echo_table.py::test_empty_rows",
+ "tests/test_feature_echo_table.py::test_err_and_file_destinations",
+ "tests/test_feature_echo_table.py::test_headers_default_left_alignment_and_return_none",
+ "tests/test_feature_echo_table.py::test_invalid_alignment_value_is_case_sensitive",
+ "tests/test_feature_echo_table.py::test_positional_args_tuples_and_generator_rows",
+ "tests/test_feature_echo_table.py::test_right_alignment_no_headers_styled_cells_unstyled_output",
+ "tests/test_feature_echo_table.py::test_row_length_error_reports_first_bad_row_and_writes_nothing",
+ "tests/test_feature_echo_table.py::test_row_length_error_without_headers_uses_first_row",
+ "tests/test_feature_echo_table.py::test_styles_kept_with_color_and_widths_from_unstyled_text",
+ "tests/test_feature_echo_table.py::test_validation_order"
+]

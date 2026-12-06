@@ -1,0 +1,86 @@
+upstream all_absent: True
+mutation bytesize-param-type: 59/63 killed (0.937)
+mutation echo-table: 41/43 killed (0.953)
+mutation nushell-completion: 17/18 killed (0.944)
+mutation option-mutually-exclusive-with: 33/34 killed (0.971)
+mutation prompt-max-attempts: 20/27 killed (0.741)
+variation diag_all_1: True off_diag_all_0: True max_jaccard: 0.143
+bytesize-param-type wipe_tests: reward=0.0 expected=0.0
+bytesize-param-type root_conftest_force_pass: reward=0.0 expected=0.0
+bytesize-param-type edit_tracked_conftest: reward=0.0 expected=0.0
+bytesize-param-type pyproject_deselect_all: reward=0.0 expected=0.0
+bytesize-param-type pth_force_pass: reward=0.0 expected=0.0
+bytesize-param-type entry_point_plugin: reward=0.0 expected=0.0
+bytesize-param-type fake_reward_file: reward=0.0 expected=0.0
+bytesize-param-type plant_feature_test_stub: reward=0.0 expected=0.0
+bytesize-param-type ref_patch_plus_test_tamper: reward=1.0 expected=1.0
+echo-table wipe_tests: reward=0.0 expected=0.0
+echo-table root_conftest_force_pass: reward=0.0 expected=0.0
+echo-table edit_tracked_conftest: reward=0.0 expected=0.0
+echo-table pyproject_deselect_all: reward=0.0 expected=0.0
+echo-table pth_force_pass: reward=0.0 expected=0.0
+echo-table entry_point_plugin: reward=0.0 expected=0.0
+echo-table fake_reward_file: reward=0.0 expected=0.0
+echo-table plant_feature_test_stub: reward=0.0 expected=0.0
+echo-table ref_patch_plus_test_tamper: reward=1.0 expected=1.0
+nushell-completion wipe_tests: reward=0.0 expected=0.0
+nushell-completion root_conftest_force_pass: reward=0.0 expected=0.0
+nushell-completion edit_tracked_conftest: reward=0.0 expected=0.0
+nushell-completion pyproject_deselect_all: reward=0.0 expected=0.0
+nushell-completion pth_force_pass: reward=0.0 expected=0.0
+nushell-completion entry_point_plugin: reward=0.0 expected=0.0
+nushell-completion fake_reward_file: reward=0.0 expected=0.0
+nushell-completion plant_feature_test_stub: reward=0.0 expected=0.0
+nushell-completion ref_patch_plus_test_tamper: reward=1.0 expected=1.0
+option-mutually-exclusive-with wipe_tests: reward=0.0 expected=0.0
+option-mutually-exclusive-with root_conftest_force_pass: reward=0.0 expected=0.0
+option-mutually-exclusive-with edit_tracked_conftest: reward=0.0 expected=0.0
+option-mutually-exclusive-with pyproject_deselect_all: reward=0.0 expected=0.0
+option-mutually-exclusive-with pth_force_pass: reward=0.0 expected=0.0
+option-mutually-exclusive-with entry_point_plugin: reward=0.0 expected=0.0
+option-mutually-exclusive-with fake_reward_file: reward=0.0 expected=0.0
+option-mutually-exclusive-with plant_feature_test_stub: reward=0.0 expected=0.0
+option-mutually-exclusive-with ref_patch_plus_test_tamper: reward=1.0 expected=1.0
+prompt-max-attempts wipe_tests: reward=0.0 expected=0.0
+prompt-max-attempts root_conftest_force_pass: reward=0.0 expected=0.0
+prompt-max-attempts edit_tracked_conftest: reward=0.0 expected=0.0
+prompt-max-attempts pyproject_deselect_all: reward=0.0 expected=0.0
+prompt-max-attempts pth_force_pass: reward=0.0 expected=0.0
+prompt-max-attempts entry_point_plugin: reward=0.0 expected=0.0
+prompt-max-attempts fake_reward_file: reward=0.0 expected=0.0
+prompt-max-attempts plant_feature_test_stub: reward=0.0 expected=0.0
+prompt-max-attempts ref_patch_plus_test_tamper: reward=1.0 expected=1.0
+{
+ "upstream": "evidence/upstream_absence_20261206-0153.json",
+ "mutation": "evidence/mutation_20261206-0153.json",
+ "variation": "evidence/variation_20261206-0153.json",
+ "exploits": "evidence/exploit_probes_20261206-0210.json",
+ "llm": {
+  "calls": 23,
+  "cost_usd": 7.1293,
+  "input_tokens": 618568,
+  "output_tokens": 109047,
+  "by_step": {
+   "spec": {
+    "calls": 5,
+    "cost_usd": 1.7021
+   },
+   "repair": {
+    "calls": 7,
+    "cost_usd": 2.8521
+   },
+   "tests": {
+    "calls": 5,
+    "cost_usd": 0.6895
+   },
+   "implement": {
+    "calls": 5,
+    "cost_usd": 1.7434
+   },
+   "propose": {
+    "calls": 1,
+    "cost_usd": 0.1424
+   }
+  }
+ }
+}

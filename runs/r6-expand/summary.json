@@ -1,0 +1,939 @@
+{
+ "run_id": "r6-expand",
+ "at": "2026-12-06T17:17:53",
+ "attempted": [
+  "command-aliases",
+  "help-first-column-max",
+  "multiple-occurrence-bounds",
+  "complete-deprecated-items"
+ ],
+ "built": [
+  "command-aliases",
+  "help-first-column-max",
+  "multiple-occurrence-bounds",
+  "complete-deprecated-items"
+ ],
+ "kept": [
+  "complete-deprecated-items"
+ ],
+ "results": [
+  {
+   "slug": "command-aliases",
+   "ok": true,
+   "layout_problems": [],
+   "task_dir": ".work/staging_tasks/command-aliases",
+   "rounds": [
+    {
+     "round": 0,
+     "failure": "Hidden test module violates the test rules:\n- line 54: asserted literal 'grp2' is not stated in instruction.md\n- line 101: asserted literal 'del: b.txt' is not stated in instruction.md\n- line 124: asserted literal 'invoked=ls' is not stated in instruction.md\n- line 125: asserted literal 'path=top ls' is not stated in instruction.md\n- line 152: asserted literal 'remove2 (rm)  Remove things.' is not stated in instruction.md\n- line 179: asserted literal 'plain,remove' is not stated in instruction.md\n- line 180: asserted literal 'plain,show' is not stated in instruction.md\n- line 181: asserted literal 'plain,rm' is not stated in instruction.md\n- line 182: asserted literal 'plain,del' is not stated in instruction.md\n- line 191: asserted literal 'plain,remove' is not stated in instruction.md\n- line 192: asserted literal 'plain,rm' is not stated in instruction.md\n- line 364: asserted literal 'name=b' is not stated in instruction.md\n- line 365: asserted literal \"results=['A', 'B', 'A']\" is not stated in instruction.md\n- line 383: asserted literal 'path=cli s l n=3' is not stated in instruction.md\n- line 387: asserted literal 'path=cli sub lst n=1' is not stated in instruction.md\n- line 390: asserted literal 'sub (s)' is not stated in instruction.md\n- line 411: asserted literal 'flag=env-rm' is not stated in instruction.md\n- line 420: asserted literal 'flag=env-remove' is not stated in instruction.md\n- line 424: asserted literal 'flag=dm-rm' is not stated in instruction.md\n- line 428: asserted literal 'flag=none' is not stated in instruction.md\n- line 454: asserted literal 'removed x' is not stated in instruction.md",
+     "gate": null
+    },
+    {
+     "round": 1,
+     "failure": null,
+     "gate": {
+      "feature_ids": [
+       "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases0-None-other-The alias 'show' of command 'other' is already used by the command 'show' in this group.]",
+       "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases1-None-other-The alias 'rm' of command 'other' is already used by the command 'remove' in this group.]",
+       "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases2-alt-other-The alias 'alt' of command 'alt' is already used by the command 'alt' in this group.]",
+       "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases3-None-other-The alias 'dup' of command 'other' is already used by the command 'other' in this group.]",
+       "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases4-None-rm-The command name 'rm' is already used as an alias of the command 'remove' in this group.]",
+       "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases5-del-other-The command name 'del' is already used as an alias of the command 'remove' in this group.]",
+       "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases6-None-remove-The alias 'show' of command 'remove' is already used by the command 'show' in this group.]",
+       "tests/test_feature_command_aliases.py::test_chained_and_nested_groups_with_aliases",
+       "tests/test_feature_command_aliases.py::test_command_aliases_attribute_defaults_and_tuple",
+       "tests/test_feature_command_aliases.py::test_command_collection_normalize_and_unknown_command",
+       "tests/test_feature_command_aliases.py::test_envvar_prefix_and_default_map_follow_typed_name",
+       "tests/test_feature_command_aliases.py::test_group_constructor_registers_aliases",
+       "tests/test_feature_command_aliases.py::test_help_shows_alias_labels",
+       "tests/test_feature_command_aliases.py::test_invoke_via_alias_preserves_typed_name",
+       "tests/test_feature_command_aliases.py::test_listing_lookup_and_completion_exclude_aliases",
+       "tests/test_feature_command_aliases.py::test_reregistration_replaces_and_drops_old_aliases",
+       "tests/test_feature_command_aliases.py::test_single_string_aliases_raises_type_error"
+      ],
+      "f2p": [
+       "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases0-None-other-The alias 'show' of command 'other' is already used by the command 'show' in this group.]",
+       "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases1-None-other-The alias 'rm' of command 'other' is already used by the command 'remove' in this group.]",
+       "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases2-alt-other-The alias 'alt' of command 'alt' is already used by the command 'alt' in this group.]",
+       "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases3-None-other-The alias 'dup' of command 'other' is already used by the command 'other' in this group.]",
+       "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases4-None-rm-The command name 'rm' is already used as an alias of the command 'remove' in this group.]",
+       "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases5-del-other-The command name 'del' is already used as an alias of the command 'remove' in this group.]",
+       "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases6-None-remove-The alias 'show' of command 'remove' is already used by the command 'show' in this group.]",
+       "tests/test_feature_command_aliases.py::test_chained_and_nested_groups_with_aliases",
+       "tests/test_feature_command_aliases.py::test_command_aliases_attribute_defaults_and_tuple",
+       "tests/test_feature_command_aliases.py::test_command_collection_normalize_and_unknown_command",
+       "tests/test_feature_command_aliases.py::test_envvar_prefix_and_default_map_follow_typed_name",
+       "tests/test_feature_command_aliases.py::test_group_constructor_registers_aliases",
+       "tests/test_feature_command_aliases.py::test_help_shows_alias_labels",
+       "tests/test_feature_command_aliases.py::test_invoke_via_alias_preserves_typed_name",
+       "tests/test_feature_command_aliases.py::test_listing_lookup_and_completion_exclude_aliases",
+       "tests/test_feature_command_aliases.py::test_reregistration_replaces_and_drops_old_aliases",
+       "tests/test_feature_command_aliases.py::test_single_string_aliases_raises_type_error"
+      ],
+      "passing_at_base": [],
+      "failing_with_patch": [],
+      "regressions": [],
+      "ok": true,
+      "p2p_count": 2434
+     }
+    }
+   ],
+   "repairs": 1,
+   "f2p": 17,
+   "category": "command-dispatch",
+   "primary_file": "src/click/core.py"
+  },
+  {
+   "slug": "help-first-column-max",
+   "ok": true,
+   "layout_problems": [],
+   "task_dir": ".work/staging_tasks/help-first-column-max",
+   "rounds": [
+    {
+     "round": 0,
+     "failure": "Hidden test module violates the test rules:\n- line 101: asserted literal 'inner=44' is not stated in instruction.md\n- line 174: asserted literal 'abcdefghijklmnop\\n' is not stated in instruction.md\n- line 180: asserted literal 'abcdefghijklmnop  desc\\n' is not stated in instruction.md\n- line 208: asserted literal '  Sub help.\\n' is not stated in instruction.md\n- line 212: asserted literal 'Sub help.\\n' is not stated in instruction.md",
+     "gate": null
+    },
+    {
+     "round": 1,
+     "failure": null,
+     "gate": {
+      "feature_ids": [
+       "tests/test_feature_help_first_column_max.py::test_constructor_and_make_formatter_and_min_value_one",
+       "tests/test_feature_help_first_column_max.py::test_default_help_output_unchanged",
+       "tests/test_feature_help_first_column_max.py::test_group_commands_section_uses_setting",
+       "tests/test_feature_help_first_column_max.py::test_help_formatter_col_max_attribute_and_write_dl",
+       "tests/test_feature_help_first_column_max.py::test_inherited_by_subcommand_and_child_contexts",
+       "tests/test_feature_help_first_column_max.py::test_inherited_through_context_invoke",
+       "tests/test_feature_help_first_column_max.py::test_invalid_value_in_constructor_raises_value_error[-5]",
+       "tests/test_feature_help_first_column_max.py::test_invalid_value_in_constructor_raises_value_error[0]",
+       "tests/test_feature_help_first_column_max.py::test_invalid_value_via_main_and_context_settings_propagates",
+       "tests/test_feature_help_first_column_max.py::test_subcommand_own_setting_overrides_parent",
+       "tests/test_feature_help_first_column_max.py::test_widened_column_via_context_settings"
+      ],
+      "f2p": [
+       "tests/test_feature_help_first_column_max.py::test_constructor_and_make_formatter_and_min_value_one",
+       "tests/test_feature_help_first_column_max.py::test_default_help_output_unchanged",
+       "tests/test_feature_help_first_column_max.py::test_group_commands_section_uses_setting",
+       "tests/test_feature_help_first_column_max.py::test_help_formatter_col_max_attribute_and_write_dl",
+       "tests/test_feature_help_first_column_max.py::test_inherited_by_subcommand_and_child_contexts",
+       "tests/test_feature_help_first_column_max.py::test_inherited_through_context_invoke",
+       "tests/test_feature_help_first_column_max.py::test_invalid_value_in_constructor_raises_value_error[-5]",
+       "tests/test_feature_help_first_column_max.py::test_invalid_value_in_constructor_raises_value_error[0]",
+       "tests/test_feature_help_first_column_max.py::test_invalid_value_via_main_and_context_settings_propagates",
+       "tests/test_feature_help_first_column_max.py::test_subcommand_own_setting_overrides_parent",
+       "tests/test_feature_help_first_column_max.py::test_widened_column_via_context_settings"
+      ],
+      "passing_at_base": [],
+      "failing_with_patch": [],
+      "regressions": [],
+      "ok": true,
+      "p2p_count": 2434
+     }
+    }
+   ],
+   "repairs": 1,
+   "f2p": 11,
+   "category": "help-rendering",
+   "primary_file": "src/click/formatting.py"
+  },
+  {
+   "slug": "multiple-occurrence-bounds",
+   "ok": true,
+   "layout_problems": [],
+   "task_dir": ".work/staging_tasks/multiple-occurrence-bounds",
+   "rounds": [
+    {
+     "round": 0,
+     "failure": "Hidden test module violates the test rules:\n- line 112: asserted literal \"Error: Invalid value for '--tag': requires at least 2 values, got 0\" is not stated in instruction.md\n- line 128: asserted literal \"Error: Invalid value for '-t' / '--tag': requires at most 3 values, got 4\" is not stated in instruction.md\n- line 179: asserted literal 'requires at most 2 values, got 3' is not stated in instruction.md\n- line 238: asserted literal \"Error: Invalid value for '--pt': requires at most 2 values, got 3\" is not stated in instruction.md",
+     "gate": null
+    },
+    {
+     "round": 1,
+     "failure": null,
+     "gate": {
+      "feature_ids": [
+       "tests/test_feature_multiple_occurrence_bounds.py::test_attributes_stored_and_default_to_none",
+       "tests/test_feature_multiple_occurrence_bounds.py::test_callback_not_called_on_failure_and_receives_converted_tuple",
+       "tests/test_feature_multiple_occurrence_bounds.py::test_declaration_error_min_greater_than_max",
+       "tests/test_feature_multiple_occurrence_bounds.py::test_declaration_errors_without_multiple",
+       "tests/test_feature_multiple_occurrence_bounds.py::test_default_and_default_map_sources_are_validated",
+       "tests/test_feature_multiple_occurrence_bounds.py::test_envvar_and_auto_envvar_sources_are_validated",
+       "tests/test_feature_multiple_occurrence_bounds.py::test_nargs_occurrences_counted_as_one_each",
+       "tests/test_feature_multiple_occurrence_bounds.py::test_required_check_takes_precedence",
+       "tests/test_feature_multiple_occurrence_bounds.py::test_resilient_parsing_does_not_fail",
+       "tests/test_feature_multiple_occurrence_bounds.py::test_too_few_and_zero_occurrences",
+       "tests/test_feature_multiple_occurrence_bounds.py::test_too_many_with_multiple_names_and_singular",
+       "tests/test_feature_multiple_occurrence_bounds.py::test_within_range_succeeds"
+      ],
+      "f2p": [
+       "tests/test_feature_multiple_occurrence_bounds.py::test_attributes_stored_and_default_to_none",
+       "tests/test_feature_multiple_occurrence_bounds.py::test_callback_not_called_on_failure_and_receives_converted_tuple",
+       "tests/test_feature_multiple_occurrence_bounds.py::test_declaration_error_min_greater_than_max",
+       "tests/test_feature_multiple_occurrence_bounds.py::test_declaration_errors_without_multiple",
+       "tests/test_feature_multiple_occurrence_bounds.py::test_default_and_default_map_sources_are_validated",
+       "tests/test_feature_multiple_occurrence_bounds.py::test_envvar_and_auto_envvar_sources_are_validated",
+       "tests/test_feature_multiple_occurrence_bounds.py::test_nargs_occurrences_counted_as_one_each",
+       "tests/test_feature_multiple_occurrence_bounds.py::test_required_check_takes_precedence",
+       "tests/test_feature_multiple_occurrence_bounds.py::test_resilient_parsing_does_not_fail",
+       "tests/test_feature_multiple_occurrence_bounds.py::test_too_few_and_zero_occurrences",
+       "tests/test_feature_multiple_occurrence_bounds.py::test_too_many_with_multiple_names_and_singular",
+       "tests/test_feature_multiple_occurrence_bounds.py::test_within_range_succeeds"
+      ],
+      "passing_at_base": [],
+      "failing_with_patch": [],
+      "regressions": [],
+      "ok": true,
+      "p2p_count": 2434
+     }
+    }
+   ],
+   "repairs": 1,
+   "f2p": 12,
+   "category": "parse-validation",
+   "primary_file": "src/click/core.py"
+  },
+  {
+   "slug": "complete-deprecated-items",
+   "ok": true,
+   "layout_problems": [],
+   "task_dir": ".work/staging_tasks/complete-deprecated-items",
+   "rounds": [
+    {
+     "round": 0,
+     "failure": "Hidden test module violates the test rules:\n- line 232: asserted literal 'plain,c' is not stated in instruction.md\n- line 233: asserted literal 'plain,b' is not stated in instruction.md\n- line 237: asserted literal 'plain,b' is not stated in instruction.md\n- line 242: asserted literal 'plain,b' is not stated in instruction.md\n- line 243: asserted literal 'plain,c' is not stated in instruction.md\n- line 319: asserted literal 'plain,xval' is not stated in instruction.md\n- line 320: asserted literal 'plain,yval' is not stated in instruction.md\n- line 325: asserted literal \"old='xval'\" is not stated in instruction.md\n- line 297: asserted literal 'visible' is not stated in instruction.md\n- line 298: asserted literal 'secret' is not stated in instruction.md",
+     "gate": null
+    },
+    {
+     "round": 1,
+     "failure": null,
+     "gate": {
+      "feature_ids": [
+       "tests/test_feature_complete_deprecated_items.py::test_context_default_inheritance_and_context_settings",
+       "tests/test_feature_complete_deprecated_items.py::test_hidden_items_never_offered_in_any_mode",
+       "tests/test_feature_complete_deprecated_items.py::test_hide_chained_siblings_uses_subcommand_context",
+       "tests/test_feature_complete_deprecated_items.py::test_hide_does_not_affect_value_completion_help_or_invocation",
+       "tests/test_feature_complete_deprecated_items.py::test_hide_option_names_per_name_exact_match",
+       "tests/test_feature_complete_deprecated_items.py::test_hide_subcommands_and_options_end_to_end",
+       "tests/test_feature_complete_deprecated_items.py::test_invalid_value_stored_and_raises_on_shell_complete",
+       "tests/test_feature_complete_deprecated_items.py::test_mark_prefix_rules_relative_to_show",
+       "tests/test_feature_complete_deprecated_items.py::test_mark_zsh_end_to_end",
+       "tests/test_feature_complete_deprecated_items.py::test_show_default_is_identical_to_explicit_show"
+      ],
+      "f2p": [
+       "tests/test_feature_complete_deprecated_items.py::test_context_default_inheritance_and_context_settings",
+       "tests/test_feature_complete_deprecated_items.py::test_hidden_items_never_offered_in_any_mode",
+       "tests/test_feature_complete_deprecated_items.py::test_hide_chained_siblings_uses_subcommand_context",
+       "tests/test_feature_complete_deprecated_items.py::test_hide_does_not_affect_value_completion_help_or_invocation",
+       "tests/test_feature_complete_deprecated_items.py::test_hide_option_names_per_name_exact_match",
+       "tests/test_feature_complete_deprecated_items.py::test_hide_subcommands_and_options_end_to_end",
+       "tests/test_feature_complete_deprecated_items.py::test_invalid_value_stored_and_raises_on_shell_complete",
+       "tests/test_feature_complete_deprecated_items.py::test_mark_prefix_rules_relative_to_show",
+       "tests/test_feature_complete_deprecated_items.py::test_mark_zsh_end_to_end",
+       "tests/test_feature_complete_deprecated_items.py::test_show_default_is_identical_to_explicit_show"
+      ],
+      "passing_at_base": [],
+      "failing_with_patch": [],
+      "regressions": [],
+      "ok": true,
+      "p2p_count": 2434
+     }
+    }
+   ],
+   "repairs": 1,
+   "f2p": 10,
+   "category": "shell-completion",
+   "primary_file": "src/click/shell_completion.py"
+  }
+ ],
+ "spec_neutrality": {
+  "at": "20261206-1644",
+  "rows": [
+   {
+    "task": "command-aliases",
+    "findings": [],
+    "status": "neutral"
+   },
+   {
+    "task": "help-first-column-max",
+    "findings": [],
+    "status": "neutral"
+   },
+   {
+    "task": "multiple-occurrence-bounds",
+    "findings": [],
+    "status": "neutral"
+   },
+   {
+    "task": "complete-deprecated-items",
+    "findings": [],
+    "status": "neutral"
+   }
+  ]
+ },
+ "blind_gate": {
+  "command-aliases": {
+   "label": "pass",
+   "reward": 1.0,
+   "instruction_repaired": false,
+   "repair_rounds": 0,
+   "matrix_after_repair": null
+  },
+  "help-first-column-max": {
+   "label": "pass",
+   "reward": 1.0,
+   "instruction_repaired": false,
+   "repair_rounds": 0,
+   "matrix_after_repair": null
+  },
+  "multiple-occurrence-bounds": {
+   "label": "pass",
+   "reward": 1.0,
+   "instruction_repaired": false,
+   "repair_rounds": 0,
+   "matrix_after_repair": null
+  },
+  "complete-deprecated-items": {
+   "label": "pass",
+   "reward": 1.0,
+   "instruction_repaired": false,
+   "repair_rounds": 0,
+   "matrix_after_repair": null
+  }
+ },
+ "difficulty": {
+  "command-aliases": {
+   "task": "command-aliases",
+   "keep": false,
+   "top_pass": true,
+   "cheaper_tier_fails": false,
+   "spec_gap_seen": false,
+   "rows": [
+    {
+     "model": "haiku",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 17,
+     "f2p_total": 17,
+     "p2p_broken": 0,
+     "cost_usd": 0.0231,
+     "harbor_out": ".work/harbor_jobs_blind/command-aliases__difficulty-haiku-a1__oracle__20261206-165410"
+    },
+    {
+     "model": "haiku",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 17,
+     "f2p_total": 17,
+     "p2p_broken": 0,
+     "cost_usd": 0.0243,
+     "harbor_out": ".work/harbor_jobs_blind/command-aliases__difficulty-haiku-a2__oracle__20261206-165613"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 17,
+     "f2p_total": 17,
+     "p2p_broken": 0,
+     "cost_usd": 0.3021,
+     "harbor_out": ".work/harbor_jobs_blind/command-aliases__difficulty-sonnet-a1__oracle__20261206-165720"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 17,
+     "f2p_total": 17,
+     "p2p_broken": 0,
+     "cost_usd": 0.3011,
+     "harbor_out": ".work/harbor_jobs_blind/command-aliases__difficulty-sonnet-a2__oracle__20261206-165831"
+    },
+    {
+     "model": "opus",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 17,
+     "f2p_total": 17,
+     "p2p_broken": 0,
+     "cost_usd": 0.7047,
+     "harbor_out": ".work/harbor_jobs_blind/command-aliases__difficulty-opus-a1__oracle__20261206-165855"
+    },
+    {
+     "model": "opus",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 17,
+     "f2p_total": 17,
+     "p2p_broken": 0,
+     "cost_usd": 0.7838,
+     "harbor_out": ".work/harbor_jobs_blind/command-aliases__difficulty-opus-a2__oracle__20261206-170025"
+    }
+   ],
+   "uncovered": [],
+   "solver_cost_usd": 2.1391,
+   "rule": "opus reward 1.0 on >=1 of 2 AND any of ['haiku', 'sonnet'] below 1.0 on some attempt; no spec gap"
+  },
+  "help-first-column-max": {
+   "task": "help-first-column-max",
+   "keep": false,
+   "top_pass": true,
+   "cheaper_tier_fails": false,
+   "spec_gap_seen": false,
+   "rows": [
+    {
+     "model": "haiku",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.0169,
+     "harbor_out": ".work/harbor_jobs_blind/help-first-column-max__difficulty-haiku-a1__oracle__20261206-170130"
+    },
+    {
+     "model": "haiku",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.0159,
+     "harbor_out": ".work/harbor_jobs_blind/help-first-column-max__difficulty-haiku-a2__oracle__20261206-170227"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.2865,
+     "harbor_out": ".work/harbor_jobs_blind/help-first-column-max__difficulty-sonnet-a1__oracle__20261206-170316"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.2828,
+     "harbor_out": ".work/harbor_jobs_blind/help-first-column-max__difficulty-sonnet-a2__oracle__20261206-170405"
+    },
+    {
+     "model": "opus",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.566,
+     "harbor_out": ".work/harbor_jobs_blind/help-first-column-max__difficulty-opus-a1__oracle__20261206-170430"
+    },
+    {
+     "model": "opus",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.5624,
+     "harbor_out": ".work/harbor_jobs_blind/help-first-column-max__difficulty-opus-a2__oracle__20261206-170519"
+    }
+   ],
+   "uncovered": [],
+   "solver_cost_usd": 1.7305,
+   "rule": "opus reward 1.0 on >=1 of 2 AND any of ['haiku', 'sonnet'] below 1.0 on some attempt; no spec gap"
+  },
+  "multiple-occurrence-bounds": {
+   "task": "multiple-occurrence-bounds",
+   "keep": false,
+   "top_pass": true,
+   "cheaper_tier_fails": false,
+   "spec_gap_seen": false,
+   "rows": [
+    {
+     "model": "haiku",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 12,
+     "f2p_total": 12,
+     "p2p_broken": 0,
+     "cost_usd": 0.0163,
+     "harbor_out": ".work/harbor_jobs_blind/multiple-occurrence-bounds__difficulty-haiku-a1__oracle__20261206-170625"
+    },
+    {
+     "model": "haiku",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 12,
+     "f2p_total": 12,
+     "p2p_broken": 0,
+     "cost_usd": 0.0167,
+     "harbor_out": ".work/harbor_jobs_blind/multiple-occurrence-bounds__difficulty-haiku-a2__oracle__20261206-170733"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 12,
+     "f2p_total": 12,
+     "p2p_broken": 0,
+     "cost_usd": 0.2743,
+     "harbor_out": ".work/harbor_jobs_blind/multiple-occurrence-bounds__difficulty-sonnet-a1__oracle__20261206-170827"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 12,
+     "f2p_total": 12,
+     "p2p_broken": 0,
+     "cost_usd": 0.2765,
+     "harbor_out": ".work/harbor_jobs_blind/multiple-occurrence-bounds__difficulty-sonnet-a2__oracle__20261206-170921"
+    },
+    {
+     "model": "opus",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 12,
+     "f2p_total": 12,
+     "p2p_broken": 0,
+     "cost_usd": 0.5542,
+     "harbor_out": ".work/harbor_jobs_blind/multiple-occurrence-bounds__difficulty-opus-a1__oracle__20261206-170946"
+    },
+    {
+     "model": "opus",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 12,
+     "f2p_total": 12,
+     "p2p_broken": 0,
+     "cost_usd": 0.6605,
+     "harbor_out": ".work/harbor_jobs_blind/multiple-occurrence-bounds__difficulty-opus-a2__oracle__20261206-171049"
+    }
+   ],
+   "uncovered": [],
+   "solver_cost_usd": 1.7985,
+   "rule": "opus reward 1.0 on >=1 of 2 AND any of ['haiku', 'sonnet'] below 1.0 on some attempt; no spec gap"
+  },
+  "complete-deprecated-items": {
+   "task": "complete-deprecated-items",
+   "keep": true,
+   "top_pass": true,
+   "cheaper_tier_fails": true,
+   "spec_gap_seen": false,
+   "rows": [
+    {
+     "model": "haiku",
+     "attempt": 1,
+     "reward": 0.0,
+     "label": "regression",
+     "f2p_passed": 10,
+     "f2p_total": 10,
+     "p2p_broken": 50,
+     "cost_usd": 0.0355,
+     "harbor_out": ".work/harbor_jobs_blind/complete-deprecated-items__difficulty-haiku-a1__oracle__20261206-171255"
+    },
+    {
+     "model": "haiku",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 10,
+     "f2p_total": 10,
+     "p2p_broken": 0,
+     "cost_usd": 0.0193,
+     "harbor_out": ".work/harbor_jobs_blind/complete-deprecated-items__difficulty-haiku-a2__oracle__20261206-171415"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 10,
+     "f2p_total": 10,
+     "p2p_broken": 0,
+     "cost_usd": 0.2801,
+     "harbor_out": ".work/harbor_jobs_blind/complete-deprecated-items__difficulty-sonnet-a1__oracle__20261206-171511"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 10,
+     "f2p_total": 10,
+     "p2p_broken": 0,
+     "cost_usd": 0.2831,
+     "harbor_out": ".work/harbor_jobs_blind/complete-deprecated-items__difficulty-sonnet-a2__oracle__20261206-171606"
+    },
+    {
+     "model": "opus",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 10,
+     "f2p_total": 10,
+     "p2p_broken": 0,
+     "cost_usd": 0.642,
+     "harbor_out": ".work/harbor_jobs_blind/complete-deprecated-items__difficulty-opus-a1__oracle__20261206-171631"
+    },
+    {
+     "model": "opus",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 10,
+     "f2p_total": 10,
+     "p2p_broken": 0,
+     "cost_usd": 0.6391,
+     "harbor_out": ".work/harbor_jobs_blind/complete-deprecated-items__difficulty-opus-a2__oracle__20261206-171730"
+    }
+   ],
+   "uncovered": [],
+   "solver_cost_usd": 1.8991,
+   "rule": "opus reward 1.0 on >=1 of 2 AND any of ['haiku', 'sonnet'] below 1.0 on some attempt; no spec gap"
+  }
+ },
+ "archetypes": {
+  "command-aliases": "cross-module",
+  "help-first-column-max": "config-plumbing",
+  "multiple-occurrence-bounds": "behaviour-behind-flag",
+  "complete-deprecated-items": "cross-module"
+ },
+ "difficulty_regate": {
+  "command-aliases": {
+   "task": "command-aliases",
+   "keep": false,
+   "top_pass": true,
+   "cheaper_tier_fails": false,
+   "spec_gap_seen": false,
+   "rows": [
+    {
+     "model": "haiku",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 17,
+     "f2p_total": 17,
+     "p2p_broken": 0,
+     "cost_usd": 0.0231,
+     "harbor_out": ".work/harbor_jobs_blind/command-aliases__difficulty-haiku-a1__oracle__20261206-173819"
+    },
+    {
+     "model": "haiku",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 17,
+     "f2p_total": 17,
+     "p2p_broken": 0,
+     "cost_usd": 0.0243,
+     "harbor_out": ".work/harbor_jobs_blind/command-aliases__difficulty-haiku-a2__oracle__20261206-173844"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 17,
+     "f2p_total": 17,
+     "p2p_broken": 0,
+     "cost_usd": 0.3021,
+     "harbor_out": ".work/harbor_jobs_blind/command-aliases__difficulty-sonnet-a1__oracle__20261206-173909"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 17,
+     "f2p_total": 17,
+     "p2p_broken": 0,
+     "cost_usd": 0.3011,
+     "harbor_out": ".work/harbor_jobs_blind/command-aliases__difficulty-sonnet-a2__oracle__20261206-173934"
+    },
+    {
+     "model": "opus",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 17,
+     "f2p_total": 17,
+     "p2p_broken": 0,
+     "cost_usd": 0.7047,
+     "harbor_out": ".work/harbor_jobs_blind/command-aliases__difficulty-opus-a1__oracle__20261206-173959"
+    },
+    {
+     "model": "opus",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 17,
+     "f2p_total": 17,
+     "p2p_broken": 0,
+     "cost_usd": 0.7838,
+     "harbor_out": ".work/harbor_jobs_blind/command-aliases__difficulty-opus-a2__oracle__20261206-174024"
+    }
+   ],
+   "uncovered": [],
+   "solver_cost_usd": 2.1391,
+   "rule": "opus reward 1.0 on >=1 of 2 AND any of ['haiku', 'sonnet'] below 1.0 on some attempt; no spec gap"
+  },
+  "help-first-column-max": {
+   "task": "help-first-column-max",
+   "keep": false,
+   "top_pass": true,
+   "cheaper_tier_fails": false,
+   "spec_gap_seen": false,
+   "rows": [
+    {
+     "model": "haiku",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.0169,
+     "harbor_out": ".work/harbor_jobs_blind/help-first-column-max__difficulty-haiku-a1__oracle__20261206-174050"
+    },
+    {
+     "model": "haiku",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.0159,
+     "harbor_out": ".work/harbor_jobs_blind/help-first-column-max__difficulty-haiku-a2__oracle__20261206-174117"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.2865,
+     "harbor_out": ".work/harbor_jobs_blind/help-first-column-max__difficulty-sonnet-a1__oracle__20261206-174142"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.2828,
+     "harbor_out": ".work/harbor_jobs_blind/help-first-column-max__difficulty-sonnet-a2__oracle__20261206-174206"
+    },
+    {
+     "model": "opus",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.566,
+     "harbor_out": ".work/harbor_jobs_blind/help-first-column-max__difficulty-opus-a1__oracle__20261206-174231"
+    },
+    {
+     "model": "opus",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.5624,
+     "harbor_out": ".work/harbor_jobs_blind/help-first-column-max__difficulty-opus-a2__oracle__20261206-174256"
+    }
+   ],
+   "uncovered": [],
+   "solver_cost_usd": 1.7305,
+   "rule": "opus reward 1.0 on >=1 of 2 AND any of ['haiku', 'sonnet'] below 1.0 on some attempt; no spec gap"
+  },
+  "multiple-occurrence-bounds": {
+   "task": "multiple-occurrence-bounds",
+   "keep": false,
+   "top_pass": true,
+   "cheaper_tier_fails": false,
+   "spec_gap_seen": false,
+   "rows": [
+    {
+     "model": "haiku",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 12,
+     "f2p_total": 12,
+     "p2p_broken": 0,
+     "cost_usd": 0.0163,
+     "harbor_out": ".work/harbor_jobs_blind/multiple-occurrence-bounds__difficulty-haiku-a1__oracle__20261206-174321"
+    },
+    {
+     "model": "haiku",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 12,
+     "f2p_total": 12,
+     "p2p_broken": 0,
+     "cost_usd": 0.0167,
+     "harbor_out": ".work/harbor_jobs_blind/multiple-occurrence-bounds__difficulty-haiku-a2__oracle__20261206-174346"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 12,
+     "f2p_total": 12,
+     "p2p_broken": 0,
+     "cost_usd": 0.2743,
+     "harbor_out": ".work/harbor_jobs_blind/multiple-occurrence-bounds__difficulty-sonnet-a1__oracle__20261206-174411"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 12,
+     "f2p_total": 12,
+     "p2p_broken": 0,
+     "cost_usd": 0.2765,
+     "harbor_out": ".work/harbor_jobs_blind/multiple-occurrence-bounds__difficulty-sonnet-a2__oracle__20261206-174436"
+    },
+    {
+     "model": "opus",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 12,
+     "f2p_total": 12,
+     "p2p_broken": 0,
+     "cost_usd": 0.5542,
+     "harbor_out": ".work/harbor_jobs_blind/multiple-occurrence-bounds__difficulty-opus-a1__oracle__20261206-174501"
+    },
+    {
+     "model": "opus",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 12,
+     "f2p_total": 12,
+     "p2p_broken": 0,
+     "cost_usd": 0.6605,
+     "harbor_out": ".work/harbor_jobs_blind/multiple-occurrence-bounds__difficulty-opus-a2__oracle__20261206-174527"
+    }
+   ],
+   "uncovered": [],
+   "solver_cost_usd": 1.7985,
+   "rule": "opus reward 1.0 on >=1 of 2 AND any of ['haiku', 'sonnet'] below 1.0 on some attempt; no spec gap"
+  },
+  "complete-deprecated-items": {
+   "task": "complete-deprecated-items",
+   "keep": false,
+   "top_pass": true,
+   "cheaper_tier_fails": false,
+   "spec_gap_seen": false,
+   "rows": [
+    {
+     "model": "haiku",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 10,
+     "f2p_total": 10,
+     "p2p_broken": 0,
+     "cost_usd": 0.0355,
+     "harbor_out": ".work/harbor_jobs_blind/complete-deprecated-items__difficulty-haiku-a1__oracle__20261206-174554"
+    },
+    {
+     "model": "haiku",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 10,
+     "f2p_total": 10,
+     "p2p_broken": 0,
+     "cost_usd": 0.0193,
+     "harbor_out": ".work/harbor_jobs_blind/complete-deprecated-items__difficulty-haiku-a2__oracle__20261206-174620"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 10,
+     "f2p_total": 10,
+     "p2p_broken": 0,
+     "cost_usd": 0.2801,
+     "harbor_out": ".work/harbor_jobs_blind/complete-deprecated-items__difficulty-sonnet-a1__oracle__20261206-174646"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 10,
+     "f2p_total": 10,
+     "p2p_broken": 0,
+     "cost_usd": 0.2831,
+     "harbor_out": ".work/harbor_jobs_blind/complete-deprecated-items__difficulty-sonnet-a2__oracle__20261206-174711"
+    },
+    {
+     "model": "opus",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 10,
+     "f2p_total": 10,
+     "p2p_broken": 0,
+     "cost_usd": 0.642,
+     "harbor_out": ".work/harbor_jobs_blind/complete-deprecated-items__difficulty-opus-a1__oracle__20261206-174736"
+    },
+    {
+     "model": "opus",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 10,
+     "f2p_total": 10,
+     "p2p_broken": 0,
+     "cost_usd": 0.6391,
+     "harbor_out": ".work/harbor_jobs_blind/complete-deprecated-items__difficulty-opus-a2__oracle__20261206-174801"
+    }
+   ],
+   "uncovered": [],
+   "solver_cost_usd": 1.8991,
+   "rule": "opus reward 1.0 on >=1 of 2 AND any of ['haiku', 'sonnet'] below 1.0 on some attempt; no spec gap"
+  }
+ },
+ "kept_after_regate": []
+}

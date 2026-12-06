@@ -1,0 +1,54 @@
+{
+ "at": "20261206-0254",
+ "mutation_source": "mutation_20261206-0153.json",
+ "reports": [
+  {
+   "task": "prompt-max-attempts",
+   "survivors": 7,
+   "tests_before": 12,
+   "room": 2,
+   "verdicts": [
+    {
+     "mutant": 2,
+     "killable": false,
+     "reason": "The first argument of t.cast is only a type hint and has no effect at runtime, so the mutant is equivalent."
+    },
+    {
+     "mutant": 7,
+     "killable": false,
+     "reason": "The spec says the ValueError message text is not specified, so an empty message is allowed."
+    },
+    {
+     "mutant": 8,
+     "killable": false,
+     "reason": "Both public callers of _prompt (click.prompt and Option.prompt_for_value) always pass hide_input, so this default is never reached."
+    },
+    {
+     "mutant": 9,
+     "killable": false,
+     "reason": "Both public callers of _prompt always pass confirmation_prompt, so this default is never reached."
+    },
+    {
+     "mutant": 11,
+     "killable": true,
+     "reason": "Option.prompt_for_value omits show_default when the option's show_default is None, so a prompting option with a default would lose its existing '[5]' default display, which the spec says must not change."
+    },
+    {
+     "mutant": 12,
+     "killable": true,
+     "reason": "Option.prompt_for_value never passes err, so the mutant would send the option's prompt and per-attempt error lines to stderr instead of stdout, breaking the 'same stream as today' requirement."
+    },
+    {
+     "mutant": 13,
+     "killable": false,
+     "reason": "Both public callers of _prompt always pass show_choices, so this default is never reached."
+    }
+   ],
+   "status": "rejected by test lint",
+   "problems": [
+    "line 359: asserted literal 'Count [5]:' is not stated in instruction.md"
+   ],
+   "new_tests": "def test_option_prompt_shows_default_unchanged_with_limit():\n    @click.command()\n    @click.option(\"--count\", type=int, default=5, prompt=True, max_prompt_attempts=3)\n    def cli(count):\n        return count\n\n    result = CliRunner().invoke(cli, [], input=\"a\\n\\n\", standalone_mode=False)\n    assert result.exception is None\n    assert result.return_value == 5\n    assert \"Count [5]:\" in result.output\n\n\ndef test_option_prompt_errors_go_to_stdout_with_limit():\n    @click.command()\n    @click.option(\"--count\", type=int, prompt=True, max_prompt_attempts=3)\n    def cli(count):\n        return count\n\n    result = CliRunner().invoke(cli, [], input=\"a\\n4\\n\", standalone_mode=False)\n    assert result.exception is None\n    assert result.return_value == 4\n    assert \"Error: 'a' is not a valid integer.\" in result.stdout\n    assert \"Error: 'a' is not a valid integer.\" not in result.stderr\n    assert \"Count:\" in result.stdout\n    assert \"Count:\" not in result.stderr"
+  }
+ ]
+}

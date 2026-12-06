@@ -1,0 +1,72 @@
+pool=12 eligible=12 rejected=[]
+[2026-12-06T01:31:24] bytesize-param-type: spec {"chars": 7406}
+[2026-12-06T01:31:30] prompt-max-attempts: spec {"chars": 7951}
+[2026-12-06T01:31:39] option-mutually-exclusive-with: spec {"chars": 8787}
+[2026-12-06T01:32:25] bytesize-param-type: authored {"edits": 3}
+[2026-12-06T01:32:26] bytesize-param-type: gate {"round": 0, "ok": false, "failure": "Hidden test module violates the test rules:\n- line 166: asserted literal '2048\\n' is not stated in instruction.md\n- line 205: asserted literal \"Error: Invalid value for 'LIMIT': 'MB' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.
+[2026-12-06T01:33:04] option-mutually-exclusive-with: authored {"edits": 8}
+[2026-12-06T01:33:05] option-mutually-exclusive-with: gate {"round": 0, "ok": false, "failure": "Hidden test module violates the test rules:\n- line 55: asserted literal 'json=False csv=False' is not stated in instruction.md\n- line 109: asserted literal 'mode=y tag=() level=3' is not stated in instruction.md\n- line 113: asserted literal \"Error: Option '-
+[2026-12-06T01:33:08] prompt-max-attempts: authored {"edits": 14}
+[2026-12-06T01:33:09] prompt-max-attempts: gate {"round": 0, "ok": false, "failure": "Hidden test module violates the test rules:\n- line 24: asserted literal \"'c' is not a valid integer.\" is not stated in instruction.md\n- line 59: asserted literal \"'w' is not a valid integer.\" is not stated in instruction.md\n- line 60: asserted literal 'AB
+[2026-12-06T01:33:11] bytesize-param-type: repair {"round": 1, "fault": "tests", "diagnosis": "The ByteSize implementation follows the spec. The hidden tests asserted output strings and inputs that instruction.md does not state ('2048\\n', '3000\\n', '1QB', '1K', 'got=2048', '  4 kb ', and the full LIMIT error line). Those assertions are rewritten 
+[2026-12-06T01:33:15] bytesize-param-type: gate {"round": 1, "ok": true, "failure": ""}
+[2026-12-06T01:33:15] bytesize-param-type: packaged {"task_dir": "tasks/bytesize-param-type", "repairs": 1, "f2p": 51}
+[2026-12-06T01:33:48] nushell-completion: spec {"chars": 7531}
+[2026-12-06T01:34:11] option-mutually-exclusive-with: repair {"round": 1, "fault": "tests", "diagnosis": "The reference implementation matches instruction.md. The hidden tests fail the gate because they assert literal strings that the spec never states verbatim: echo output from the test's own CLIs (e.g. 'json=False csv=False', 'sub csv=True') and conflict me
+[2026-12-06T01:34:15] option-mutually-exclusive-with: gate {"round": 1, "ok": true, "failure": ""}
+[2026-12-06T01:34:15] option-mutually-exclusive-with: packaged {"task_dir": "tasks/option-mutually-exclusive-with", "repairs": 1, "f2p": 12}
+[2026-12-06T01:34:18] prompt-max-attempts: repair {"round": 1, "fault": "tests", "diagnosis": "The reference implementation satisfies the spec. The hidden tests assert literals that instruction.md does not state: test markers like 'GOT:7' and 'ABORT:...', an option name '--pw', a custom 'Error: nope' message, and similar. The tests are rewritten to
+[2026-12-06T01:34:21] prompt-max-attempts: gate {"round": 1, "ok": true, "failure": ""}
+[2026-12-06T01:34:21] prompt-max-attempts: packaged {"task_dir": "tasks/prompt-max-attempts", "repairs": 1, "f2p": 12}
+[2026-12-06T01:34:55] nushell-completion: authored {"edits": 4}
+[2026-12-06T01:34:56] nushell-completion: gate {"round": 0, "ok": false, "failure": "Hidden test module violates the test rules:\n- line 134: asserted literal '\\\\u00e9' is not stated in instruction.md\n- line 140: asserted literal '{\"value\": \"somedir\", \"description\": \"\"}' is not stated in instruction.md\n- line 222: asserted literal 'c
+[2026-12-06T01:35:02] echo-table: spec {"chars": 8151}
+[2026-12-06T01:35:27] nushell-completion: repair {"round": 1, "fault": "tests", "diagnosis": "The reference implementation meets every requirement in instruction.md. The gate failed because the hidden tests compare output against three literal strings that the spec never states: '\\u00e9', a 'somedir' JSON line, and 'custom-nushell-script foo'. Ea
+[2026-12-06T01:35:27] nushell-completion: gate {"round": 1, "ok": false, "failure": "1 feature test(s) FAIL with the reference patch applied: ['tests/test_feature_nushell_completion.py::test_class_is_registered_by_default']\n\npytest output (patched):\nF..........                                                              [100%]\n=============
+[2026-12-06T01:35:57] nushell-completion: repair {"round": 2, "fault": "tests", "diagnosis": "The test module only does `import click` and then reads `click.shell_completion` as an attribute. `click/__init__.py` never imports the `shell_completion` submodule, so the attribute only exists once some other code has imported it. CliRunner invocations 
+[2026-12-06T01:36:00] echo-table: authored {"edits": 2}
+[2026-12-06T01:36:00] nushell-completion: gate {"round": 2, "ok": true, "failure": ""}
+[2026-12-06T01:36:00] nushell-completion: packaged {"task_dir": "tasks/nushell-completion", "repairs": 2, "f2p": 11}
+[2026-12-06T01:36:00] echo-table: gate {"round": 0, "ok": false, "failure": "Hidden test module violates the test rules:\n- line 22: asserted literal 'name   age\\n-----  ---\\nalice  30 \\nbob    4  \\nRV=None\\n' is not stated in instruction.md\n- line 40: asserted literal 'ok      1500\\nfailed     7\\n' is not stated in instruction.m
+[2026-12-06T01:36:51] echo-table: repair {"round": 1, "fault": "tests", "diagnosis": "The reference implementation follows instruction.md. The gate failed because the hidden tests assert string literals that do not appear verbatim in the spec. Some are concatenations of example lines that the spec writes as separate literals, some add extr
+[2026-12-06T01:36:54] echo-table: gate {"round": 1, "ok": true, "failure": ""}
+[2026-12-06T01:36:54] echo-table: packaged {"task_dir": "tasks/echo-table", "repairs": 1, "f2p": 12}
+{
+ "run_id": "r1",
+ "valid": [
+  "option-mutually-exclusive-with",
+  "bytesize-param-type",
+  "prompt-max-attempts",
+  "nushell-completion",
+  "echo-table"
+ ],
+ "discarded": [],
+ "llm": {
+  "calls": 22,
+  "cost_usd": 6.8792,
+  "input_tokens": 596736,
+  "output_tokens": 105276,
+  "by_step": {
+   "spec": {
+    "calls": 5,
+    "cost_usd": 1.7021
+   },
+   "repair": {
+    "calls": 6,
+    "cost_usd": 2.602
+   },
+   "tests": {
+    "calls": 5,
+    "cost_usd": 0.6895
+   },
+   "implement": {
+    "calls": 5,
+    "cost_usd": 1.7434
+   },
+   "propose": {
+    "calls": 1,
+    "cost_usd": 0.1424
+   }
+  }
+ }
+}

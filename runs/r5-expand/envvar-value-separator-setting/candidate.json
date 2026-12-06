@@ -1,0 +1,22 @@
+{
+ "slug": "envvar-value-separator-setting",
+ "title": "Configurable separator for splitting multi-value environment variables",
+ "archetype": "config-plumbing",
+ "category": "context-config",
+ "primary_file": "src/click/core.py",
+ "files": [
+  "src/click/core.py",
+  "src/click/types.py"
+ ],
+ "summary": "Options with multiple=True or nargs>1 that read from environment variables always split on whitespace, or on os.pathsep for Path and File types. Teams that store lists as comma-separated values (for example HOSTS=a,b,c) must write a custom type for each option. This adds a Context setting, envvar_value_separator, which can be passed through context_settings and is inherited by child contexts. Parameter.resolve_envvar_value and ParamType.split_envvar_value read the separator from the current context. A per-type split_envvar_value override still takes precedence only when the setting is unset. An empty-string separator raises ValueError when the Context is constructed, and empty items produced by splitting are dropped.",
+ "new_symbols": [
+  "envvar_value_separator"
+ ],
+ "upstream": {
+  "ok": true,
+  "hits": {},
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_ref": "origin/main",
+  "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+ }
+}

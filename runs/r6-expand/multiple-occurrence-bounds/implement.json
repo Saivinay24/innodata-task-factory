@@ -1,0 +1,35 @@
+{
+ "edits": [
+  {
+   "path": "src/click/core.py",
+   "search": "        if self.required and self.value_is_missing(value):\n            raise MissingParameter(ctx=ctx, param=self)\n\n        if self.callback is not None:\n            # Legacy case: UNSET is not exposed directly to the callback, but converted\n            # to None.",
+   "replace": "        if self.required and self.value_is_missing(value):\n            raise MissingParameter(ctx=ctx, param=self)\n\n        self._check_occurrences(ctx, value)\n\n        if self.callback is not None:\n            # Legacy case: UNSET is not exposed directly to the callback, but converted\n            # to None."
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "    def resolve_envvar_value(self, ctx: Context) -> str | None:\n        \"\"\"Returns the value found in the environment variable(s) attached to this\n        parameter.",
+   "replace": "    def _check_occurrences(self, ctx: Context, value: t.Any) -> None:\n        \"\"\"Validate the number of collected values. Does nothing for a generic\n        parameter, see :meth:`Option._check_occurrences`.\n\n        :meta private:\n        \"\"\"\n\n    def resolve_envvar_value(self, ctx: Context) -> str | None:\n        \"\"\"Returns the value found in the environment variable(s) attached to this\n        parameter."
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "    :param count: this flag makes an option increment an integer.\n    :param allow_from_autoenv:",
+   "replace": "    :param min_occurrences: Minimum number of values collected by a\n        ``multiple`` option. ``None`` means no lower bound.\n    :param max_occurrences: Maximum number of values collected by a\n        ``multiple`` option. ``None`` means no upper bound.\n    :param count: this flag makes an option increment an integer.\n    :param allow_from_autoenv:"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "    count: bool\n    allow_from_autoenv: bool\n    show_default: bool | str | None",
+   "replace": "    count: bool\n    min_occurrences: int | None\n    max_occurrences: int | None\n    allow_from_autoenv: bool\n    show_default: bool | str | None"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        multiple: bool = False,\n        count: bool = False,\n        allow_from_autoenv: bool = True,\n        type: types.ParamType[t.Any] | t.Any | None = None,\n        help: str | None = None,\n        hidden: bool = False,\n        show_choices: bool = True,\n        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        **attrs: t.Any,\n    ) -> None:\n        super().__init__(",
+   "replace": "        multiple: bool = False,\n        count: bool = False,\n        allow_from_autoenv: bool = True,\n        type: types.ParamType[t.Any] | t.Any | None = None,\n        help: str | None = None,\n        hidden: bool = False,\n        show_choices: bool = True,\n        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        min_occurrences: int | None = None,\n        max_occurrences: int | None = None,\n        **attrs: t.Any,\n    ) -> None:\n        if min_occurrences is not None and not multiple:\n            raise TypeError(\"'min_occurrences' is only valid with 'multiple'.\")\n        if max_occurrences is not None and not multiple:\n            raise TypeError(\"'max_occurrences' is only valid with 'multiple'.\")\n        if (\n            min_occurrences is not None\n            and max_occurrences is not None\n            and min_occurrences > max_occurrences\n        ):\n            raise ValueError(\n                \"'min_occurrences' cannot be greater than 'max_occurrences'.\"\n            )\n\n        self.min_occurrences = min_occurrences\n        self.max_occurrences = max_occurrences\n\n        super().__init__("
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "    def process_value(self, ctx: Context, value: t.Any) -> t.Any:\n        # process_value has to be overridden on Options in order to capture",
+   "replace": "    def _check_occurrences(self, ctx: Context, value: t.Any) -> None:\n        \"\"\"Raise :exc:`BadParameter` if the number of collected values is outside\n        :attr:`min_occurrences` and :attr:`max_occurrences`.\n\n        :meta private:\n        \"\"\"\n        if self.min_occurrences is None and self.max_occurrences is None:\n            return\n\n        if value is UNSET or value is None:\n            count = 0\n        else:\n            count = len(value)\n\n        if self.min_occurrences is not None and count < self.min_occurrences:\n            raise BadParameter(\n                ngettext(\n                    \"requires at least {min} value, got {count}\",\n                    \"requires at least {min} values, got {count}\",\n                    self.min_occurrences,\n                ).format(min=self.min_occurrences, count=count),\n                ctx=ctx,\n                param=self,\n            )\n\n        if self.max_occurrences is not None and count > self.max_occurrences:\n            raise BadParameter(\n                ngettext(\n                    \"requires at most {max} value, got {count}\",\n                    \"requires at most {max} values, got {count}\",\n                    self.max_occurrences,\n                ).format(max=self.max_occurrences, count=count),\n                ctx=ctx,\n                param=self,\n            )\n\n    def process_value(self, ctx: Context, value: t.Any) -> t.Any:\n        # process_value has to be overridden on Options in order to capture"
+  }
+ ],
+ "notes": "Option.__init__ takes two new keyword parameters, min_occurrences and max_occurrences. They are checked before anything else, in the order the spec requires: the min-without-multiple TypeError, then the max-without-multiple TypeError, then min > max raises ValueError. These checks always run; they are not wrapped in the __debug__-gated _validate. Both values are stored unchanged on the instance, and Argument does not accept them. Runtime checking happens through a private hook, _check_occurrences. Parameter.process_value calls it after type conversion and after the required/MissingParameter check, and before the user callback. Parameter's version does nothing. Option's version counts the length of the converted tuple and raises BadParameter with ctx and param set, using ngettext so the word is 'value' or 'values' depending on the bound. All value sources (command line, envvar, default_map, default, prompt via value_proc) go through process_value, so they are all validated. handle_parse_result already catches errors in resilient-parsing mode, so completion does not fail. augment_usage_errors and BadParameter produce the usual exit code 2 and the \"Invalid value for '<opt>'\" message. Help output, to_info_dict, and options that don't use the new parameters are unchanged."
+}

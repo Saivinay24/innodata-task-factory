@@ -1,0 +1,20 @@
+blind echo-table opus a1: reward=0.5833333333333334 (7/12) cost=$0.3601 err=None
+blind echo-table opus a1: reward=1.0 (12/12) cost=$0.3764 err=None
+control echo-table: round0 reward=0.5833333333333334 label=spec-gap lint=9 -> final pass reward=1.0 repaired=True
+blind option-mutually-exclusive-with opus a1: reward=0.0 (0/12) cost=$0.5609 err=None
+control option-mutually-exclusive-with: round0 reward=0.0 label=spec-gap lint=14 -> final spec-gap reward=0.0 repaired=False
+[
+ {
+  "task": "echo-table",
+  "detected": true,
+  "closed": true,
+  "final_reward": 1.0
+ },
+ {
+  "task": "option-mutually-exclusive-with",
+  "detected": true,
+  "closed": false,
+  "final_reward": 0.0
+ }
+]
+evidence: evidence/blind_control_20261206-0325.json

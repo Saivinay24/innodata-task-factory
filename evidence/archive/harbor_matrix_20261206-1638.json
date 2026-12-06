@@ -1,0 +1,276 @@
+{
+ "at": "20261206-1638",
+ "repeats": 2,
+ "rows": [
+  {
+   "task": "bytesize-param-type",
+   "ok": true,
+   "nop": [
+    0.0,
+    0.0
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "agent": "nop",
+     "reward": 0.0,
+     "errors": 0,
+     "seconds": 22.2,
+     "rc": 0,
+     "out": ".work/harbor_jobs/bytesize-param-type__nop__20261206-163829",
+     "cmd": "harbor run -p tasks/bytesize-param-type -a nop -k 1 -o .work/harbor_jobs/bytesize-param-type__nop__20261206-163829 --no-delete -y",
+     "at": "20261206-163829"
+    },
+    {
+     "agent": "oracle",
+     "reward": 1.0,
+     "errors": 0,
+     "seconds": 23.8,
+     "rc": 0,
+     "out": ".work/harbor_jobs/bytesize-param-type__oracle__20261206-163851",
+     "cmd": "harbor run -p tasks/bytesize-param-type -a oracle -k 1 -o .work/harbor_jobs/bytesize-param-type__oracle__20261206-163851 --no-delete -y",
+     "at": "20261206-163851"
+    },
+    {
+     "agent": "nop",
+     "reward": 0.0,
+     "errors": 0,
+     "seconds": 21.7,
+     "rc": 0,
+     "out": ".work/harbor_jobs/bytesize-param-type__nop__20261206-163915",
+     "cmd": "harbor run -p tasks/bytesize-param-type -a nop -k 1 -o .work/harbor_jobs/bytesize-param-type__nop__20261206-163915 --no-delete -y",
+     "at": "20261206-163915"
+    },
+    {
+     "agent": "oracle",
+     "reward": 1.0,
+     "errors": 0,
+     "seconds": 21.5,
+     "rc": 0,
+     "out": ".work/harbor_jobs/bytesize-param-type__oracle__20261206-163936",
+     "cmd": "harbor run -p tasks/bytesize-param-type -a oracle -k 1 -o .work/harbor_jobs/bytesize-param-type__oracle__20261206-163936 --no-delete -y",
+     "at": "20261206-163936"
+    }
+   ]
+  },
+  {
+   "task": "echo-table",
+   "ok": true,
+   "nop": [
+    0.0,
+    0.0
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "agent": "nop",
+     "reward": 0.0,
+     "errors": 0,
+     "seconds": 21.5,
+     "rc": 0,
+     "out": ".work/harbor_jobs/echo-table__nop__20261206-163958",
+     "cmd": "harbor run -p tasks/echo-table -a nop -k 1 -o .work/harbor_jobs/echo-table__nop__20261206-163958 --no-delete -y",
+     "at": "20261206-163958"
+    },
+    {
+     "agent": "oracle",
+     "reward": 1.0,
+     "errors": 0,
+     "seconds": 21.7,
+     "rc": 0,
+     "out": ".work/harbor_jobs/echo-table__oracle__20261206-164019",
+     "cmd": "harbor run -p tasks/echo-table -a oracle -k 1 -o .work/harbor_jobs/echo-table__oracle__20261206-164019 --no-delete -y",
+     "at": "20261206-164019"
+    },
+    {
+     "agent": "nop",
+     "reward": 0.0,
+     "errors": 0,
+     "seconds": 21.8,
+     "rc": 0,
+     "out": ".work/harbor_jobs/echo-table__nop__20261206-164041",
+     "cmd": "harbor run -p tasks/echo-table -a nop -k 1 -o .work/harbor_jobs/echo-table__nop__20261206-164041 --no-delete -y",
+     "at": "20261206-164041"
+    },
+    {
+     "agent": "oracle",
+     "reward": 1.0,
+     "errors": 0,
+     "seconds": 21.7,
+     "rc": 0,
+     "out": ".work/harbor_jobs/echo-table__oracle__20261206-164103",
+     "cmd": "harbor run -p tasks/echo-table -a oracle -k 1 -o .work/harbor_jobs/echo-table__oracle__20261206-164103 --no-delete -y",
+     "at": "20261206-164103"
+    }
+   ]
+  },
+  {
+   "task": "nushell-completion",
+   "ok": true,
+   "nop": [
+    0.0,
+    0.0
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "agent": "nop",
+     "reward": 0.0,
+     "errors": 0,
+     "seconds": 21.5,
+     "rc": 0,
+     "out": ".work/harbor_jobs/nushell-completion__nop__20261206-164124",
+     "cmd": "harbor run -p tasks/nushell-completion -a nop -k 1 -o .work/harbor_jobs/nushell-completion__nop__20261206-164124 --no-delete -y",
+     "at": "20261206-164124"
+    },
+    {
+     "agent": "oracle",
+     "reward": 1.0,
+     "errors": 0,
+     "seconds": 21.9,
+     "rc": 0,
+     "out": ".work/harbor_jobs/nushell-completion__oracle__20261206-164146",
+     "cmd": "harbor run -p tasks/nushell-completion -a oracle -k 1 -o .work/harbor_jobs/nushell-completion__oracle__20261206-164146 --no-delete -y",
+     "at": "20261206-164146"
+    },
+    {
+     "agent": "nop",
+     "reward": 0.0,
+     "errors": 0,
+     "seconds": 21.4,
+     "rc": 0,
+     "out": ".work/harbor_jobs/nushell-completion__nop__20261206-164208",
+     "cmd": "harbor run -p tasks/nushell-completion -a nop -k 1 -o .work/harbor_jobs/nushell-completion__nop__20261206-164208 --no-delete -y",
+     "at": "20261206-164208"
+    },
+    {
+     "agent": "oracle",
+     "reward": 1.0,
+     "errors": 0,
+     "seconds": 21.7,
+     "rc": 0,
+     "out": ".work/harbor_jobs/nushell-completion__oracle__20261206-164229",
+     "cmd": "harbor run -p tasks/nushell-completion -a oracle -k 1 -o .work/harbor_jobs/nushell-completion__oracle__20261206-164229 --no-delete -y",
+     "at": "20261206-164229"
+    }
+   ]
+  },
+  {
+   "task": "option-mutually-exclusive-with",
+   "ok": false,
+   "nop": [
+    0.0,
+    0.0
+   ],
+   "oracle": [
+    1.0,
+    0.0
+   ],
+   "runs": [
+    {
+     "agent": "nop",
+     "reward": 0.0,
+     "errors": 0,
+     "seconds": 21.6,
+     "rc": 0,
+     "out": ".work/harbor_jobs/option-mutually-exclusive-with__nop__20261206-164251",
+     "cmd": "harbor run -p tasks/option-mutually-exclusive-with -a nop -k 1 -o .work/harbor_jobs/option-mutually-exclusive-with__nop__20261206-164251 --no-delete -y",
+     "at": "20261206-164251"
+    },
+    {
+     "agent": "oracle",
+     "reward": 1.0,
+     "errors": 0,
+     "seconds": 21.4,
+     "rc": 0,
+     "out": ".work/harbor_jobs/option-mutually-exclusive-with__oracle__20261206-164313",
+     "cmd": "harbor run -p tasks/option-mutually-exclusive-with -a oracle -k 1 -o .work/harbor_jobs/option-mutually-exclusive-with__oracle__20261206-164313 --no-delete -y",
+     "at": "20261206-164313"
+    },
+    {
+     "agent": "nop",
+     "reward": 0.0,
+     "errors": 0,
+     "seconds": 21.6,
+     "rc": 0,
+     "out": ".work/harbor_jobs/option-mutually-exclusive-with__nop__20261206-164334",
+     "cmd": "harbor run -p tasks/option-mutually-exclusive-with -a nop -k 1 -o .work/harbor_jobs/option-mutually-exclusive-with__nop__20261206-164334 --no-delete -y",
+     "at": "20261206-164334"
+    },
+    {
+     "agent": "oracle",
+     "reward": 0.0,
+     "errors": 0,
+     "seconds": 18.8,
+     "rc": 0,
+     "out": ".work/harbor_jobs/option-mutually-exclusive-with__oracle__20261206-164355",
+     "cmd": "harbor run -p tasks/option-mutually-exclusive-with -a oracle -k 1 -o .work/harbor_jobs/option-mutually-exclusive-with__oracle__20261206-164355 --no-delete -y",
+     "at": "20261206-164355"
+    }
+   ]
+  },
+  {
+   "task": "prompt-max-attempts",
+   "ok": true,
+   "nop": [
+    0.0,
+    0.0
+   ],
+   "oracle": [
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "agent": "nop",
+     "reward": 0.0,
+     "errors": 0,
+     "seconds": 21.6,
+     "rc": 0,
+     "out": ".work/harbor_jobs/prompt-max-attempts__nop__20261206-164414",
+     "cmd": "harbor run -p tasks/prompt-max-attempts -a nop -k 1 -o .work/harbor_jobs/prompt-max-attempts__nop__20261206-164414 --no-delete -y",
+     "at": "20261206-164414"
+    },
+    {
+     "agent": "oracle",
+     "reward": 1.0,
+     "errors": 0,
+     "seconds": 21.5,
+     "rc": 0,
+     "out": ".work/harbor_jobs/prompt-max-attempts__oracle__20261206-164436",
+     "cmd": "harbor run -p tasks/prompt-max-attempts -a oracle -k 1 -o .work/harbor_jobs/prompt-max-attempts__oracle__20261206-164436 --no-delete -y",
+     "at": "20261206-164436"
+    },
+    {
+     "agent": "nop",
+     "reward": 0.0,
+     "errors": 0,
+     "seconds": 21.3,
+     "rc": 0,
+     "out": ".work/harbor_jobs/prompt-max-attempts__nop__20261206-164457",
+     "cmd": "harbor run -p tasks/prompt-max-attempts -a nop -k 1 -o .work/harbor_jobs/prompt-max-attempts__nop__20261206-164457 --no-delete -y",
+     "at": "20261206-164457"
+    },
+    {
+     "agent": "oracle",
+     "reward": 1.0,
+     "errors": 0,
+     "seconds": 21.8,
+     "rc": 0,
+     "out": ".work/harbor_jobs/prompt-max-attempts__oracle__20261206-164519",
+     "cmd": "harbor run -p tasks/prompt-max-attempts -a oracle -k 1 -o .work/harbor_jobs/prompt-max-attempts__oracle__20261206-164519 --no-delete -y",
+     "at": "20261206-164519"
+    }
+   ]
+  }
+ ]
+}

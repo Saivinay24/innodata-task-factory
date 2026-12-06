@@ -1,0 +1,6 @@
+{
+ "diagnosis": "Two pre-existing tests contradict the spec, and the reference patch is correct. test_info_dict expects Path().to_info_dict() without the new keys, but requirement 12 requires 'path_resolve_mode' and 'resolve_path'. test_path_resolve_symlink calls Path(resolve_path=True) with warnings set to raise as errors, but requirement 8 requires a DeprecationWarning. These two existing tests (tests/test_info_dict.py and tests/test_types/test_Path.py) must be updated, by adding the two keys and by using path_resolve_mode='real' or pytest.warns. Changing the implementation to pass them would violate the spec.",
+ "fault": "tests",
+ "src_edits": [],
+ "test_module": null
+}

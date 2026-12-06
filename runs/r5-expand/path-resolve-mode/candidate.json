@@ -1,0 +1,21 @@
+{
+ "slug": "path-resolve-mode",
+ "title": "Deprecate Path(resolve_path=) in favour of path_resolve_mode",
+ "archetype": "deprecation-migration",
+ "category": "value-conversion",
+ "primary_file": "src/click/types.py",
+ "files": [
+  "src/click/types.py"
+ ],
+ "summary": "Path(resolve_path=True) always calls os.path.realpath, which follows symlinks. Users who only want an absolute path without symlink resolution have no option. This adds Path(path_resolve_mode=None|'absolute'|'real'), where 'absolute' uses os.path.abspath and 'real' matches the current resolve_path behaviour. Passing resolve_path emits a DeprecationWarning and maps True to 'real', so existing callers keep working. Passing both parameters raises TypeError, and an unknown mode raises ValueError. to_info_dict reports path_resolve_mode, and keeps resolve_path for compatibility.",
+ "new_symbols": [
+  "path_resolve_mode"
+ ],
+ "upstream": {
+  "ok": true,
+  "hits": {},
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_ref": "origin/main",
+  "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+ }
+}

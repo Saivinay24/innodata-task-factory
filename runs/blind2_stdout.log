@@ -1,0 +1,43 @@
+blind bytesize-param-type opus a1: reward=1.0 (51/51) cost=$0.3118 err=None
+blind echo-table opus a1: reward=1.0 (12/12) cost=$0.2535 err=None
+blind nushell-completion opus a1: reward=1.0 (11/11) cost=$0.2464 err=None
+blind option-mutually-exclusive-with opus a1: reward=1.0 (12/12) cost=$0.5804 err=None
+blind prompt-max-attempts opus a1: reward=1.0 (12/12) cost=$0.7319 err=None
+{
+ "bytesize-param-type": {
+  "label": "pass",
+  "reward": 1.0,
+  "instruction_repaired": false,
+  "repair_rounds": 0,
+  "matrix_after_repair": null
+ },
+ "echo-table": {
+  "label": "pass",
+  "reward": 1.0,
+  "instruction_repaired": false,
+  "repair_rounds": 0,
+  "matrix_after_repair": null
+ },
+ "nushell-completion": {
+  "label": "pass",
+  "reward": 1.0,
+  "instruction_repaired": false,
+  "repair_rounds": 0,
+  "matrix_after_repair": null
+ },
+ "option-mutually-exclusive-with": {
+  "label": "pass",
+  "reward": 1.0,
+  "instruction_repaired": false,
+  "repair_rounds": 0,
+  "matrix_after_repair": null
+ },
+ "prompt-max-attempts": {
+  "label": "pass",
+  "reward": 1.0,
+  "instruction_repaired": false,
+  "repair_rounds": 0,
+  "matrix_after_repair": null
+ }
+}
+evidence: evidence/blind_gate_20261206-0236.json

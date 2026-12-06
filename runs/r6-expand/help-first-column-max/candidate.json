@@ -1,0 +1,22 @@
+{
+ "slug": "help-first-column-max",
+ "title": "Context setting to control maximum width of the option column in help",
+ "archetype": "config-plumbing",
+ "category": "help-rendering",
+ "primary_file": "src/click/formatting.py",
+ "files": [
+  "src/click/core.py",
+  "src/click/formatting.py"
+ ],
+ "summary": "HelpFormatter.write_dl hard-codes col_max=30. Options with long names, such as --very-long-option-name TEXT, push their help text onto the next line, and users cannot change this without subclassing the formatter. This adds a help_first_column_max Context setting, which defaults to 30 and is inherited by subcontexts. Context.make_formatter passes it to HelpFormatter, which uses it as the default col_max in write_dl for the options, arguments and commands sections. Values below 1 raise ValueError at Context creation. Rendered output is identical to today's output when the setting is not provided.",
+ "new_symbols": [
+  "help_first_column_max"
+ ],
+ "upstream": {
+  "ok": true,
+  "hits": {},
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_ref": "origin/main",
+  "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+ }
+}

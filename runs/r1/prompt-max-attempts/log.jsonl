@@ -1,0 +1,6 @@
+{"at": "2026-12-06T01:31:30", "event": "spec", "chars": 7951}
+{"at": "2026-12-06T01:33:08", "event": "authored", "edits": 14}
+{"at": "2026-12-06T01:33:09", "event": "gate", "round": 0, "ok": false, "failure": "Hidden test module violates the test rules:\n- line 24: asserted literal \"'c' is not a valid integer.\" is not stated in instruction.md\n- line 59: asserted literal \"'w' is not a valid integer.\" is not stated in instruction.md\n- line 60: asserted literal 'ABORT:Too many invalid attempts (3).' is not stated in instruction.md\n- line 84: asserted literal 'GOT:7' is not stated in instruction.md\n- line 92"}
+{"at": "2026-12-06T01:34:18", "event": "repair", "round": 1, "fault": "tests", "diagnosis": "The reference implementation satisfies the spec. The hidden tests assert literals that instruction.md does not state: test markers like 'GOT:7' and 'ABORT:...', an option name '--pw', a custom 'Error: nope' message, and similar. The tests are rewritten to assert on return values, exceptions and only the messages the spec states."}
+{"at": "2026-12-06T01:34:21", "event": "gate", "round": 1, "ok": true, "failure": ""}
+{"at": "2026-12-06T01:34:21", "event": "packaged", "task_dir": "tasks/prompt-max-attempts", "repairs": 1, "f2p": 12}

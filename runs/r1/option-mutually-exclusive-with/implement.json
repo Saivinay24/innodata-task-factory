@@ -1,0 +1,45 @@
+{
+ "edits": [
+  {
+   "path": "src/click/core.py",
+   "search": "def batch(iterable: cabc.Iterable[V], batch_size: int) -> list[tuple[V, ...]]:",
+   "replace": "def _param_display_name(param: Parameter) -> str:\n    \"\"\"Name used to identify a parameter in ``mutually_exclusive_with``\n    messages: the longest primary option string of an option (earliest on\n    ties), or the human-readable name of an argument.\n    \"\"\"\n    if isinstance(param, Option) and param.opts:\n        return max(param.opts, key=len)\n    return param.human_readable_name\n\n\ndef _validate_mutually_exclusive(command: Command) -> None:\n    \"\"\"Raise :exc:`TypeError` if an option of ``command`` lists a name in\n    ``mutually_exclusive_with`` that is not a parameter of that command.\n    \"\"\"\n    params = getattr(command, \"params\", None) or []\n    names = {param.name for param in params}\n\n    for param in params:\n        if not isinstance(param, Option):\n            continue\n\n        for name in param.mutually_exclusive_with:\n            if name not in names:\n                raise TypeError(\n                    f\"Option '{_param_display_name(param)}' lists unknown\"\n                    f\" parameter '{name}' in 'mutually_exclusive_with'.\"\n                )\n\n\ndef batch(iterable: cabc.Iterable[V], batch_size: int) -> list[tuple[V, ...]]:"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        self._param_default_explicit = {}\n        self._exit_stack = ExitStack()\n",
+   "replace": "        self._param_default_explicit = {}\n        self._exit_stack = ExitStack()\n\n        _validate_mutually_exclusive(command)\n"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        for param in iter_params_for_processing(param_order, self.get_params(ctx)):\n            _, args = param.handle_parse_result(ctx, opts, args)\n",
+   "replace": "        for param in iter_params_for_processing(param_order, self.get_params(ctx)):\n            _, args = param.handle_parse_result(ctx, opts, args)\n\n        if not ctx.resilient_parsing:\n            self._check_mutually_exclusive(ctx)\n"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "    def invoke(self, ctx: Context) -> t.Any:\n        \"\"\"Given a context, this invokes the attached callback (if it exists)\n        in the right way.\n        \"\"\"",
+   "replace": "    def _check_mutually_exclusive(self, ctx: Context) -> None:\n        \"\"\"Fail with a :exc:`UsageError` if an option and a parameter it\n        lists in ``mutually_exclusive_with`` were both explicitly provided.\n        \"\"\"\n\n        def is_explicit(name: str) -> bool:\n            source = ctx.get_parameter_source(name)\n            return source is not None and source <= ParameterSource.ENVIRONMENT\n\n        for param in self.params:\n            if not isinstance(param, Option) or not param.mutually_exclusive_with:\n                continue\n\n            if not is_explicit(param.name):\n                continue\n\n            for name in param.mutually_exclusive_with:\n                if name == param.name or not is_explicit(name):\n                    continue\n\n                other = next(p for p in self.params if p.name == name)\n                ctx.fail(\n                    _(\n                        \"Option '{option}' cannot be used together with '{other}'.\"\n                    ).format(\n                        option=_param_display_name(param),\n                        other=_param_display_name(other),\n                    )\n                )\n\n    def invoke(self, ctx: Context) -> t.Any:\n        \"\"\"Given a context, this invokes the attached callback (if it exists)\n        in the right way.\n        \"\"\""
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "    show_choices: bool\n    show_envvar: bool\n\n    def __init__(",
+   "replace": "    show_choices: bool\n    show_envvar: bool\n    mutually_exclusive_with: list[str]\n\n    def __init__("
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        **attrs: t.Any,\n    ) -> None:\n        super().__init__(",
+   "replace": "        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        mutually_exclusive_with: cabc.Sequence[str] | str | None = None,\n        **attrs: t.Any,\n    ) -> None:\n        super().__init__("
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        self.show_choices = show_choices\n        self.show_envvar = show_envvar\n\n        # Phase 5",
+   "replace": "        self.show_choices = show_choices\n        self.show_envvar = show_envvar\n\n        if mutually_exclusive_with is None:\n            self.mutually_exclusive_with = []\n        elif isinstance(mutually_exclusive_with, str):\n            self.mutually_exclusive_with = [mutually_exclusive_with]\n        else:\n            self.mutually_exclusive_with = list(mutually_exclusive_with)\n\n        # Phase 5"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "    :param hidden: hide this option from help outputs.\n    :param attrs: Other command arguments described in :class:`Parameter`.\n",
+   "replace": "    :param hidden: hide this option from help outputs.\n    :param mutually_exclusive_with: Names of other parameters of the same\n        command that cannot be explicitly provided together with this\n        option. A conflict raises a :exc:`UsageError`.\n    :param attrs: Other command arguments described in :class:`Parameter`.\n"
+  }
+ ],
+ "notes": "Option gains a `mutually_exclusive_with` keyword, normalized to a list (None -> [], str -> [str]); because Option consumes it explicitly, Argument still rejects it through Parameter's signature. A module-level `_validate_mutually_exclusive` runs at the end of `Context.__init__`, checking every listed name against the command's own `params` (the help option is excluded since it is never in `command.params`) and raising TypeError, so every context-creation path fails regardless of resilient parsing. `Command._check_mutually_exclusive` runs in `parse_args` right after all parameters have been processed. That placement means eager exits like --help/--version and per-parameter errors come first, and it precedes the extra-arguments check. It is skipped under resilient parsing. It walks options in declaration order and listed names in order, treats sources PROMPT/COMMANDLINE/ENVIRONMENT (<= ENVIRONMENT in the IntEnum) as explicit, ignores self-references, and raises via `ctx.fail` with the first conflict. Display names use the longest primary opt (max picks the earliest on ties) or `human_readable_name` for arguments, and the first parameter in declaration order with the shared name. Commands without the feature are unaffected because the check is a no-op when no option lists names."
+}

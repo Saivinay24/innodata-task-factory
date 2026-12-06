@@ -1,0 +1,111 @@
+{
+ "bytesize-param-type": {
+  "all_checks_pass": true,
+  "harbor_nop_0_oracle_1_twice": true,
+  "mutation_clean_run_passes": true,
+  "upstream_absent": true,
+  "cross_solution_isolated": true,
+  "exploit_probes_all_defended": true,
+  "kill_rate": 0.937
+ },
+ "echo-table": {
+  "all_checks_pass": true,
+  "harbor_nop_0_oracle_1_twice": true,
+  "mutation_clean_run_passes": true,
+  "upstream_absent": true,
+  "cross_solution_isolated": true,
+  "exploit_probes_all_defended": true,
+  "kill_rate": 0.953
+ },
+ "nushell-completion": {
+  "all_checks_pass": true,
+  "harbor_nop_0_oracle_1_twice": true,
+  "mutation_clean_run_passes": true,
+  "upstream_absent": true,
+  "cross_solution_isolated": true,
+  "exploit_probes_all_defended": true,
+  "kill_rate": 0.944
+ },
+ "option-mutually-exclusive-with": {
+  "all_checks_pass": true,
+  "harbor_nop_0_oracle_1_twice": true,
+  "mutation_clean_run_passes": true,
+  "upstream_absent": true,
+  "cross_solution_isolated": true,
+  "exploit_probes_all_defended": true,
+  "kill_rate": 0.971
+ },
+ "prompt-max-attempts": {
+  "all_checks_pass": true,
+  "harbor_nop_0_oracle_1_twice": true,
+  "mutation_clean_run_passes": true,
+  "upstream_absent": true,
+  "cross_solution_isolated": true,
+  "exploit_probes_all_defended": true,
+  "kill_rate": 0.778
+ },
+ "_llm": {
+  "calls": 268,
+  "cost_usd": 55.4539,
+  "input_tokens": 7189111,
+  "output_tokens": 1032378,
+  "by_step": {
+   "blind_pick": {
+    "calls": 84,
+    "cost_usd": 2.9894
+   },
+   "blind_solve": {
+    "calls": 85,
+    "cost_usd": 19.2313
+   },
+   "tests": {
+    "calls": 14,
+    "cost_usd": 2.1554
+   },
+   "repair": {
+    "calls": 23,
+    "cost_usd": 12.1064
+   },
+   "blind_judge": {
+    "calls": 21,
+    "cost_usd": 4.7167
+   },
+   "spec": {
+    "calls": 14,
+    "cost_usd": 6.3837
+   },
+   "blind_repair": {
+    "calls": 5,
+    "cost_usd": 0.6558
+   },
+   "implement": {
+    "calls": 14,
+    "cost_usd": 6.4481
+   },
+   "propose_archetype": {
+    "calls": 1,
+    "cost_usd": 0.1087
+   },
+   "spec_neutrality": {
+    "calls": 1,
+    "cost_usd": 0.096
+   },
+   "harden": {
+    "calls": 2,
+    "cost_usd": 0.2551
+   },
+   "propose": {
+    "calls": 1,
+    "cost_usd": 0.1424
+   },
+   "label_archetype": {
+    "calls": 2,
+    "cost_usd": 0.0715
+   },
+   "spec_amend": {
+    "calls": 1,
+    "cost_usd": 0.0935
+   }
+  }
+ }
+}

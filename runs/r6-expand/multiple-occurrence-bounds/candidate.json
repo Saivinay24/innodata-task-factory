@@ -1,0 +1,22 @@
+{
+ "slug": "multiple-occurrence-bounds",
+ "title": "Minimum and maximum occurrence counts for multiple=True options",
+ "category": "parse-validation",
+ "primary_file": "src/click/core.py",
+ "files": [
+  "src/click/core.py"
+ ],
+ "summary": "With multiple=True there is no way to require 'at least 2' or 'at most 3' values for an option like --tag without a custom callback. Add the Option parameters min_occurrences and max_occurrences, both ints defaulting to None. They are valid only together with multiple=True; using them otherwise raises TypeError at declaration. After values are processed from any source, a tuple shorter than min_occurrences raises BadParameter such as \"requires at least 2 values, got 1\". A tuple longer than max_occurrences raises a matching 'at most' error. A min_occurrences larger than max_occurrences raises ValueError at declaration.",
+ "new_symbols": [
+  "min_occurrences",
+  "max_occurrences"
+ ],
+ "archetype": "behaviour-behind-flag",
+ "upstream": {
+  "ok": true,
+  "hits": {},
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_ref": "origin/main",
+  "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+ }
+}

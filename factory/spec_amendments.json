@@ -1,0 +1,16 @@
+{
+ "_doc": "Recorded scope amendments (G2c). Each is a human decision, logged in the event HONEST_LOG with its reason; the pipeline applies it through one cached LLM rewrite confined to the named requirement, any named sections and Out of scope, then re-checks the spec neutrality lint and the hidden-test lint G2. Packages are never edited by hand.",
+ "nushell-completion": {
+  "requirement": 6,
+  "reason": "Requirement 6 states runtime behaviour of the Nushell script (the environment it sets when Nushell invokes it, parsing the program's output) that no hidden test can check: the task image has no Nushell interpreter, so the tests only check that the script contains four literals. A requirement the verifier cannot check rewards nothing and misleads the solver about what is graded.",
+  "directive": "Narrow Requirement 6 to what the acceptance tests verify: the script returned by source() contains prog_name verbatim, contains complete_var verbatim, contains the literal text nushell_complete and contains the literal text from json. Remove from Requirement 6 every statement about how the script behaves when Nushell runs it (the environment variables it sets, how it parses output, the closure it defines). Then add one bullet to Out of scope saying that the script's behaviour inside a running Nushell is not verified by this task; the script is intended as a Nushell external completer that sets <complete_var>=nushell_complete, COMP_WORDS and COMP_CWORD and parses each output line with from json, as guidance only."
+ },
+ "bytesize-param-type": {
+  "requirement": 14,
+  "sections": [
+   "Public API"
+  ],
+  "reason": "Requirement 14 ('The type's metavar is SIZE') and the Public API stub ('get_metavar(...) -> str  # returns \"SIZE\"') contradict the reference implementation and the hidden test test_argument_usage_metavar_and_error: the reference returns None for arguments so click keeps the argument's own upper-cased name, and click uses a type's metavar for arguments whenever it is not None. 5 of 7 blind runs (all tiers) followed the stub and failed that test. Found by an external judge; caught deterministically by the G2d API signature lint (spec '-> str' vs reference '-> str | None'). The support-only coverage judge cannot see a contradiction.",
+  "directive": "State the metavar per parameter kind. Requirement 14 must say: for options the metavar is SIZE (an option --size with this type is shown in help as --size SIZE); for arguments get_metavar returns None, so the argument keeps click's normal display of its own upper-cased name (an argument named limit is shown in usage as LIMIT, and its error line names 'LIMIT'). In the Public API block change only the get_metavar line to: def get_metavar(self, param: click.Parameter, ctx: click.Context) -> str | None: ...  # \"SIZE\" for options, None for arguments. Do not change anything in Out of scope."
+ }
+}

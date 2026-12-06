@@ -1,0 +1,14 @@
+[
+ "tests/test_feature_option_mutually_exclusive_with.py::test_attribute_is_always_a_list",
+ "tests/test_feature_option_mutually_exclusive_with.py::test_conflict_reports_usage_error_in_standalone_mode",
+ "tests/test_feature_option_mutually_exclusive_with.py::test_display_names_for_arguments_and_options",
+ "tests/test_feature_option_mutually_exclusive_with.py::test_each_option_alone_or_none_is_allowed",
+ "tests/test_feature_option_mutually_exclusive_with.py::test_eager_help_and_resilient_parsing_skip_conflict",
+ "tests/test_feature_option_mutually_exclusive_with.py::test_environment_is_explicit_but_default_map_and_defaults_are_not",
+ "tests/test_feature_option_mutually_exclusive_with.py::test_groups_check_own_level_and_argument_rejects_keyword",
+ "tests/test_feature_option_mutually_exclusive_with.py::test_one_sided_both_sided_and_check_order",
+ "tests/test_feature_option_mutually_exclusive_with.py::test_parameter_errors_take_precedence_and_invoke_is_unchecked",
+ "tests/test_feature_option_mutually_exclusive_with.py::test_prompt_counts_as_explicit",
+ "tests/test_feature_option_mutually_exclusive_with.py::test_standalone_false_propagates_usage_error_after_callbacks",
+ "tests/test_feature_option_mutually_exclusive_with.py::test_unknown_name_raises_type_error_on_context_creation"
+]

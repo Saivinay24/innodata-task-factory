@@ -1,0 +1,526 @@
+{
+ "at": "20261206-1922",
+ "model": "opus",
+ "rows": [
+  {
+   "task": "bytesize-param-type",
+   "model": "opus",
+   "rounds": [
+    {
+     "round": 0,
+     "instruction_chars": 7636,
+     "uncovered": [
+      "test_multiple_and_nargs_convert_each_item"
+     ],
+     "lint": [],
+     "run": {
+      "task": "bytesize-param-type",
+      "model": "opus",
+      "attempt": 1,
+      "files": [
+       "src/click/types.py",
+       "src/click/__init__.py"
+      ],
+      "cost_usd": 0.295,
+      "calls": 2,
+      "fresh_calls": 2,
+      "error": null,
+      "patch_lines": 115,
+      "reward": 1.0,
+      "harbor_out": ".work/harbor_jobs_blind/bytesize-param-type__opus-a1-r0__oracle__20261206-192206",
+      "seconds": 21.5,
+      "f2p_total": 51,
+      "f2p_passed": 51,
+      "failing": [],
+      "p2p_broken": [],
+      "f2p_log_tail": "_metavar_item_size_exact _________________________\n\n    def test_metavar_item_size_exact():\n        t = click.ByteSize()\n        assert t.convert(0, None, None) == 0\n        r = t.convert(4096, None, None)\n        assert type(r) is int and r == 4096\n        assert t(None) is None\n    \n        with pytest.raises(click.BadParameter) as exc_info:\n            t.convert(-5, None, None)\n        assert exc_info.value.message == (\n            \"-5 is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.\"\n        )\n    \n        @click.command()\n        @click.argument(\"prompt\")\n        def cli(prompt):\n            click.echo(prompt)\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"name\"])\n        assert result.exit_code == 0\n>       assert result.output == \"converts\\n\"\nE       AssertionError: assert 'name\\n' == 'converts\\n'\nE         \nE         - converts\nE         + name\n\ntests/test_feature_bytesize_param_type.py:185: AssertionError\n______________________ test_values_multiple_exact_convert ______________________\n\n    def test_values_multiple_exact_convert():\n        t = click.ByteSize()\n        assert isinstance(t, click.ParamType)\n        assert click.types.ByteSize is click.ByteSize\n        assert t.name == \"bytesize\"\n        assert t.to_info_dict() == {\"param_type\": \"ByteSize\", \"name\": \"bytesize\"}\n        # Existing inference is unchanged.\n        assert click.types.convert_type(int) is click.INT\n        assert click.types.convert_type(str) is click.STRING\n    \n        @click.command()\n        @click.argument(\"direct\")\n        def cli(direct):\n            click.echo(direct)\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"metavar\"])\n        assert result.exit_code == 0\n>       assert result.output == \"values\\n\"\nE       AssertionError: assert 'metavar\\n' == 'values\\n'\nE         \nE         - values\nE         + metavar\n\ntests/test_feature_bytesize_param_type.py:287: AssertionError\n_______________________ test_exact_string_examples_paths _______________________\n\n    def test_exact_string_examples_paths():\n        @click.command()\n        @click.argument(\"unknown\")\n        def cli(unknown):\n            click.echo(unknown)\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"conversion\"])\n        assert result.exit_code == 0\n>       assert result.output == \"multiple\\n\"\nE       AssertionError: assert 'conversion\\n' == 'multiple\\n'\nE         \nE         - multiple\nE         + conversion\n\ntests/test_feature_bytesize_param_type.py:329: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_bytesize_param_type.py::test_default_multiple - Ass...\nFAILED tests/test_feature_bytesize_param_type.py::test_metavar_item_size_exact\nFAILED tests/test_feature_bytesize_param_type.py::test_values_multiple_exact_convert\nFAILED tests/test_feature_bytesize_param_type.py::test_exact_string_examples_paths\n4 failed, 53 passed in 0.05s\n"
+     },
+     "classification": {
+      "label": "pass",
+      "spec_gap_tests": [],
+      "model_weakness": []
+     },
+     "coverage": {
+      "test_type_identity_name_info_dict_and_import_paths": {
+       "checks": [
+        {
+         "behaviour": "click.ByteSize() returns a ParamType instance",
+         "source": "spec",
+         "quote": "`click.ByteSize()` returns a parameter type instance.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "click.types.ByteSize is the same class as click.ByteSize",
+         "source": "spec",
+         "quote": "The class is importable as `click.ByteSize` and as `click.types.ByteSize`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "name attribute is 'bytesize'",
+         "source": "spec",
+         "quote": "The type's `name` attribute is `\"bytesize\"`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "to_info_dict returns exact dict",
+         "source": "spec",
+         "quote": "`to_info_dict()` returns exactly `{\"param_type\": \"ByteSize\", \"name\": \"bytesize\"}`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "convert_type(int) is INT and convert_type(str) is STRING (unchanged)",
+         "source": "spec",
+         "quote": "Passing `int` or `str` as a type still maps to `INT` and `STRING`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_direct_conversion_values": {
+       "checks": [
+        {
+         "behaviour": "result type is exactly int",
+         "source": "spec",
+         "quote": "Successful conversion always returns a Python `int`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "unitless number is bytes ('1024' -> 1024)",
+         "source": "spec",
+         "quote": "For example, `\"1024\"` returns `1024`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "KB case variants all mean 1000",
+         "source": "spec",
+         "quote": "`kb`, `Kb`, `KB` and `kB` all mean 1000.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "MB/GB/TB use powers of 1000",
+         "source": "spec",
+         "quote": "Decimal units (factor 1000).",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "KiB case variants all mean 1024",
+         "source": "spec",
+         "quote": "`kib`, `KIB` and `KiB` all mean 1024.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "MiB/GiB/TiB use powers of 1024",
+         "source": "spec",
+         "quote": "Binary units (factor 1024).",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "space, tab or no whitespace between number and unit accepted",
+         "source": "spec",
+         "quote": "Any amount of whitespace is permitted:",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "leading/trailing whitespace accepted",
+         "source": "spec",
+         "quote": "before and after the whole value",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "fractional results floored (1.5KB, 1.5KiB, 1.0005KB, 0.5, 1.9B, 0.25KiB)",
+         "source": "spec",
+         "quote": "The result is the floor of (number \u00d7 multiplier).",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact decimal arithmetic (0.29KB -> 290)",
+         "source": "spec",
+         "quote": "The result must be exact, computed from the decimal value as written, with no floating point rounding error.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "very large value 1000000TiB computed exactly",
+         "source": "spec",
+         "quote": "Arbitrarily large values are computed exactly.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "type instance callable directly, returns same int",
+         "source": "spec",
+         "quote": "it can be called directly, like any other click parameter type.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_non_string_input": {
+       "checks": [
+        {
+         "behaviour": "non-negative int (0, 4096) returned unchanged as int",
+         "source": "spec",
+         "quote": "A value that is already an `int` (excluding `bool`) and is \u2265 0 is returned unchanged.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "calling with None returns None",
+         "source": "spec",
+         "quote": "`None` converts to `None`, as with every parameter type.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "negative int raises BadParameter",
+         "source": "spec",
+         "quote": "A negative `int` fails.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact message for -5 int",
+         "source": "spec",
+         "quote": "`-5` (int) \u2192 `-5 is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.`",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_invalid_strings_raise_bad_parameter_with_exact_message": {
+       "checks": [
+        {
+         "behaviour": "invalid input raises click.BadParameter",
+         "source": "spec",
+         "quote": "Every failure raises `click.BadParameter`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "negative string '-5MB' rejected",
+         "source": "spec",
+         "quote": "negative numbers (string or int),",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "leading '+' sign rejected",
+         "source": "spec",
+         "quote": "a leading sign (`+` or `-`)",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "units XB, K, M, KiB/s, bytes, kbit rejected",
+         "source": "spec",
+         "quote": "No other unit spellings are accepted. For example, `K`, `M`, `KiB/s`, `bytes`, `kbit` and `XB` are all rejected.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "malformed numbers .5, 5., 1e3, 1_000, 1,000 rejected",
+         "source": "spec",
+         "quote": "a missing integer part (`.5`), a trailing bare dot (`5.`), exponent notation (`1e3`), digit separators (`1_000`, `1,000`)",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "empty string rejected",
+         "source": "spec",
+         "quote": "an empty or whitespace-only string,",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "unit without number 'MB' rejected",
+         "source": "spec",
+         "quote": "a unit with no number",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "message template text",
+         "source": "spec",
+         "quote": "{value!r} is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "message uses repr of original value",
+         "source": "spec",
+         "quote": "The `{value!r}` in the message is the `repr()` of the original value as passed in, before whitespace stripping.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_exact_message_examples": {
+       "checks": [
+        {
+         "behaviour": "exact message for '10XB'",
+         "source": "spec",
+         "quote": "'10XB' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact message for '-5MB'",
+         "source": "spec",
+         "quote": "'-5MB' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact message for ''",
+         "source": "spec",
+         "quote": "'' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_cli_valid_values_and_default": {
+       "checks": [
+        {
+         "behaviour": "successful invocation exits 0 and echoes output",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "--size 1.5GiB -> 1610612736",
+         "source": "spec",
+         "quote": "| `GiB` | 1024\u00b3 |",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "--size '10 kb' -> 10000",
+         "source": "spec",
+         "quote": "`kb`, `Kb`, `KB` and `kB` all mean 1000.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "string default '1MB' converted to 1000000",
+         "source": "spec",
+         "quote": "a string default such as `default=\"1MB\"` is converted",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "int default 1000000 passed through",
+         "source": "spec",
+         "quote": "as is an int default",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_cli_unknown_unit_and_negative_are_usage_errors": {
+       "checks": [
+        {
+         "behaviour": "invalid value exits with code 2",
+         "source": "spec",
+         "quote": "The command exits with code 2.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "usage line and Try hint printed",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "error line for 10XB",
+         "source": "spec",
+         "quote": "Error: Invalid value for '--size': '10XB' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "--size=-1KB parsed as value",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "error line for -1KB",
+         "source": "spec",
+         "quote": "Error: Invalid value for '--size': '-1KB' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_argument_usage_metavar_and_error": {
+       "checks": [
+        {
+         "behaviour": "argument 2MiB -> 2097152, exit 0",
+         "source": "spec",
+         "quote": "| `MiB` | 1024\u00b2 |",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "argument 'MB' exits 2",
+         "source": "spec",
+         "quote": "The command exits with code 2.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "usage shows LIMIT",
+         "source": "spec",
+         "quote": "An argument named `limit` is shown in usage as `LIMIT`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "error line names 'LIMIT' with message for 'MB'",
+         "source": "spec",
+         "quote": "Error: Invalid value for 'LIMIT': <message>",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "--help exits 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "help shows LIMIT",
+         "source": "spec",
+         "quote": "An argument named `limit` is shown in usage as `LIMIT`",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_help_shows_size_metavar": {
+       "checks": [
+        {
+         "behaviour": "--help exits 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "help contains '--size SIZE'",
+         "source": "spec",
+         "quote": "An option `--size` with this type is shown in help as `--size SIZE`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "get_metavar(param, ctx) signature accepted",
+         "source": "spec",
+         "quote": "def get_metavar(self, param: click.Parameter, ctx: click.Context) -> str | None: ...",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "get_metavar returns 'SIZE' for option",
+         "source": "spec",
+         "quote": "the type's metavar is `SIZE`",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_envvar_and_auto_envvar": {
+       "checks": [
+        {
+         "behaviour": "envvar MY_SIZE=1.5GiB converted to 1610612736",
+         "source": "spec",
+         "quote": "**Environment variables:** values are read and converted.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "invalid envvar value results in usage error exit 2",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "invalid envvar message text",
+         "source": "spec",
+         "quote": "'10XB' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "auto_envvar_prefix value '10 kb' converted to 10000",
+         "source": "spec",
+         "quote": "**Environment variables:** values are read and converted.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_multiple_and_nargs_convert_each_item": {
+       "checks": [
+        {
+         "behaviour": "multiple=True converts each value (1KB,1KiB,7)",
+         "source": "spec",
+         "quote": "**`multiple=True`:** each value is converted independently.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "unitless '7' -> 7",
+         "source": "spec",
+         "quote": "When the unit is omitted, the number is a count of bytes.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "nargs=2 converts each item (1MB, 2B)",
+         "source": "spec",
+         "quote": "**`nargs`:** each item is converted independently.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'2B' -> 2",
+         "source": "spec",
+         "quote": "| `B`  | 1 |",
+         "quote_valid": false
+        },
+        {
+         "behaviour": "tuple values passed to callback",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "invalid item in multiple exits 2",
+         "source": "spec",
+         "quote": "The command exits with code 2.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "error line for 10XB in multiple",
+         "source": "spec",
+         "quote": "Error: Invalid value for '--size': '10XB' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.",
+         "quote_valid": true
+        }
+       ],
+       "covered": false
+      },
+      "test_prompt_converts_input": {
+       "checks": [
+        {
+         "behaviour": "prompted input '1.5GiB' converted to 1610612736, exit 0",
+         "source": "spec",
+         "quote": "**Prompts:** conversion works with `ctx`/`param` set to `None`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "prompt text echoed before output",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "convert with ctx/param None strips surrounding whitespace",
+         "source": "spec",
+         "quote": "before and after the whole value",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      }
+     }
+    }
+   ],
+   "instruction_repaired": false,
+   "final_label": "pass",
+   "final_reward": 1.0,
+   "latent_uncovered_passed": [
+    "test_multiple_and_nargs_convert_each_item"
+   ]
+  }
+ ],
+ "summary": {
+  "bytesize-param-type": {
+   "label": "pass",
+   "reward": 1.0,
+   "instruction_repaired": false,
+   "repair_rounds": 0,
+   "matrix_after_repair": null
+  }
+ }
+}

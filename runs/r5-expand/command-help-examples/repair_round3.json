@@ -1,0 +1,6 @@
+{
+ "diagnosis": "Requirement 13 makes `to_info_dict` add the key `\"help_examples\"` (value `[]` when there are no examples), and the reference patch does this correctly. The four failing tests in tests/test_info_dict.py compare full dicts with `==` against fixtures that lack this key, so they contradict the spec. No spec-compliant implementation can pass them. The fix is to add `\"help_examples\": []` to every expected command dict in tests/test_info_dict.py (HELLO_COMMAND[1]; HELLO_GROUP[1] and its nested 'hello' entry; the 'base' and 'test' dicts in the Nested Group case). That file cannot be edited through this repair interface, and changing the implementation (dropping the key, or making equality hide it) would violate or game the spec. So no src or hidden-test edits are made, and the gate needs the existing-test update or an exemption for these four tests.",
+ "fault": "tests",
+ "src_edits": [],
+ "test_module": null
+}

@@ -1,0 +1,49 @@
+{
+ "at": "20261206-1524",
+ "rows": [
+  {
+   "task": "option-mutually-exclusive-with",
+   "findings": [],
+   "status": "neutral"
+  },
+  {
+   "task": "bytesize-param-type",
+   "findings": [
+    {
+     "line": 56,
+     "span": "(decimal arithmetic)"
+    }
+   ],
+   "status": "rewritten",
+   "diff": "--- before\n+++ after\n@@ -56 +56 @@\n-    - The computation must be exact (decimal arithmetic), not binary floating point. For example:\n+    - The result must be exact, computed from the decimal value as written, with no floating point rounding error. For example:\n"
+  },
+  {
+   "task": "prompt-max-attempts",
+   "findings": [],
+   "status": "neutral"
+  },
+  {
+   "task": "nushell-completion",
+   "findings": [],
+   "status": "neutral"
+  },
+  {
+   "task": "echo-table",
+   "findings": [],
+   "status": "neutral"
+  },
+  {
+   "task": "nushell-completion",
+   "amendment": "scope",
+   "requirement": 6,
+   "reason": "Requirement 6 states runtime behaviour of the Nushell script (the environment it sets when Nushell invokes it, parsing the program's output) that no hidden test can check: the task image has no Nushell interpreter, so the tests only check that the script contains four literals. A requirement the verifier cannot check rewards nothing and misleads the solver about what is graded.",
+   "status": "amended",
+   "diff": "--- before\n+++ after\n@@ -24 +24 @@\n-6. **Source script content.** The script returned by `source()` defines a Nushell external-completer closure. The script must satisfy all of the following:\n+6. **Source script content.** The script returned by `source()` must satisfy all of the following:\n@@ -28,6 +28 @@\n-   - It parses each output line as JSON. The literal text `from json` must appear in the script.\n-   - When invoked, it runs the program with these environment variables:\n-     - `<complete_var>=nushell_complete`\n-     - `COMP_WORDS` set to the command-line words joined by spaces\n-     - `COMP_CWORD` set to the 0-based index of the word being completed\n-   - It parses each non-empty line of the program's output as a JSON record and returns the list of records to Nushell.\n+   - It contains the literal text `from json`.\n@@ -138,0 +134 @@\n+- The source script's behaviour inside a running Nushell is not verified by this task. As guidance only: the script is intended to act as a Nushell external completer that runs the program with `<complete_var>=nushell_complete`, `COMP_WORDS` (the command-line words joined by spaces) and `COMP_CWORD` (the 0-based index of the word being completed), and parses each non-empty output line with `from json`, returning the list of records to Nushell.\n",
+   "findings": [
+    {
+     "amendment": 6
+    }
+   ]
+  }
+ ]
+}

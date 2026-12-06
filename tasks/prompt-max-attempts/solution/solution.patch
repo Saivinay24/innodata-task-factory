@@ -1,0 +1,200 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..0c7f752 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -38,7 +38,8 @@ from .globals import push_context
+ from .parser import _OptionParser
+ from .parser import _split_opt
+ from .termui import confirm
+-from .termui import prompt
++from .termui import _check_max_prompt_attempts
++from .termui import _prompt
+ from .termui import style
+ from .utils import _detect_program_name
+ from .utils import _expand_args
+@@ -2932,8 +2933,13 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param max_prompt_attempts: Maximum number of failed prompt attempts
++        before raising :exc:`BadParameter`. ``None`` means unlimited.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionchanged:: 8.5.0
++        Added the ``max_prompt_attempts`` parameter.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2979,6 +2985,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    max_prompt_attempts: int | None
+ 
+     def __init__(
+         self,
+@@ -2999,8 +3006,10 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        max_prompt_attempts: int | None = None,
+         **attrs: t.Any,
+     ) -> None:
++        _check_max_prompt_attempts(max_prompt_attempts)
+         super().__init__(
+             param_decls,
+             type=type,
+@@ -3053,6 +3062,7 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.max_prompt_attempts = max_prompt_attempts
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3539,7 +3549,7 @@ class Option(Parameter):
+         if self.show_default is not None:
+             prompt_kwargs["show_default"] = self.show_default
+ 
+-        return prompt(
++        return _prompt(
+             self.prompt,
+             # Use ``None`` to inform the prompt() function to reiterate until a valid
+             # value is provided by the user if we have no default.
+@@ -3549,6 +3559,8 @@ class Option(Parameter):
+             show_choices=self.show_choices,
+             confirmation_prompt=self.confirmation_prompt,
+             value_proc=lambda x: self.process_value(ctx, x),
++            max_prompt_attempts=self.max_prompt_attempts,
++            limit_error=lambda message: BadParameter(message, ctx=ctx, param=self),
+             **prompt_kwargs,
+         )
+ 
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..6d4b57e 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -147,6 +147,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_prompt_attempts: int | None = None,
+ ) -> str: ...
+ 
+ 
+@@ -162,6 +163,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_prompt_attempts: int | None = None,
+ ) -> V: ...
+ 
+ 
+@@ -176,6 +178,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_prompt_attempts: int | None = None,
+ ) -> V:
+     """Prompts a user for input.  This is a convenience function that can
+     be used to prompt a user for input later.
+@@ -205,6 +208,12 @@ def prompt(
+                          For example if type is a Choice of either day or week,
+                          show_choices is true and text is "Group by" then the
+                          prompt will be "Group by (day, week): ".
++    :param max_prompt_attempts: Maximum number of failed attempts
++        (invalid values or confirmation mismatches) before raising
++        :exc:`Abort`. ``None`` means unlimited.
++
++    .. versionchanged:: 8.5.0
++        Added the ``max_prompt_attempts`` parameter.
+ 
+     .. versionchanged:: 8.5.0
+         Generically typed: the return type is narrowed by ``type``,
+@@ -231,6 +240,69 @@ def prompt(
+         Added the `err` parameter.
+ 
+     """
++    return t.cast(
++        "V",
++        _prompt(
++            text,
++            default=default,
++            hide_input=hide_input,
++            confirmation_prompt=confirmation_prompt,
++            type=type,
++            value_proc=value_proc,
++            prompt_suffix=prompt_suffix,
++            show_default=show_default,
++            err=err,
++            show_choices=show_choices,
++            max_prompt_attempts=max_prompt_attempts,
++        ),
++    )
++
++
++def _check_max_prompt_attempts(max_prompt_attempts: int | None) -> None:
++    """Raise :exc:`ValueError` if the attempt limit is not ``None`` or a
++    positive integer.
++    """
++    if max_prompt_attempts is not None and max_prompt_attempts < 1:
++        raise ValueError(
++            "'max_prompt_attempts' must be a positive integer or None,"
++            f" got {max_prompt_attempts!r}."
++        )
++
++
++def _prompt(
++    text: str,
++    default: t.Any = None,
++    hide_input: bool = False,
++    confirmation_prompt: bool | str = False,
++    type: t.Any = None,
++    value_proc: t.Callable[[str], t.Any] | None = None,
++    prompt_suffix: str = ": ",
++    show_default: bool | str = True,
++    err: bool = False,
++    show_choices: bool = True,
++    max_prompt_attempts: int | None = None,
++    limit_error: t.Callable[[str], Exception] | None = None,
++) -> t.Any:
++    """Implementation of :func:`prompt`. ``limit_error`` builds the
++    exception raised when ``max_prompt_attempts`` failed attempts are
++    reached. It defaults to :exc:`Abort`.
++    """
++    _check_max_prompt_attempts(max_prompt_attempts)
++    failures = 0
++
++    def record_failure() -> None:
++        nonlocal failures
++        failures += 1
++
++        if max_prompt_attempts is not None and failures >= max_prompt_attempts:
++            message = _("Too many invalid attempts ({count}).").format(
++                count=max_prompt_attempts
++            )
++
++            if limit_error is not None:
++                raise limit_error(message)
++
++            raise Abort(message)
+ 
+     def prompt_func(text: str) -> str:
+         f = hidden_prompt_func if hide_input else visible_prompt_func
+@@ -273,6 +345,7 @@ def prompt(
+         except UsageError as e:
+             message = _mask_hidden_input(e.message, value) if hide_input else e.message
+             echo(_("Error: {message}").format(message=message), err=err)
++            record_failure()
+             continue
+         if not confirmation_prompt:
+             return result
+@@ -284,6 +357,7 @@ def prompt(
+         if value == value2:
+             return result
+         echo(_("Error: The two entered values do not match."), err=err)
++        record_failure()
+ 
+ 
+ def confirm(

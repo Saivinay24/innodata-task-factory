@@ -1,0 +1,5 @@
+harbor==0.25.0
+# ladder heatmap (make ladder); harbor already pulls most of the scientific stack
+matplotlib>=3.8
+# optional, only for FACTORY_LLM_BACKEND=openai
+openai>=1.60

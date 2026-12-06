@@ -1,0 +1,45 @@
+{
+ "edits": [
+  {
+   "path": "src/click/types.py",
+   "search": "class PathInfoDict(ParamTypeInfoDict):\n    exists: bool\n    file_okay: bool\n    dir_okay: bool\n    writable: bool\n    readable: bool\n    allow_dash: bool\n",
+   "replace": "class PathInfoDict(ParamTypeInfoDict):\n    exists: bool\n    file_okay: bool\n    dir_okay: bool\n    writable: bool\n    readable: bool\n    allow_dash: bool\n    path_resolve_mode: str | None\n    resolve_path: bool\n\n\n# Sentinel used to detect whether the deprecated ``resolve_path`` argument\n# was passed explicitly to :class:`Path`.\n_RESOLVE_PATH_UNSET: t.Any = object()\n\n_PATH_RESOLVE_MODES: tuple[str | None, ...] = (None, \"absolute\", \"real\")\n"
+  },
+  {
+   "path": "src/click/types.py",
+   "search": "    :param resolve_path: Make the value absolute and resolve any\n        symlinks. A ``~`` is not expanded, as this is supposed to be\n        done by the shell only.\n",
+   "replace": "    :param resolve_path: Deprecated, use ``path_resolve_mode=\"real\"``\n        instead. Make the value absolute and resolve any symlinks.\n"
+  },
+  {
+   "path": "src/click/types.py",
+   "search": "        convert to :class:`pathlib.Path`.\n\n    .. versionchanged:: 8.5.1\n        Reveal the actual type of the value as converted from raw input.\n",
+   "replace": "        convert to :class:`pathlib.Path`.\n    :param path_resolve_mode: How to resolve the value before checks.\n        ``None`` leaves it unchanged, ``\"absolute\"`` makes it absolute\n        without resolving symlinks (like :func:`os.path.abspath`), and\n        ``\"real\"`` also resolves symlinks (like :func:`os.path.realpath`).\n        A ``~`` is not expanded, as this is supposed to be done by the\n        shell only.\n\n    .. versionchanged:: 8.5.1\n        Reveal the actual type of the value as converted from raw input.\n\n    .. versionchanged:: 8.5.1\n        Added the ``path_resolve_mode`` parameter. The ``resolve_path``\n        parameter is deprecated.\n"
+  },
+  {
+   "path": "src/click/types.py",
+   "search": "    executable: bool\n    resolve_path: bool\n    allow_dash: bool\n    name: str\n",
+   "replace": "    executable: bool\n    resolve_path: bool\n    path_resolve_mode: t.Literal[\"absolute\", \"real\"] | None\n    allow_dash: bool\n    name: str\n"
+  },
+  {
+   "path": "src/click/types.py",
+   "search": "        resolve_path: bool = False,\n        allow_dash: bool = False,\n        path_type: type[_PathT_co] | None = None,\n        executable: bool = False,\n    ) -> None:\n        self.exists = exists",
+   "replace": "        resolve_path: bool = _RESOLVE_PATH_UNSET,\n        allow_dash: bool = False,\n        path_type: type[_PathT_co] | None = None,\n        executable: bool = False,\n        path_resolve_mode: t.Literal[\"absolute\", \"real\"] | None = None,\n    ) -> None:\n        resolve_path_passed = resolve_path is not _RESOLVE_PATH_UNSET\n\n        if resolve_path_passed and path_resolve_mode is not None:\n            raise TypeError(\n                \"'resolve_path' and 'path_resolve_mode' cannot be used together.\"\n            )\n\n        if not any(\n            path_resolve_mode is mode or (\n                isinstance(path_resolve_mode, str) and path_resolve_mode == mode\n            )\n            for mode in _PATH_RESOLVE_MODES\n        ):\n            raise ValueError(\n                f\"Invalid path_resolve_mode {path_resolve_mode!r}; expected\"\n                \" None, 'absolute', or 'real'.\"\n            )\n\n        if resolve_path_passed:\n            import warnings\n\n            warnings.warn(\n                \"The 'resolve_path' parameter is deprecated and will be removed\"\n                \" in Click 9.0. Use 'path_resolve_mode' instead.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n\n            if resolve_path:\n                path_resolve_mode = \"real\"\n\n        self.exists = exists"
+  },
+  {
+   "path": "src/click/types.py",
+   "search": "        self.resolve_path = resolve_path\n        self.allow_dash = allow_dash",
+   "replace": "        self.path_resolve_mode = path_resolve_mode\n        self.resolve_path = path_resolve_mode == \"real\"\n        self.allow_dash = allow_dash"
+  },
+  {
+   "path": "src/click/types.py",
+   "search": "            \"allow_dash\": self.allow_dash,\n            **super().to_info_dict(),",
+   "replace": "            \"allow_dash\": self.allow_dash,\n            \"path_resolve_mode\": self.path_resolve_mode,\n            \"resolve_path\": self.path_resolve_mode == \"real\",\n            **super().to_info_dict(),"
+  },
+  {
+   "path": "src/click/types.py",
+   "search": "            if self.resolve_path:\n                rv = os.path.realpath(rv)\n",
+   "replace": "            if self.path_resolve_mode == \"real\":\n                rv = os.path.realpath(rv)\n            elif self.path_resolve_mode == \"absolute\":\n                rv = os.path.abspath(rv)\n"
+  }
+ ],
+ "notes": "Added a keyword `path_resolve_mode` parameter to `click.Path`, appended after all existing parameters. The deprecated `resolve_path` now defaults to a private module-level sentinel, so the code can tell whether it was passed explicitly. Construction-time checks run in the required order. First, passing both parameters raises the TypeError before any warning. Second, an unknown mode raises the ValueError; a value is accepted only if it is `None` or a `str` equal to 'absolute' or 'real', so `True` and other spellings or cases are rejected. Third, an explicit `resolve_path` emits the DeprecationWarning with stacklevel=2, and `True` maps to 'real' while `False` maps to `None`. The instance stores `path_resolve_mode`, and `resolve_path` is a plain bool attribute equal to `mode == 'real'`, so reading it emits no warning. `to_info_dict` and `PathInfoDict` gain the 'path_resolve_mode' and 'resolve_path' keys. In `convert`, non-dash values go through `os.path.realpath` or `os.path.abspath` before the existing checks. Error messages still format the original `value`, and the resolved value is returned through `coerce_path_result`. Everything else is unchanged: dash handling, the default no-resolution behaviour, other checks, path_type coercion and completion. The edit only touches src/click/ and adds no new top-level names to `click`. Note that existing tests calling `Path(resolve_path=...)` will now trigger the DeprecationWarning, which fails under filterwarnings=error. That is intended by the spec, so those tests will need updating."
+}

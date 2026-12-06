@@ -1,0 +1,54 @@
+{
+ "slug": "envvar-value-separator-setting",
+ "ok": true,
+ "layout_problems": [],
+ "task_dir": ".work/staging_tasks/envvar-value-separator-setting",
+ "rounds": [
+  {
+   "round": 0,
+   "failure": "Hidden test module violates the test rules:\n- line 90: asserted literal \"Error: Invalid value for '--point': Takes 2 values but 1 was given.\" is not stated in instruction.md\n- line 266: asserted literal 'verbose=True' is not stated in instruction.md\n- line 267: asserted literal 'src=True' is not stated in instruction.md\n- line 275: asserted literal 'host=()' is not stated in instruction.md\n- line 276: asserted literal 'src=False' is not stated in instruction.md\n- line 235: asserted literal '/x,/y' is not stated in instruction.md\n- line 238: asserted literal 'a b,c' is not stated in instruction.md",
+   "gate": null
+  },
+  {
+   "round": 1,
+   "failure": null,
+   "gate": {
+    "feature_ids": [
+     "tests/test_feature_envvar_value_separator_setting.py::test_chained_group_auto_envvar_and_child_override",
+     "tests/test_feature_envvar_value_separator_setting.py::test_comma_separated_multiple_option_drops_empty_items",
+     "tests/test_feature_envvar_value_separator_setting.py::test_context_attribute_default_inheritance_and_invoke",
+     "tests/test_feature_envvar_value_separator_setting.py::test_empty_separator_raises_value_error",
+     "tests/test_feature_envvar_value_separator_setting.py::test_group_inheritance_with_nargs_two",
+     "tests/test_feature_envvar_value_separator_setting.py::test_items_not_stripped_and_separator_is_literal",
+     "tests/test_feature_envvar_value_separator_setting.py::test_multiple_with_nargs_groups_and_discards_incomplete",
+     "tests/test_feature_envvar_value_separator_setting.py::test_no_items_after_splitting",
+     "tests/test_feature_envvar_value_separator_setting.py::test_separator_overrides_path_and_custom_type_splitting",
+     "tests/test_feature_envvar_value_separator_setting.py::test_split_envvar_value_uses_active_context",
+     "tests/test_feature_envvar_value_separator_setting.py::test_unaffected_behaviours_and_parameter_source"
+    ],
+    "f2p": [
+     "tests/test_feature_envvar_value_separator_setting.py::test_chained_group_auto_envvar_and_child_override",
+     "tests/test_feature_envvar_value_separator_setting.py::test_comma_separated_multiple_option_drops_empty_items",
+     "tests/test_feature_envvar_value_separator_setting.py::test_context_attribute_default_inheritance_and_invoke",
+     "tests/test_feature_envvar_value_separator_setting.py::test_empty_separator_raises_value_error",
+     "tests/test_feature_envvar_value_separator_setting.py::test_group_inheritance_with_nargs_two",
+     "tests/test_feature_envvar_value_separator_setting.py::test_items_not_stripped_and_separator_is_literal",
+     "tests/test_feature_envvar_value_separator_setting.py::test_multiple_with_nargs_groups_and_discards_incomplete",
+     "tests/test_feature_envvar_value_separator_setting.py::test_no_items_after_splitting",
+     "tests/test_feature_envvar_value_separator_setting.py::test_separator_overrides_path_and_custom_type_splitting",
+     "tests/test_feature_envvar_value_separator_setting.py::test_split_envvar_value_uses_active_context",
+     "tests/test_feature_envvar_value_separator_setting.py::test_unaffected_behaviours_and_parameter_source"
+    ],
+    "passing_at_base": [],
+    "failing_with_patch": [],
+    "regressions": [],
+    "ok": true,
+    "p2p_count": 2434
+   }
+  }
+ ],
+ "repairs": 1,
+ "f2p": 11,
+ "category": "context-config",
+ "primary_file": "src/click/core.py"
+}

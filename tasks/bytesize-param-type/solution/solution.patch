@@ -1,0 +1,120 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..2399bb3 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -54,6 +54,7 @@ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
++from .types import ByteSize as ByteSize
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..384e2e8 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,6 +4,7 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -907,6 +908,95 @@ class UUIDParameterType(ParamType[uuid.UUID]):
+         return "UUID"
+ 
+ 
++_BYTE_SIZE_RE = re.compile(r"([0-9]+)(?:\.([0-9]+))?\s*([A-Za-z]*)")
++
++_BYTE_SIZE_UNITS: dict[str, int] = {
++    "": 1,
++    "b": 1,
++    "kb": 1000,
++    "mb": 1000**2,
++    "gb": 1000**3,
++    "tb": 1000**4,
++    "kib": 1024,
++    "mib": 1024**2,
++    "gib": 1024**3,
++    "tib": 1024**4,
++}
++
++
++class ByteSize(ParamType[int]):
++    """Convert a human-readable size such as ``10MB`` or ``1.5GiB`` into
++    an ``int`` number of bytes.
++
++    Decimal units (``B``, ``KB``, ``MB``, ``GB``, ``TB``) use a factor of
++    1000, binary units (``KiB``, ``MiB``, ``GiB``, ``TiB``) use a factor of
++    1024. Units are case-insensitive and a value without a unit is a count
++    of bytes. Fractional results are rounded down.
++
++    .. versionadded:: 8.5
++    """
++
++    name = "bytesize"
++
++    def __init__(self) -> None:
++        pass
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
++        if param.param_type_name == "argument":
++            return None
++
++        return "SIZE"
++
++    def _fail_invalid(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> t.NoReturn:
++        self.fail(
++            _(
++                "{value!r} is not a valid size. Accepted units:"
++                " B, KB, MB, GB, TB, KiB, MiB, GiB, TiB."
++            ).format(value=value),
++            param,
++            ctx,
++        )
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> int:
++        if isinstance(value, int) and not isinstance(value, bool):
++            if value < 0:
++                self._fail_invalid(value, param, ctx)
++
++            return value
++
++        if not isinstance(value, str):
++            self._fail_invalid(value, param, ctx)
++
++        match = _BYTE_SIZE_RE.fullmatch(value.strip())
++
++        if match is None:
++            self._fail_invalid(value, param, ctx)
++
++        int_part, frac_part, unit = match.groups()
++        multiplier = _BYTE_SIZE_UNITS.get(unit.lower())
++
++        if multiplier is None:
++            self._fail_invalid(value, param, ctx)
++
++        frac_part = frac_part or ""
++        scale = 10 ** len(frac_part)
++
++        try:
++            numerator = int(int_part) * scale + int(frac_part or "0")
++        except ValueError:
++            # Extremely long digit strings can exceed the int conversion limit.
++            self._fail_invalid(value, param, ctx)
++
++        return numerator * multiplier // scale
++
++    def __repr__(self) -> str:
++        return "ByteSize"
++
++
+ class FileInfoDict(ParamTypeInfoDict):
+     mode: str
+     encoding: str | None

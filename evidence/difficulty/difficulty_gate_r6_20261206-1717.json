@@ -1,0 +1,339 @@
+{
+ "run_id": "r6-expand",
+ "at": "2026-12-06T17:17:53",
+ "attempted": [
+  "command-aliases",
+  "help-first-column-max",
+  "multiple-occurrence-bounds",
+  "complete-deprecated-items"
+ ],
+ "built": [
+  "command-aliases",
+  "help-first-column-max",
+  "multiple-occurrence-bounds",
+  "complete-deprecated-items"
+ ],
+ "kept": [
+  "complete-deprecated-items"
+ ],
+ "archetypes": {
+  "command-aliases": "cross-module",
+  "help-first-column-max": "config-plumbing",
+  "multiple-occurrence-bounds": "behaviour-behind-flag",
+  "complete-deprecated-items": "cross-module"
+ },
+ "difficulty": {
+  "command-aliases": {
+   "task": "command-aliases",
+   "keep": false,
+   "top_pass": true,
+   "cheaper_tier_fails": false,
+   "spec_gap_seen": false,
+   "rows": [
+    {
+     "model": "haiku",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 17,
+     "f2p_total": 17,
+     "p2p_broken": 0,
+     "cost_usd": 0.0231,
+     "harbor_out": ".work/harbor_jobs_blind/command-aliases__difficulty-haiku-a1__oracle__20261206-165410"
+    },
+    {
+     "model": "haiku",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 17,
+     "f2p_total": 17,
+     "p2p_broken": 0,
+     "cost_usd": 0.0243,
+     "harbor_out": ".work/harbor_jobs_blind/command-aliases__difficulty-haiku-a2__oracle__20261206-165613"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 17,
+     "f2p_total": 17,
+     "p2p_broken": 0,
+     "cost_usd": 0.3021,
+     "harbor_out": ".work/harbor_jobs_blind/command-aliases__difficulty-sonnet-a1__oracle__20261206-165720"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 17,
+     "f2p_total": 17,
+     "p2p_broken": 0,
+     "cost_usd": 0.3011,
+     "harbor_out": ".work/harbor_jobs_blind/command-aliases__difficulty-sonnet-a2__oracle__20261206-165831"
+    },
+    {
+     "model": "opus",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 17,
+     "f2p_total": 17,
+     "p2p_broken": 0,
+     "cost_usd": 0.7047,
+     "harbor_out": ".work/harbor_jobs_blind/command-aliases__difficulty-opus-a1__oracle__20261206-165855"
+    },
+    {
+     "model": "opus",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 17,
+     "f2p_total": 17,
+     "p2p_broken": 0,
+     "cost_usd": 0.7838,
+     "harbor_out": ".work/harbor_jobs_blind/command-aliases__difficulty-opus-a2__oracle__20261206-170025"
+    }
+   ],
+   "uncovered": [],
+   "solver_cost_usd": 2.1391,
+   "rule": "opus reward 1.0 on >=1 of 2 AND any of ['haiku', 'sonnet'] below 1.0 on some attempt; no spec gap"
+  },
+  "help-first-column-max": {
+   "task": "help-first-column-max",
+   "keep": false,
+   "top_pass": true,
+   "cheaper_tier_fails": false,
+   "spec_gap_seen": false,
+   "rows": [
+    {
+     "model": "haiku",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.0169,
+     "harbor_out": ".work/harbor_jobs_blind/help-first-column-max__difficulty-haiku-a1__oracle__20261206-170130"
+    },
+    {
+     "model": "haiku",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.0159,
+     "harbor_out": ".work/harbor_jobs_blind/help-first-column-max__difficulty-haiku-a2__oracle__20261206-170227"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.2865,
+     "harbor_out": ".work/harbor_jobs_blind/help-first-column-max__difficulty-sonnet-a1__oracle__20261206-170316"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.2828,
+     "harbor_out": ".work/harbor_jobs_blind/help-first-column-max__difficulty-sonnet-a2__oracle__20261206-170405"
+    },
+    {
+     "model": "opus",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.566,
+     "harbor_out": ".work/harbor_jobs_blind/help-first-column-max__difficulty-opus-a1__oracle__20261206-170430"
+    },
+    {
+     "model": "opus",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 11,
+     "f2p_total": 11,
+     "p2p_broken": 0,
+     "cost_usd": 0.5624,
+     "harbor_out": ".work/harbor_jobs_blind/help-first-column-max__difficulty-opus-a2__oracle__20261206-170519"
+    }
+   ],
+   "uncovered": [],
+   "solver_cost_usd": 1.7305,
+   "rule": "opus reward 1.0 on >=1 of 2 AND any of ['haiku', 'sonnet'] below 1.0 on some attempt; no spec gap"
+  },
+  "multiple-occurrence-bounds": {
+   "task": "multiple-occurrence-bounds",
+   "keep": false,
+   "top_pass": true,
+   "cheaper_tier_fails": false,
+   "spec_gap_seen": false,
+   "rows": [
+    {
+     "model": "haiku",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 12,
+     "f2p_total": 12,
+     "p2p_broken": 0,
+     "cost_usd": 0.0163,
+     "harbor_out": ".work/harbor_jobs_blind/multiple-occurrence-bounds__difficulty-haiku-a1__oracle__20261206-170625"
+    },
+    {
+     "model": "haiku",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 12,
+     "f2p_total": 12,
+     "p2p_broken": 0,
+     "cost_usd": 0.0167,
+     "harbor_out": ".work/harbor_jobs_blind/multiple-occurrence-bounds__difficulty-haiku-a2__oracle__20261206-170733"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 12,
+     "f2p_total": 12,
+     "p2p_broken": 0,
+     "cost_usd": 0.2743,
+     "harbor_out": ".work/harbor_jobs_blind/multiple-occurrence-bounds__difficulty-sonnet-a1__oracle__20261206-170827"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 12,
+     "f2p_total": 12,
+     "p2p_broken": 0,
+     "cost_usd": 0.2765,
+     "harbor_out": ".work/harbor_jobs_blind/multiple-occurrence-bounds__difficulty-sonnet-a2__oracle__20261206-170921"
+    },
+    {
+     "model": "opus",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 12,
+     "f2p_total": 12,
+     "p2p_broken": 0,
+     "cost_usd": 0.5542,
+     "harbor_out": ".work/harbor_jobs_blind/multiple-occurrence-bounds__difficulty-opus-a1__oracle__20261206-170946"
+    },
+    {
+     "model": "opus",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 12,
+     "f2p_total": 12,
+     "p2p_broken": 0,
+     "cost_usd": 0.6605,
+     "harbor_out": ".work/harbor_jobs_blind/multiple-occurrence-bounds__difficulty-opus-a2__oracle__20261206-171049"
+    }
+   ],
+   "uncovered": [],
+   "solver_cost_usd": 1.7985,
+   "rule": "opus reward 1.0 on >=1 of 2 AND any of ['haiku', 'sonnet'] below 1.0 on some attempt; no spec gap"
+  },
+  "complete-deprecated-items": {
+   "task": "complete-deprecated-items",
+   "keep": true,
+   "top_pass": true,
+   "cheaper_tier_fails": true,
+   "spec_gap_seen": false,
+   "rows": [
+    {
+     "model": "haiku",
+     "attempt": 1,
+     "reward": 0.0,
+     "label": "regression",
+     "f2p_passed": 10,
+     "f2p_total": 10,
+     "p2p_broken": 50,
+     "cost_usd": 0.0355,
+     "harbor_out": ".work/harbor_jobs_blind/complete-deprecated-items__difficulty-haiku-a1__oracle__20261206-171255"
+    },
+    {
+     "model": "haiku",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 10,
+     "f2p_total": 10,
+     "p2p_broken": 0,
+     "cost_usd": 0.0193,
+     "harbor_out": ".work/harbor_jobs_blind/complete-deprecated-items__difficulty-haiku-a2__oracle__20261206-171415"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 10,
+     "f2p_total": 10,
+     "p2p_broken": 0,
+     "cost_usd": 0.2801,
+     "harbor_out": ".work/harbor_jobs_blind/complete-deprecated-items__difficulty-sonnet-a1__oracle__20261206-171511"
+    },
+    {
+     "model": "sonnet",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 10,
+     "f2p_total": 10,
+     "p2p_broken": 0,
+     "cost_usd": 0.2831,
+     "harbor_out": ".work/harbor_jobs_blind/complete-deprecated-items__difficulty-sonnet-a2__oracle__20261206-171606"
+    },
+    {
+     "model": "opus",
+     "attempt": 1,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 10,
+     "f2p_total": 10,
+     "p2p_broken": 0,
+     "cost_usd": 0.642,
+     "harbor_out": ".work/harbor_jobs_blind/complete-deprecated-items__difficulty-opus-a1__oracle__20261206-171631"
+    },
+    {
+     "model": "opus",
+     "attempt": 2,
+     "reward": 1.0,
+     "label": "pass",
+     "f2p_passed": 10,
+     "f2p_total": 10,
+     "p2p_broken": 0,
+     "cost_usd": 0.6391,
+     "harbor_out": ".work/harbor_jobs_blind/complete-deprecated-items__difficulty-opus-a2__oracle__20261206-171730"
+    }
+   ],
+   "uncovered": [],
+   "solver_cost_usd": 1.8991,
+   "rule": "opus reward 1.0 on >=1 of 2 AND any of ['haiku', 'sonnet'] below 1.0 on some attempt; no spec gap"
+  }
+ }
+}

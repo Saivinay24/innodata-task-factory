@@ -1,0 +1,75 @@
+{
+ "edits": [
+  {
+   "path": "src/click/termui.py",
+   "search": "    err: bool = False,\n    show_choices: bool = True,\n) -> str: ...",
+   "replace": "    err: bool = False,\n    show_choices: bool = True,\n    max_prompt_attempts: int | None = None,\n) -> str: ..."
+  },
+  {
+   "path": "src/click/termui.py",
+   "search": "    err: bool = False,\n    show_choices: bool = True,\n) -> V: ...",
+   "replace": "    err: bool = False,\n    show_choices: bool = True,\n    max_prompt_attempts: int | None = None,\n) -> V: ..."
+  },
+  {
+   "path": "src/click/termui.py",
+   "search": "    err: bool = False,\n    show_choices: bool = True,\n) -> V:\n    \"\"\"Prompts a user for input.",
+   "replace": "    err: bool = False,\n    show_choices: bool = True,\n    max_prompt_attempts: int | None = None,\n) -> V:\n    \"\"\"Prompts a user for input."
+  },
+  {
+   "path": "src/click/termui.py",
+   "search": "                         prompt will be \"Group by (day, week): \".\n\n    .. versionchanged:: 8.5.0\n        Generically typed",
+   "replace": "                         prompt will be \"Group by (day, week): \".\n    :param max_prompt_attempts: Maximum number of failed attempts\n        (invalid values or confirmation mismatches) before raising\n        :exc:`Abort`. ``None`` means unlimited.\n\n    .. versionchanged:: 8.5.0\n        Added the ``max_prompt_attempts`` parameter.\n\n    .. versionchanged:: 8.5.0\n        Generically typed"
+  },
+  {
+   "path": "src/click/termui.py",
+   "search": "    .. versionadded:: 4.0\n        Added the `err` parameter.\n\n    \"\"\"\n\n    def prompt_func(text: str) -> str:",
+   "replace": "    .. versionadded:: 4.0\n        Added the `err` parameter.\n\n    \"\"\"\n    return t.cast(\n        \"V\",\n        _prompt(\n            text,\n            default=default,\n            hide_input=hide_input,\n            confirmation_prompt=confirmation_prompt,\n            type=type,\n            value_proc=value_proc,\n            prompt_suffix=prompt_suffix,\n            show_default=show_default,\n            err=err,\n            show_choices=show_choices,\n            max_prompt_attempts=max_prompt_attempts,\n        ),\n    )\n\n\ndef _check_max_prompt_attempts(max_prompt_attempts: int | None) -> None:\n    \"\"\"Raise :exc:`ValueError` if the attempt limit is not ``None`` or a\n    positive integer.\n    \"\"\"\n    if max_prompt_attempts is not None and max_prompt_attempts < 1:\n        raise ValueError(\n            \"'max_prompt_attempts' must be a positive integer or None,\"\n            f\" got {max_prompt_attempts!r}.\"\n        )\n\n\ndef _prompt(\n    text: str,\n    default: t.Any = None,\n    hide_input: bool = False,\n    confirmation_prompt: bool | str = False,\n    type: t.Any = None,\n    value_proc: t.Callable[[str], t.Any] | None = None,\n    prompt_suffix: str = \": \",\n    show_default: bool | str = True,\n    err: bool = False,\n    show_choices: bool = True,\n    max_prompt_attempts: int | None = None,\n    limit_error: t.Callable[[str], Exception] | None = None,\n) -> t.Any:\n    \"\"\"Implementation of :func:`prompt`. ``limit_error`` builds the\n    exception raised when ``max_prompt_attempts`` failed attempts are\n    reached. It defaults to :exc:`Abort`.\n    \"\"\"\n    _check_max_prompt_attempts(max_prompt_attempts)\n    failures = 0\n\n    def record_failure() -> None:\n        nonlocal failures\n        failures += 1\n\n        if max_prompt_attempts is not None and failures >= max_prompt_attempts:\n            message = _(\"Too many invalid attempts ({count}).\").format(\n                count=max_prompt_attempts\n            )\n\n            if limit_error is not None:\n                raise limit_error(message)\n\n            raise Abort(message)\n\n    def prompt_func(text: str) -> str:"
+  },
+  {
+   "path": "src/click/termui.py",
+   "search": "            echo(_(\"Error: {message}\").format(message=message), err=err)\n            continue",
+   "replace": "            echo(_(\"Error: {message}\").format(message=message), err=err)\n            record_failure()\n            continue"
+  },
+  {
+   "path": "src/click/termui.py",
+   "search": "        echo(_(\"Error: The two entered values do not match.\"), err=err)\n",
+   "replace": "        echo(_(\"Error: The two entered values do not match.\"), err=err)\n        record_failure()\n"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "from .termui import prompt\n",
+   "replace": "from .termui import _check_max_prompt_attempts\nfrom .termui import _prompt\n"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "    :param hidden: hide this option from help outputs.\n    :param attrs: Other command arguments described in :class:`Parameter`.\n",
+   "replace": "    :param hidden: hide this option from help outputs.\n    :param max_prompt_attempts: Maximum number of failed prompt attempts\n        before raising :exc:`BadParameter`. ``None`` means unlimited.\n    :param attrs: Other command arguments described in :class:`Parameter`.\n\n    .. versionchanged:: 8.5.0\n        Added the ``max_prompt_attempts`` parameter.\n"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "    show_choices: bool\n    show_envvar: bool\n\n    def __init__(",
+   "replace": "    show_choices: bool\n    show_envvar: bool\n    max_prompt_attempts: int | None\n\n    def __init__("
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        **attrs: t.Any,\n    ) -> None:\n        super().__init__(",
+   "replace": "        show_envvar: bool = False,\n        deprecated: bool | str = False,\n        max_prompt_attempts: int | None = None,\n        **attrs: t.Any,\n    ) -> None:\n        _check_max_prompt_attempts(max_prompt_attempts)\n        super().__init__("
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        self.show_envvar = show_envvar\n\n        # Phase 5: validate.",
+   "replace": "        self.show_envvar = show_envvar\n        self.max_prompt_attempts = max_prompt_attempts\n\n        # Phase 5: validate."
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        return prompt(\n            self.prompt,",
+   "replace": "        return _prompt(\n            self.prompt,"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "            value_proc=lambda x: self.process_value(ctx, x),\n            **prompt_kwargs,\n        )",
+   "replace": "            value_proc=lambda x: self.process_value(ctx, x),\n            max_prompt_attempts=self.max_prompt_attempts,\n            limit_error=lambda message: BadParameter(message, ctx=ctx, param=self),\n            **prompt_kwargs,\n        )"
+  }
+ ],
+ "notes": "The prompt loop moves into a private `termui._prompt`. It takes every public argument plus an optional `limit_error` factory. The public `click.prompt` (including both overloads) gains `max_prompt_attempts` and delegates to `_prompt`. `_prompt` checks the limit first with `_check_max_prompt_attempts`, which raises ValueError for values below 1, so nothing is read before validation. A single counter is incremented by a nested `record_failure()`. It runs after the existing conversion-error echo and after the existing confirmation-mismatch echo, so the final failed attempt still prints its normal line. Empty-input re-prompts never call it. When the counter reaches the limit it raises `Abort('Too many invalid attempts (N).')`, or whatever `limit_error` builds. Ctrl+C and end-of-input still raise a plain `Abort` from `prompt_func`, as before. `Option` accepts and validates `max_prompt_attempts` at construction and stores it as an attribute. `prompt_for_value` calls `_prompt` with `limit_error` building `BadParameter(message, ctx=ctx, param=self)`, which gives the option's error hint and the standard usage-error output with exit code 2. Boolean flags still go through `confirm` and are unaffected. `to_info_dict` and help output are unchanged."
+}

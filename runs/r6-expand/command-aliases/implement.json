@@ -1,0 +1,45 @@
+{
+ "edits": [
+  {
+   "path": "src/click/core.py",
+   "search": "    :param deprecated: If ``True`` or non-empty string, issues a message\n                        indicating that the command is deprecated and highlights\n                        its deprecation in --help. The message can be customized\n                        by using a string as the value.\n\n    .. versionchanged:: 8.2\n        This is the base class for all commands, not ``BaseCommand``.",
+   "replace": "    :param deprecated: If ``True`` or non-empty string, issues a message\n                        indicating that the command is deprecated and highlights\n                        its deprecation in --help. The message can be customized\n                        by using a string as the value.\n    :param command_aliases: Extra names under which a :class:`Group`\n        resolves this command. They are not listed as separate commands.\n\n    .. versionchanged:: 8.2\n        This is the base class for all commands, not ``BaseCommand``."
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "    no_args_is_help: bool\n    hidden: bool\n    deprecated: bool | str\n\n    def __init__(",
+   "replace": "    no_args_is_help: bool\n    hidden: bool\n    deprecated: bool | str\n    command_aliases: tuple[str, ...]\n\n    def __init__("
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        hidden: bool = False,\n        deprecated: bool | str = False,\n    ) -> None:\n        #: the name the command thinks it has.",
+   "replace": "        hidden: bool = False,\n        deprecated: bool | str = False,\n        command_aliases: cabc.Sequence[str] | None = None,\n    ) -> None:\n        #: the name the command thinks it has."
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        self.hidden = hidden\n        self.deprecated = deprecated\n\n    def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:\n        return {\n            \"name\": self.name,",
+   "replace": "        self.hidden = hidden\n        self.deprecated = deprecated\n\n        if command_aliases is None:\n            command_aliases = ()\n        elif isinstance(command_aliases, str):\n            raise TypeError(\n                \"'command_aliases' must be a sequence of strings, not a single\"\n                \" string.\"\n            )\n\n        #: Extra names a :class:`Group` resolves to this command.\n        self.command_aliases = tuple(command_aliases)\n\n    def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:\n        return {\n            \"name\": self.name,"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        super().__init__(name, **kwargs)\n\n        if commands is None:\n            commands = {}\n        elif isinstance(commands, abc.Sequence):\n            commands = {c.name: c for c in commands if c.name is not None}",
+   "replace": "        super().__init__(name, **kwargs)\n        # Maps each registered alias to the primary name of its command.\n        self._alias_map: dict[str, str] = {}\n\n        if commands is None:\n            commands = {}\n        elif isinstance(commands, abc.Sequence):\n            sequence = commands\n            commands = {}\n\n            for c in sequence:\n                if c.name is not None:\n                    self._register_aliases(c, c.name, commands)\n                    commands[c.name] = c\n        else:\n            seen: set[str] = set()\n\n            for cmd_name, c in commands.items():\n                self._register_aliases(c, cmd_name, seen)\n                seen.add(cmd_name)"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        _check_nested_chain(self, name, cmd, register=True)\n        self.commands[name] = cmd",
+   "replace": "        _check_nested_chain(self, name, cmd, register=True)\n        self._register_aliases(cmd, name, self.commands)\n        self.commands[name] = cmd\n\n    def _register_aliases(\n        self, cmd: Command, name: str, primaries: cabc.Container[str]\n    ) -> None:\n        \"\"\"Validate and register the aliases of ``cmd`` registered as\n        ``name``. Aliases of a replaced registration under ``name`` are\n        dropped. Raises ``ValueError`` without changing anything on conflict.\n        \"\"\"\n        alias_map = self.__dict__.setdefault(\"_alias_map\", {})\n        owner = alias_map.get(name)\n\n        if owner is not None and owner != name:\n            raise ValueError(\n                f\"The command name {name!r} is already used as an alias of the\"\n                f\" command {owner!r} in this group.\"\n            )\n\n        seen: set[str] = set()\n\n        for alias in cmd.command_aliases:\n            other: str | None = None\n\n            if alias == name or alias in seen:\n                other = name\n            elif alias in primaries:\n                other = alias\n            elif alias_map.get(alias, name) != name:\n                other = alias_map[alias]\n\n            if other is not None:\n                raise ValueError(\n                    f\"The alias {alias!r} of command {name!r} is already used by\"\n                    f\" the command {other!r} in this group.\"\n                )\n\n            seen.add(alias)\n\n        for alias in [a for a, o in alias_map.items() if o == name]:\n            del alias_map[alias]\n\n        for alias in cmd.command_aliases:\n            alias_map[alias] = name"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        object if it exists or returns ``None``.\n        \"\"\"\n        return self.commands.get(cmd_name)",
+   "replace": "        object if it exists or returns ``None``. Registered aliases are\n        resolved too, primary names take precedence.\n        \"\"\"\n        cmd = self.commands.get(cmd_name)\n\n        if cmd is None:\n            primary = self.__dict__.get(\"_alias_map\", {}).get(cmd_name)\n\n            if primary is not None:\n                cmd = self.commands.get(primary)\n\n        return cmd"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "            if cmd.hidden:\n                continue\n\n            commands.append((subcommand, cmd))",
+   "replace": "            if cmd.hidden:\n                continue\n\n            if cmd.command_aliases:\n                subcommand = f\"{subcommand} ({', '.join(cmd.command_aliases)})\"\n\n            commands.append((subcommand, cmd))"
+  }
+ ],
+ "notes": "Command gains a `command_aliases` keyword parameter, stored as a tuple; a single str raises TypeError. Group keeps a private `_alias_map` (alias -> primary name). `_register_aliases` validates conflicts (a)-(e) before touching anything. Entries owned by the registration being replaced are ignored. It then drops the replaced command's aliases and records the new ones. add_command calls it before writing `self.commands`, so a ValueError leaves the group unchanged. The constructor routes both the list and mapping forms through it in iteration order. The mapping form checks against names seen so far, which keeps the original mapping object as `self.commands`. It does not add the chain check the constructor never did. Access goes through `self.__dict__` so subclasses that skip Group.__init__ still work. get_command falls back to the alias map, so resolve_command, token normalization, chaining and CommandCollection sources all resolve aliases. The typed name still flows into info_name and invoked_subcommand, and therefore into command_path, envvar prefixes and default_map. list_commands, `commands`, completion and NoSuchCommand suggestions are unchanged and show primary names only. format_commands labels rows as `name (a, b)` before computing the width and the short-help limit."
+}

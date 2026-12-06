@@ -1,0 +1,36 @@
+{
+ "at": "20261206-1521",
+ "rows": [
+  {
+   "task": "option-mutually-exclusive-with",
+   "findings": [],
+   "status": "neutral"
+  },
+  {
+   "task": "bytesize-param-type",
+   "findings": [
+    {
+     "line": 56,
+     "span": "(decimal arithmetic)"
+    }
+   ],
+   "status": "rewritten",
+   "diff": "--- before\n+++ after\n@@ -56 +56 @@\n-    - The computation must be exact (decimal arithmetic), not binary floating point. For example:\n+    - The result must be exact, computed from the decimal value as written, with no floating point rounding error. For example:\n"
+  },
+  {
+   "task": "prompt-max-attempts",
+   "findings": [],
+   "status": "neutral"
+  },
+  {
+   "task": "nushell-completion",
+   "findings": [],
+   "status": "neutral"
+  },
+  {
+   "task": "echo-table",
+   "findings": [],
+   "status": "neutral"
+  }
+ ]
+}

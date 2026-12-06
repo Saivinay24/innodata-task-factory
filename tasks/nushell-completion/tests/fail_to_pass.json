@@ -1,0 +1,13 @@
+[
+ "tests/test_feature_nushell_completion.py::test_class_is_registered_by_default",
+ "tests/test_feature_nushell_completion.py::test_complete_no_results_outputs_newline",
+ "tests/test_feature_nushell_completion.py::test_complete_option",
+ "tests/test_feature_nushell_completion.py::test_complete_subcommands",
+ "tests/test_feature_nushell_completion.py::test_format_completion_json_rules",
+ "tests/test_feature_nushell_completion.py::test_get_completion_args",
+ "tests/test_feature_nushell_completion.py::test_get_completion_args_errors",
+ "tests/test_feature_nushell_completion.py::test_source_instruction_prints_script",
+ "tests/test_feature_nushell_completion.py::test_source_script_contains_custom_names",
+ "tests/test_feature_nushell_completion.py::test_unknown_instruction_and_unknown_shell",
+ "tests/test_feature_nushell_completion.py::test_user_registration_overrides_nushell"
+]

@@ -1,0 +1,20 @@
+{
+ "slug": "nushell-completion",
+ "title": "Built-in shell completion support for Nushell",
+ "category": "shell-completion",
+ "primary_file": "src/click/shell_completion.py",
+ "files": [
+  "src/click/shell_completion.py"
+ ],
+ "summary": "Click supports bash, zsh, fish and PowerShell, but Nushell users must write their own integration. Add a NushellComplete class registered under the name 'nushell', so that _PROG_COMPLETE=nushell_source prints an external-completer script. get_completion_args reads COMP_WORDS and COMP_CWORD like the other shells. format_completion emits one JSON object per line with the keys value and description, falling back to an empty description when help is missing. Requesting an unknown shell keeps the existing error behaviour.",
+ "new_symbols": [
+  "NushellComplete"
+ ],
+ "upstream": {
+  "ok": true,
+  "hits": {},
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_ref": "origin/main",
+  "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+ }
+}

@@ -1,0 +1,2169 @@
+[
+ {
+  "task": "bytesize-param-type",
+  "mutants": 63,
+  "killed": 59,
+  "kill_rate": 0.937,
+  "clean_run_passes": true,
+  "by_operator": {
+   "delete": {
+    "total": 12,
+    "killed": 10
+   },
+   "const": {
+    "total": 18,
+    "killed": 18
+   },
+   "string->empty": {
+    "total": 16,
+    "killed": 15
+   },
+   "swap": {
+    "total": 10,
+    "killed": 10
+   },
+   "return->None": {
+    "total": 4,
+    "killed": 3
+   },
+   "drop": {
+    "total": 3,
+    "killed": 3
+   }
+  },
+  "survivors": [
+   {
+    "path": "src/click/types.py",
+    "line": 972,
+    "op": "delete statement",
+    "original": "            self._fail_invalid(value, param, ctx)",
+    "mutated": "            pass",
+    "id": 42,
+    "killed": false,
+    "how": "rc=0"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 992,
+    "op": "delete statement",
+    "original": "            self._fail_invalid(value, param, ctx)",
+    "mutated": "            pass",
+    "id": 58,
+    "killed": false,
+    "how": "rc=0"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 997,
+    "op": "string->empty",
+    "original": "        return \"ByteSize\"",
+    "mutated": "        return \"\"",
+    "id": 61,
+    "killed": false,
+    "how": "rc=0"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 997,
+    "op": "return->None",
+    "original": "        return \"ByteSize\"",
+    "mutated": "        return None",
+    "id": 62,
+    "killed": false,
+    "how": "rc=0"
+   }
+  ],
+  "all": [
+   {
+    "path": "src/click/types.py",
+    "line": 911,
+    "op": "delete statement",
+    "original": "_BYTE_SIZE_RE = re.compile(r\"([0-9]+)(?:\\.([0-9]+))?\\s*([A-Za-z]*)\")",
+    "mutated": "pass",
+    "id": 0,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 914,
+    "op": "const 1->2",
+    "original": "    \"\": 1,",
+    "mutated": "    \"\": 2,",
+    "id": 1,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 915,
+    "op": "string->empty",
+    "original": "    \"b\": 1,",
+    "mutated": "    \"\": 1,",
+    "id": 2,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 915,
+    "op": "const 1->2",
+    "original": "    \"b\": 1,",
+    "mutated": "    \"b\": 2,",
+    "id": 3,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 916,
+    "op": "string->empty",
+    "original": "    \"kb\": 1000,",
+    "mutated": "    \"\": 1000,",
+    "id": 4,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 916,
+    "op": "const 1000->1001",
+    "original": "    \"kb\": 1000,",
+    "mutated": "    \"kb\": 1001,",
+    "id": 5,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 917,
+    "op": "string->empty",
+    "original": "    \"mb\": 1000**2,",
+    "mutated": "    \"\": 1000**2,",
+    "id": 6,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 917,
+    "op": "const 1000->1001",
+    "original": "    \"mb\": 1000**2,",
+    "mutated": "    \"mb\": 1001**2,",
+    "id": 7,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 917,
+    "op": "const 2->3",
+    "original": "    \"mb\": 1000**2,",
+    "mutated": "    \"mb\": 1000**3,",
+    "id": 8,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 918,
+    "op": "string->empty",
+    "original": "    \"gb\": 1000**3,",
+    "mutated": "    \"\": 1000**3,",
+    "id": 9,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 918,
+    "op": "const 1000->1001",
+    "original": "    \"gb\": 1000**3,",
+    "mutated": "    \"gb\": 1001**3,",
+    "id": 10,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 918,
+    "op": "const 3->4",
+    "original": "    \"gb\": 1000**3,",
+    "mutated": "    \"gb\": 1000**4,",
+    "id": 11,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 919,
+    "op": "string->empty",
+    "original": "    \"tb\": 1000**4,",
+    "mutated": "    \"\": 1000**4,",
+    "id": 12,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 919,
+    "op": "const 1000->1001",
+    "original": "    \"tb\": 1000**4,",
+    "mutated": "    \"tb\": 1001**4,",
+    "id": 13,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 919,
+    "op": "const 4->5",
+    "original": "    \"tb\": 1000**4,",
+    "mutated": "    \"tb\": 1000**5,",
+    "id": 14,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 920,
+    "op": "string->empty",
+    "original": "    \"kib\": 1024,",
+    "mutated": "    \"\": 1024,",
+    "id": 15,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 920,
+    "op": "const 1024->1025",
+    "original": "    \"kib\": 1024,",
+    "mutated": "    \"kib\": 1025,",
+    "id": 16,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 921,
+    "op": "string->empty",
+    "original": "    \"mib\": 1024**2,",
+    "mutated": "    \"\": 1024**2,",
+    "id": 17,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 921,
+    "op": "const 1024->1025",
+    "original": "    \"mib\": 1024**2,",
+    "mutated": "    \"mib\": 1025**2,",
+    "id": 18,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 921,
+    "op": "const 2->3",
+    "original": "    \"mib\": 1024**2,",
+    "mutated": "    \"mib\": 1024**3,",
+    "id": 19,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 922,
+    "op": "string->empty",
+    "original": "    \"gib\": 1024**3,",
+    "mutated": "    \"\": 1024**3,",
+    "id": 20,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 922,
+    "op": "const 1024->1025",
+    "original": "    \"gib\": 1024**3,",
+    "mutated": "    \"gib\": 1025**3,",
+    "id": 21,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 922,
+    "op": "const 3->4",
+    "original": "    \"gib\": 1024**3,",
+    "mutated": "    \"gib\": 1024**4,",
+    "id": 22,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 923,
+    "op": "string->empty",
+    "original": "    \"tib\": 1024**4,",
+    "mutated": "    \"\": 1024**4,",
+    "id": 23,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 923,
+    "op": "const 1024->1025",
+    "original": "    \"tib\": 1024**4,",
+    "mutated": "    \"tib\": 1025**4,",
+    "id": 24,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 923,
+    "op": "const 4->5",
+    "original": "    \"tib\": 1024**4,",
+    "mutated": "    \"tib\": 1024**5,",
+    "id": 25,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 939,
+    "op": "string->empty",
+    "original": "    name = \"bytesize\"",
+    "mutated": "    name = \"\"",
+    "id": 26,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 939,
+    "op": "delete statement",
+    "original": "    name = \"bytesize\"",
+    "mutated": "    pass",
+    "id": 27,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 945,
+    "op": "swap ==->!=",
+    "original": "        if param.param_type_name == \"argument\":",
+    "mutated": "        if param.param_type_name != \"argument\":",
+    "id": 28,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 945,
+    "op": "string->empty",
+    "original": "        if param.param_type_name == \"argument\":",
+    "mutated": "        if param.param_type_name == \"\":",
+    "id": 29,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 948,
+    "op": "string->empty",
+    "original": "        return \"SIZE\"",
+    "mutated": "        return \"\"",
+    "id": 30,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 948,
+    "op": "return->None",
+    "original": "        return \"SIZE\"",
+    "mutated": "        return None",
+    "id": 31,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 955,
+    "op": "string->empty",
+    "original": "                \"{value!r} is not a valid size. Accepted units:\"",
+    "mutated": "                \"\"",
+    "id": 32,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 955,
+    "op": "drop not",
+    "original": "                \"{value!r} is not a valid size. Accepted units:\"",
+    "mutated": "                \"{value!r} is a valid size. Accepted units:\"",
+    "id": 33,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 956,
+    "op": "string->empty",
+    "original": "                \" B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.\"",
+    "mutated": "                \"\"",
+    "id": 34,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 965,
+    "op": "swap and->or",
+    "original": "        if isinstance(value, int) and not isinstance(value, bool):",
+    "mutated": "        if isinstance(value, int) or not isinstance(value, bool):",
+    "id": 35,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 965,
+    "op": "drop not",
+    "original": "        if isinstance(value, int) and not isinstance(value, bool):",
+    "mutated": "        if isinstance(value, int) and isinstance(value, bool):",
+    "id": 36,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 966,
+    "op": "swap <->>=",
+    "original": "            if value < 0:",
+    "mutated": "            if value >= 0:",
+    "id": 37,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 966,
+    "op": "const 0->1",
+    "original": "            if value < 0:",
+    "mutated": "            if value < 1:",
+    "id": 38,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 967,
+    "op": "delete statement",
+    "original": "                self._fail_invalid(value, param, ctx)",
+    "mutated": "                pass",
+    "id": 39,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 969,
+    "op": "return->None",
+    "original": "            return value",
+    "mutated": "            return None",
+    "id": 40,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 971,
+    "op": "drop not",
+    "original": "        if not isinstance(value, str):",
+    "mutated": "        if isinstance(value, str):",
+    "id": 41,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 972,
+    "op": "delete statement",
+    "original": "            self._fail_invalid(value, param, ctx)",
+    "mutated": "            pass",
+    "id": 42,
+    "killed": false,
+    "how": "rc=0"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 976,
+    "op": "swap is->is not",
+    "original": "        if match is None:",
+    "mutated": "        if match is not None:",
+    "id": 43,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 977,
+    "op": "delete statement",
+    "original": "            self._fail_invalid(value, param, ctx)",
+    "mutated": "            pass",
+    "id": 44,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 979,
+    "op": "delete statement",
+    "original": "        int_part, frac_part, unit = match.groups()",
+    "mutated": "        pass",
+    "id": 45,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 980,
+    "op": "delete statement",
+    "original": "        multiplier = _BYTE_SIZE_UNITS.get(unit.lower())",
+    "mutated": "        pass",
+    "id": 46,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 982,
+    "op": "swap is->is not",
+    "original": "        if multiplier is None:",
+    "mutated": "        if multiplier is not None:",
+    "id": 47,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 983,
+    "op": "delete statement",
+    "original": "            self._fail_invalid(value, param, ctx)",
+    "mutated": "            pass",
+    "id": 48,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 985,
+    "op": "swap or->and",
+    "original": "        frac_part = frac_part or \"\"",
+    "mutated": "        frac_part = frac_part and \"\"",
+    "id": 49,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 985,
+    "op": "delete statement",
+    "original": "        frac_part = frac_part or \"\"",
+    "mutated": "        pass",
+    "id": 50,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 986,
+    "op": "const 10->11",
+    "original": "        scale = 10 ** len(frac_part)",
+    "mutated": "        scale = 11 ** len(frac_part)",
+    "id": 51,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 986,
+    "op": "delete statement",
+    "original": "        scale = 10 ** len(frac_part)",
+    "mutated": "        pass",
+    "id": 52,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 989,
+    "op": "swap *->//",
+    "original": "            numerator = int(int_part) * scale + int(frac_part or \"0\")",
+    "mutated": "            numerator = int(int_part) // scale + int(frac_part or \"0\")",
+    "id": 53,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 989,
+    "op": "swap +->-",
+    "original": "            numerator = int(int_part) * scale + int(frac_part or \"0\")",
+    "mutated": "            numerator = int(int_part) * scale - int(frac_part or \"0\")",
+    "id": 54,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 989,
+    "op": "swap or->and",
+    "original": "            numerator = int(int_part) * scale + int(frac_part or \"0\")",
+    "mutated": "            numerator = int(int_part) * scale + int(frac_part and \"0\")",
+    "id": 55,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 989,
+    "op": "string->empty",
+    "original": "            numerator = int(int_part) * scale + int(frac_part or \"0\")",
+    "mutated": "            numerator = int(int_part) * scale + int(frac_part or \"\")",
+    "id": 56,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 989,
+    "op": "delete statement",
+    "original": "            numerator = int(int_part) * scale + int(frac_part or \"0\")",
+    "mutated": "            pass",
+    "id": 57,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 992,
+    "op": "delete statement",
+    "original": "            self._fail_invalid(value, param, ctx)",
+    "mutated": "            pass",
+    "id": 58,
+    "killed": false,
+    "how": "rc=0"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 994,
+    "op": "swap *->//",
+    "original": "        return numerator * multiplier // scale",
+    "mutated": "        return numerator // multiplier // scale",
+    "id": 59,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 994,
+    "op": "return->None",
+    "original": "        return numerator * multiplier // scale",
+    "mutated": "        return None",
+    "id": 60,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 997,
+    "op": "string->empty",
+    "original": "        return \"ByteSize\"",
+    "mutated": "        return \"\"",
+    "id": 61,
+    "killed": false,
+    "how": "rc=0"
+   },
+   {
+    "path": "src/click/types.py",
+    "line": 997,
+    "op": "return->None",
+    "original": "        return \"ByteSize\"",
+    "mutated": "        return None",
+    "id": 62,
+    "killed": false,
+    "how": "rc=0"
+   }
+  ],
+  "carried_from": "mutation_20261206-0153.json"
+ },
+ {
+  "task": "echo-table",
+  "mutants": 43,
+  "killed": 41,
+  "kill_rate": 0.953,
+  "clean_run_passes": true,
+  "by_operator": {
+   "swap": {
+    "total": 13,
+    "killed": 12
+   },
+   "delete": {
+    "total": 16,
+    "killed": 16
+   },
+   "drop": {
+    "total": 3,
+    "killed": 3
+   },
+   "const": {
+    "total": 2,
+    "killed": 1
+   },
+   "string->empty": {
+    "total": 8,
+    "killed": 8
+   },
+   "return->None": {
+    "total": 1,
+    "killed": 1
+   }
+  },
+  "survivors": [
+   {
+    "path": "src/click/utils.py",
+    "line": 342,
+    "op": "swap False->True",
+    "original": "    err: bool = False,",
+    "mutated": "    err: bool = True,",
+    "id": 0,
+    "killed": false,
+    "how": "rc=0"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 397,
+    "op": "const 0->1",
+    "original": "    widths = [0] * ncols",
+    "mutated": "    widths = [1] * ncols",
+    "id": 20,
+    "killed": false,
+    "how": "rc=0"
+   }
+  ],
+  "all": [
+   {
+    "path": "src/click/utils.py",
+    "line": 342,
+    "op": "swap False->True",
+    "original": "    err: bool = False,",
+    "mutated": "    err: bool = True,",
+    "id": 0,
+    "killed": false,
+    "how": "rc=0"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 363,
+    "op": "delete statement",
+    "original": "    str_rows = [[str(cell) for cell in row] for row in rows]",
+    "mutated": "    pass",
+    "id": 1,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 364,
+    "op": "delete statement",
+    "original": "    header_cells: list[str] | None = None",
+    "mutated": "    pass",
+    "id": 2,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 366,
+    "op": "drop not",
+    "original": "    if headers is not None:",
+    "mutated": "    if headers is None:",
+    "id": 3,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 367,
+    "op": "delete statement",
+    "original": "        header_cells = [str(cell) for cell in headers]",
+    "mutated": "        pass",
+    "id": 4,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 368,
+    "op": "delete statement",
+    "original": "        ncols = len(header_cells)",
+    "mutated": "        pass",
+    "id": 5,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 370,
+    "op": "const 0->1",
+    "original": "        ncols = len(str_rows[0])",
+    "mutated": "        ncols = len(str_rows[1])",
+    "id": 6,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 370,
+    "op": "delete statement",
+    "original": "        ncols = len(str_rows[0])",
+    "mutated": "        pass",
+    "id": 7,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 374,
+    "op": "swap is->is not",
+    "original": "    if col_align is None:",
+    "mutated": "    if col_align is not None:",
+    "id": 8,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 375,
+    "op": "string->empty",
+    "original": "        aligns = [\"left\"] * ncols",
+    "mutated": "        aligns = [\"\"] * ncols",
+    "id": 9,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 375,
+    "op": "swap *->//",
+    "original": "        aligns = [\"left\"] * ncols",
+    "mutated": "        aligns = [\"left\"] // ncols",
+    "id": 10,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 375,
+    "op": "delete statement",
+    "original": "        aligns = [\"left\"] * ncols",
+    "mutated": "        pass",
+    "id": 11,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 377,
+    "op": "delete statement",
+    "original": "        aligns = list(col_align)",
+    "mutated": "        pass",
+    "id": 12,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 379,
+    "op": "swap !=->==",
+    "original": "        if len(aligns) != ncols:",
+    "mutated": "        if len(aligns) == ncols:",
+    "id": 13,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 385,
+    "op": "string->empty",
+    "original": "            if value not in (\"left\", \"right\"):",
+    "mutated": "            if value not in (\"\", \"right\"):",
+    "id": 14,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 385,
+    "op": "string->empty",
+    "original": "            if value not in (\"left\", \"right\"):",
+    "mutated": "            if value not in (\"left\", \"\"):",
+    "id": 15,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 385,
+    "op": "drop not",
+    "original": "            if value not in (\"left\", \"right\"):",
+    "mutated": "            if value in (\"left\", \"right\"):",
+    "id": 16,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 391,
+    "op": "swap !=->==",
+    "original": "        if len(row) != ncols:",
+    "mutated": "        if len(row) == ncols:",
+    "id": 17,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 396,
+    "op": "swap is->is not",
+    "original": "    all_rows = str_rows if header_cells is None else [header_cells, *str_rows]",
+    "mutated": "    all_rows = str_rows if header_cells is not None else [header_cells, *str_rows]",
+    "id": 18,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 396,
+    "op": "delete statement",
+    "original": "    all_rows = str_rows if header_cells is None else [header_cells, *str_rows]",
+    "mutated": "    pass",
+    "id": 19,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 397,
+    "op": "const 0->1",
+    "original": "    widths = [0] * ncols",
+    "mutated": "    widths = [1] * ncols",
+    "id": 20,
+    "killed": false,
+    "how": "rc=0"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 397,
+    "op": "swap *->//",
+    "original": "    widths = [0] * ncols",
+    "mutated": "    widths = [0] // ncols",
+    "id": 21,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 397,
+    "op": "delete statement",
+    "original": "    widths = [0] * ncols",
+    "mutated": "    pass",
+    "id": 22,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 401,
+    "op": "delete statement",
+    "original": "            widths[i] = max(widths[i], len(strip_ansi(cell)))",
+    "mutated": "            pass",
+    "id": 23,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 404,
+    "op": "delete statement",
+    "original": "        cells = []",
+    "mutated": "        pass",
+    "id": 24,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 407,
+    "op": "string->empty",
+    "original": "            pad = \" \" * (width - len(strip_ansi(cell)))",
+    "mutated": "            pad = \"\" * (width - len(strip_ansi(cell)))",
+    "id": 25,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 407,
+    "op": "swap *->//",
+    "original": "            pad = \" \" * (width - len(strip_ansi(cell)))",
+    "mutated": "            pad = \" \" // (width - len(strip_ansi(cell)))",
+    "id": 26,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 407,
+    "op": "swap -->+",
+    "original": "            pad = \" \" * (width - len(strip_ansi(cell)))",
+    "mutated": "            pad = \" \" * (width + len(strip_ansi(cell)))",
+    "id": 27,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 407,
+    "op": "delete statement",
+    "original": "            pad = \" \" * (width - len(strip_ansi(cell)))",
+    "mutated": "            pass",
+    "id": 28,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 408,
+    "op": "swap +->-",
+    "original": "            cells.append(cell + pad if align == \"left\" else pad + cell)",
+    "mutated": "            cells.append(cell - pad if align == \"left\" else pad + cell)",
+    "id": 29,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 408,
+    "op": "swap ==->!=",
+    "original": "            cells.append(cell + pad if align == \"left\" else pad + cell)",
+    "mutated": "            cells.append(cell + pad if align != \"left\" else pad + cell)",
+    "id": 30,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 408,
+    "op": "string->empty",
+    "original": "            cells.append(cell + pad if align == \"left\" else pad + cell)",
+    "mutated": "            cells.append(cell + pad if align == \"\" else pad + cell)",
+    "id": 31,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 408,
+    "op": "swap +->-",
+    "original": "            cells.append(cell + pad if align == \"left\" else pad + cell)",
+    "mutated": "            cells.append(cell + pad if align == \"left\" else pad - cell)",
+    "id": 32,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 408,
+    "op": "delete statement",
+    "original": "            cells.append(cell + pad if align == \"left\" else pad + cell)",
+    "mutated": "            pass",
+    "id": 33,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 410,
+    "op": "string->empty",
+    "original": "        return \"  \".join(cells)",
+    "mutated": "        return \"\".join(cells)",
+    "id": 34,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 410,
+    "op": "return->None",
+    "original": "        return \"  \".join(cells)",
+    "mutated": "        return None",
+    "id": 35,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 412,
+    "op": "drop not",
+    "original": "    if header_cells is not None:",
+    "mutated": "    if header_cells is None:",
+    "id": 36,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 413,
+    "op": "delete statement",
+    "original": "        echo(format_row(header_cells), file=file, err=err)",
+    "mutated": "        pass",
+    "id": 37,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 414,
+    "op": "string->empty",
+    "original": "        echo(\"  \".join(\"-\" * width for width in widths), file=file, err=err)",
+    "mutated": "        echo(\"\".join(\"-\" * width for width in widths), file=file, err=err)",
+    "id": 38,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 414,
+    "op": "string->empty",
+    "original": "        echo(\"  \".join(\"-\" * width for width in widths), file=file, err=err)",
+    "mutated": "        echo(\"  \".join(\"\" * width for width in widths), file=file, err=err)",
+    "id": 39,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 414,
+    "op": "swap *->//",
+    "original": "        echo(\"  \".join(\"-\" * width for width in widths), file=file, err=err)",
+    "mutated": "        echo(\"  \".join(\"-\" // width for width in widths), file=file, err=err)",
+    "id": 40,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 414,
+    "op": "delete statement",
+    "original": "        echo(\"  \".join(\"-\" * width for width in widths), file=file, err=err)",
+    "mutated": "        pass",
+    "id": 41,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/utils.py",
+    "line": 417,
+    "op": "delete statement",
+    "original": "        echo(format_row(row), file=file, err=err)",
+    "mutated": "        pass",
+    "id": 42,
+    "killed": true,
+    "how": "rc=1"
+   }
+  ],
+  "carried_from": "mutation_20261206-0153.json"
+ },
+ {
+  "task": "nushell-completion",
+  "mutants": 18,
+  "killed": 17,
+  "kill_rate": 0.944,
+  "clean_run_passes": true,
+  "by_operator": {
+   "string->empty": {
+    "total": 7,
+    "killed": 6
+   },
+   "delete": {
+    "total": 7,
+    "killed": 7
+   },
+   "const": {
+    "total": 1,
+    "killed": 1
+   },
+   "return->None": {
+    "total": 2,
+    "killed": 2
+   },
+   "swap": {
+    "total": 1,
+    "killed": 1
+   }
+  },
+  "survivors": [
+   {
+    "path": "src/click/shell_completion.py",
+    "line": 653,
+    "op": "string->empty",
+    "original": "def get_completion_class(shell: t.Literal[\"nushell\"]) -> type[NushellComplete]: ...",
+    "mutated": "def get_completion_class(shell: t.Literal[\"\"]) -> type[NushellComplete]: ...",
+    "id": 17,
+    "killed": false,
+    "how": "rc=0"
+   }
+  ],
+  "all": [
+   {
+    "path": "src/click/shell_completion.py",
+    "line": 594,
+    "op": "string->empty",
+    "original": "    name: t.ClassVar[str] = \"nushell\"",
+    "mutated": "    name: t.ClassVar[str] = \"\"",
+    "id": 0,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/shell_completion.py",
+    "line": 594,
+    "op": "delete statement",
+    "original": "    name: t.ClassVar[str] = \"nushell\"",
+    "mutated": "    pass",
+    "id": 1,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/shell_completion.py",
+    "line": 595,
+    "op": "delete statement",
+    "original": "    source_template: t.ClassVar[str] = _SOURCE_NUSHELL",
+    "mutated": "    pass",
+    "id": 2,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/shell_completion.py",
+    "line": 598,
+    "op": "string->empty",
+    "original": "        cwords = split_arg_string(os.environ[\"COMP_WORDS\"])",
+    "mutated": "        cwords = split_arg_string(os.environ[\"\"])",
+    "id": 3,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/shell_completion.py",
+    "line": 598,
+    "op": "delete statement",
+    "original": "        cwords = split_arg_string(os.environ[\"COMP_WORDS\"])",
+    "mutated": "        pass",
+    "id": 4,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/shell_completion.py",
+    "line": 599,
+    "op": "string->empty",
+    "original": "        cword = int(os.environ[\"COMP_CWORD\"])",
+    "mutated": "        cword = int(os.environ[\"\"])",
+    "id": 5,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/shell_completion.py",
+    "line": 599,
+    "op": "delete statement",
+    "original": "        cword = int(os.environ[\"COMP_CWORD\"])",
+    "mutated": "        pass",
+    "id": 6,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/shell_completion.py",
+    "line": 600,
+    "op": "const 1->2",
+    "original": "        args = cwords[1:cword]",
+    "mutated": "        args = cwords[2:cword]",
+    "id": 7,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/shell_completion.py",
+    "line": 600,
+    "op": "delete statement",
+    "original": "        args = cwords[1:cword]",
+    "mutated": "        pass",
+    "id": 8,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/shell_completion.py",
+    "line": 603,
+    "op": "delete statement",
+    "original": "            incomplete = cwords[cword]",
+    "mutated": "            pass",
+    "id": 9,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/shell_completion.py",
+    "line": 605,
+    "op": "delete statement",
+    "original": "            incomplete = \"\"",
+    "mutated": "            pass",
+    "id": 10,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/shell_completion.py",
+    "line": 607,
+    "op": "return->None",
+    "original": "        return args, incomplete",
+    "mutated": "        return None",
+    "id": 11,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/shell_completion.py",
+    "line": 612,
+    "op": "string->empty",
+    "original": "        return json.dumps({\"value\": item.value, \"description\": item.help or \"\"})",
+    "mutated": "        return json.dumps({\"\": item.value, \"description\": item.help or \"\"})",
+    "id": 12,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/shell_completion.py",
+    "line": 612,
+    "op": "string->empty",
+    "original": "        return json.dumps({\"value\": item.value, \"description\": item.help or \"\"})",
+    "mutated": "        return json.dumps({\"value\": item.value, \"\": item.help or \"\"})",
+    "id": 13,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/shell_completion.py",
+    "line": 612,
+    "op": "swap or->and",
+    "original": "        return json.dumps({\"value\": item.value, \"description\": item.help or \"\"})",
+    "mutated": "        return json.dumps({\"value\": item.value, \"description\": item.help and \"\"})",
+    "id": 14,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/shell_completion.py",
+    "line": 612,
+    "op": "return->None",
+    "original": "        return json.dumps({\"value\": item.value, \"description\": item.help or \"\"})",
+    "mutated": "        return None",
+    "id": 15,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/shell_completion.py",
+    "line": 618,
+    "op": "string->empty",
+    "original": "    \"nushell\": NushellComplete,",
+    "mutated": "    \"\": NushellComplete,",
+    "id": 16,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/shell_completion.py",
+    "line": 653,
+    "op": "string->empty",
+    "original": "def get_completion_class(shell: t.Literal[\"nushell\"]) -> type[NushellComplete]: ...",
+    "mutated": "def get_completion_class(shell: t.Literal[\"\"]) -> type[NushellComplete]: ...",
+    "id": 17,
+    "killed": false,
+    "how": "rc=0"
+   }
+  ],
+  "carried_from": "mutation_20261206-0153.json"
+ },
+ {
+  "task": "option-mutually-exclusive-with",
+  "mutants": 34,
+  "killed": 33,
+  "kill_rate": 0.971,
+  "clean_run_passes": true,
+  "by_operator": {
+   "swap": {
+    "total": 9,
+    "killed": 9
+   },
+   "return->None": {
+    "total": 3,
+    "killed": 3
+   },
+   "string->empty": {
+    "total": 2,
+    "killed": 2
+   },
+   "delete": {
+    "total": 13,
+    "killed": 12
+   },
+   "drop": {
+    "total": 7,
+    "killed": 7
+   }
+  },
+  "survivors": [
+   {
+    "path": "src/click/core.py",
+    "line": 1445,
+    "op": "delete statement",
+    "original": "                continue",
+    "mutated": "                pass",
+    "id": 20,
+    "killed": false,
+    "how": "rc=0"
+   }
+  ],
+  "all": [
+   {
+    "path": "src/click/core.py",
+    "line": 129,
+    "op": "swap and->or",
+    "original": "    if isinstance(param, Option) and param.opts:",
+    "mutated": "    if isinstance(param, Option) or param.opts:",
+    "id": 0,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 130,
+    "op": "return->None",
+    "original": "        return max(param.opts, key=len)",
+    "mutated": "        return None",
+    "id": 1,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 131,
+    "op": "return->None",
+    "original": "    return param.human_readable_name",
+    "mutated": "    return None",
+    "id": 2,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 138,
+    "op": "string->empty",
+    "original": "    params = getattr(command, \"params\", None) or []",
+    "mutated": "    params = getattr(command, \"\", None) or []",
+    "id": 3,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 138,
+    "op": "swap or->and",
+    "original": "    params = getattr(command, \"params\", None) or []",
+    "mutated": "    params = getattr(command, \"params\", None) and []",
+    "id": 4,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 138,
+    "op": "delete statement",
+    "original": "    params = getattr(command, \"params\", None) or []",
+    "mutated": "    pass",
+    "id": 5,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 139,
+    "op": "delete statement",
+    "original": "    names = {param.name for param in params}",
+    "mutated": "    pass",
+    "id": 6,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 142,
+    "op": "drop not",
+    "original": "        if not isinstance(param, Option):",
+    "mutated": "        if isinstance(param, Option):",
+    "id": 7,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 143,
+    "op": "delete statement",
+    "original": "            continue",
+    "mutated": "            pass",
+    "id": 8,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 146,
+    "op": "drop not",
+    "original": "            if name not in names:",
+    "mutated": "            if name in names:",
+    "id": 9,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 549,
+    "op": "delete statement",
+    "original": "        _validate_mutually_exclusive(command)",
+    "mutated": "        pass",
+    "id": 10,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 1408,
+    "op": "drop not",
+    "original": "        if not ctx.resilient_parsing:",
+    "mutated": "        if ctx.resilient_parsing:",
+    "id": 11,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 1409,
+    "op": "delete statement",
+    "original": "            self._check_mutually_exclusive(ctx)",
+    "mutated": "            pass",
+    "id": 12,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 1440,
+    "op": "delete statement",
+    "original": "            source = ctx.get_parameter_source(name)",
+    "mutated": "            pass",
+    "id": 13,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 1441,
+    "op": "swap and->or",
+    "original": "            return source is not None and source <= ParameterSource.ENVIRONMENT",
+    "mutated": "            return source is not None or source <= ParameterSource.ENVIRONMENT",
+    "id": 14,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 1441,
+    "op": "swap <=->>",
+    "original": "            return source is not None and source <= ParameterSource.ENVIRONMENT",
+    "mutated": "            return source is not None and source > ParameterSource.ENVIRONMENT",
+    "id": 15,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 1441,
+    "op": "drop not",
+    "original": "            return source is not None and source <= ParameterSource.ENVIRONMENT",
+    "mutated": "            return source is None and source <= ParameterSource.ENVIRONMENT",
+    "id": 16,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 1441,
+    "op": "return->None",
+    "original": "            return source is not None and source <= ParameterSource.ENVIRONMENT",
+    "mutated": "            return None",
+    "id": 17,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 1444,
+    "op": "swap or->and",
+    "original": "            if not isinstance(param, Option) or not param.mutually_exclusive_with:",
+    "mutated": "            if not isinstance(param, Option) and not param.mutually_exclusive_with:",
+    "id": 18,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 1444,
+    "op": "drop not",
+    "original": "            if not isinstance(param, Option) or not param.mutually_exclusive_with:",
+    "mutated": "            if isinstance(param, Option) or not param.mutually_exclusive_with:",
+    "id": 19,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 1445,
+    "op": "delete statement",
+    "original": "                continue",
+    "mutated": "                pass",
+    "id": 20,
+    "killed": false,
+    "how": "rc=0"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 1447,
+    "op": "drop not",
+    "original": "            if not is_explicit(param.name):",
+    "mutated": "            if is_explicit(param.name):",
+    "id": 21,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 1448,
+    "op": "delete statement",
+    "original": "                continue",
+    "mutated": "                pass",
+    "id": 22,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 1451,
+    "op": "swap ==->!=",
+    "original": "                if name == param.name or not is_explicit(name):",
+    "mutated": "                if name != param.name or not is_explicit(name):",
+    "id": 23,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 1451,
+    "op": "swap or->and",
+    "original": "                if name == param.name or not is_explicit(name):",
+    "mutated": "                if name == param.name and not is_explicit(name):",
+    "id": 24,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 1451,
+    "op": "drop not",
+    "original": "                if name == param.name or not is_explicit(name):",
+    "mutated": "                if name == param.name or is_explicit(name):",
+    "id": 25,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 1452,
+    "op": "delete statement",
+    "original": "                    continue",
+    "mutated": "                    pass",
+    "id": 26,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 1454,
+    "op": "swap ==->!=",
+    "original": "                other = next(p for p in self.params if p.name == name)",
+    "mutated": "                other = next(p for p in self.params if p.name != name)",
+    "id": 27,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 1454,
+    "op": "delete statement",
+    "original": "                other = next(p for p in self.params if p.name == name)",
+    "mutated": "                pass",
+    "id": 28,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 1457,
+    "op": "string->empty",
+    "original": "                        \"Option '{option}' cannot be used together with '{other}'.\"",
+    "mutated": "                        \"\"",
+    "id": 29,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 3126,
+    "op": "swap is->is not",
+    "original": "        if mutually_exclusive_with is None:",
+    "mutated": "        if mutually_exclusive_with is not None:",
+    "id": 30,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 3127,
+    "op": "delete statement",
+    "original": "            self.mutually_exclusive_with = []",
+    "mutated": "            pass",
+    "id": 31,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 3129,
+    "op": "delete statement",
+    "original": "            self.mutually_exclusive_with = [mutually_exclusive_with]",
+    "mutated": "            pass",
+    "id": 32,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 3131,
+    "op": "delete statement",
+    "original": "            self.mutually_exclusive_with = list(mutually_exclusive_with)",
+    "mutated": "            pass",
+    "id": 33,
+    "killed": true,
+    "how": "rc=1"
+   }
+  ],
+  "carried_from": "mutation_20261206-0153.json"
+ },
+ {
+  "task": "prompt-max-attempts",
+  "mutants": 27,
+  "killed": 21,
+  "kill_rate": 0.778,
+  "clean_run_passes": true,
+  "by_operator": {
+   "delete": {
+    "total": 9,
+    "killed": 9
+   },
+   "string->empty": {
+    "total": 3,
+    "killed": 1
+   },
+   "swap": {
+    "total": 9,
+    "killed": 5
+   },
+   "const": {
+    "total": 3,
+    "killed": 3
+   },
+   "drop": {
+    "total": 3,
+    "killed": 3
+   }
+  },
+  "survivors": [
+   {
+    "path": "src/click/termui.py",
+    "line": 244,
+    "op": "string->empty",
+    "original": "        \"V\",",
+    "mutated": "        \"\",",
+    "id": 2,
+    "killed": false,
+    "how": "rc=0"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 267,
+    "op": "string->empty",
+    "original": "            \"'max_prompt_attempts' must be a positive integer or None,\"",
+    "mutated": "            \"\"",
+    "id": 7,
+    "killed": false,
+    "how": "rc=0"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 275,
+    "op": "swap False->True",
+    "original": "    hide_input: bool = False,",
+    "mutated": "    hide_input: bool = True,",
+    "id": 8,
+    "killed": false,
+    "how": "rc=0"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 276,
+    "op": "swap False->True",
+    "original": "    confirmation_prompt: bool | str = False,",
+    "mutated": "    confirmation_prompt: bool | str = True,",
+    "id": 9,
+    "killed": false,
+    "how": "rc=0"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 280,
+    "op": "swap True->False",
+    "original": "    show_default: bool | str = True,",
+    "mutated": "    show_default: bool | str = False,",
+    "id": 11,
+    "killed": false,
+    "how": "rc=0"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 282,
+    "op": "swap True->False",
+    "original": "    show_choices: bool = True,",
+    "mutated": "    show_choices: bool = False,",
+    "id": 13,
+    "killed": false,
+    "how": "rc=0"
+   }
+  ],
+  "all": [
+   {
+    "path": "src/click/core.py",
+    "line": 3012,
+    "op": "delete statement",
+    "original": "        _check_max_prompt_attempts(max_prompt_attempts)",
+    "mutated": "        pass",
+    "id": 0,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/core.py",
+    "line": 3065,
+    "op": "delete statement",
+    "original": "        self.max_prompt_attempts = max_prompt_attempts",
+    "mutated": "        pass",
+    "id": 1,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 244,
+    "op": "string->empty",
+    "original": "        \"V\",",
+    "mutated": "        \"\",",
+    "id": 2,
+    "killed": false,
+    "how": "rc=0"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 265,
+    "op": "swap and->or",
+    "original": "    if max_prompt_attempts is not None and max_prompt_attempts < 1:",
+    "mutated": "    if max_prompt_attempts is not None or max_prompt_attempts < 1:",
+    "id": 3,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 265,
+    "op": "swap <->>=",
+    "original": "    if max_prompt_attempts is not None and max_prompt_attempts < 1:",
+    "mutated": "    if max_prompt_attempts is not None and max_prompt_attempts >= 1:",
+    "id": 4,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 265,
+    "op": "const 1->2",
+    "original": "    if max_prompt_attempts is not None and max_prompt_attempts < 1:",
+    "mutated": "    if max_prompt_attempts is not None and max_prompt_attempts < 2:",
+    "id": 5,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 265,
+    "op": "drop not",
+    "original": "    if max_prompt_attempts is not None and max_prompt_attempts < 1:",
+    "mutated": "    if max_prompt_attempts is None and max_prompt_attempts < 1:",
+    "id": 6,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 267,
+    "op": "string->empty",
+    "original": "            \"'max_prompt_attempts' must be a positive integer or None,\"",
+    "mutated": "            \"\"",
+    "id": 7,
+    "killed": false,
+    "how": "rc=0"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 275,
+    "op": "swap False->True",
+    "original": "    hide_input: bool = False,",
+    "mutated": "    hide_input: bool = True,",
+    "id": 8,
+    "killed": false,
+    "how": "rc=0"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 276,
+    "op": "swap False->True",
+    "original": "    confirmation_prompt: bool | str = False,",
+    "mutated": "    confirmation_prompt: bool | str = True,",
+    "id": 9,
+    "killed": false,
+    "how": "rc=0"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 279,
+    "op": "string->empty",
+    "original": "    prompt_suffix: str = \": \",",
+    "mutated": "    prompt_suffix: str = \"\",",
+    "id": 10,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 280,
+    "op": "swap True->False",
+    "original": "    show_default: bool | str = True,",
+    "mutated": "    show_default: bool | str = False,",
+    "id": 11,
+    "killed": false,
+    "how": "rc=0"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 281,
+    "op": "swap False->True",
+    "original": "    err: bool = False,",
+    "mutated": "    err: bool = True,",
+    "id": 12,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 282,
+    "op": "swap True->False",
+    "original": "    show_choices: bool = True,",
+    "mutated": "    show_choices: bool = False,",
+    "id": 13,
+    "killed": false,
+    "how": "rc=0"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 290,
+    "op": "delete statement",
+    "original": "    _check_max_prompt_attempts(max_prompt_attempts)",
+    "mutated": "    pass",
+    "id": 14,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 291,
+    "op": "const 0->1",
+    "original": "    failures = 0",
+    "mutated": "    failures = 1",
+    "id": 15,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 294,
+    "op": "delete statement",
+    "original": "        nonlocal failures",
+    "mutated": "        pass",
+    "id": 16,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 295,
+    "op": "const 1->2",
+    "original": "        failures += 1",
+    "mutated": "        failures += 2",
+    "id": 17,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 295,
+    "op": "delete statement",
+    "original": "        failures += 1",
+    "mutated": "        pass",
+    "id": 18,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 297,
+    "op": "swap and->or",
+    "original": "        if max_prompt_attempts is not None and failures >= max_prompt_attempts:",
+    "mutated": "        if max_prompt_attempts is not None or failures >= max_prompt_attempts:",
+    "id": 19,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 297,
+    "op": "swap >=-><",
+    "original": "        if max_prompt_attempts is not None and failures >= max_prompt_attempts:",
+    "mutated": "        if max_prompt_attempts is not None and failures < max_prompt_attempts:",
+    "id": 20,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 297,
+    "op": "drop not",
+    "original": "        if max_prompt_attempts is not None and failures >= max_prompt_attempts:",
+    "mutated": "        if max_prompt_attempts is None and failures >= max_prompt_attempts:",
+    "id": 21,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 302,
+    "op": "drop not",
+    "original": "            if limit_error is not None:",
+    "mutated": "            if limit_error is None:",
+    "id": 22,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 303,
+    "op": "delete raise",
+    "original": "                raise limit_error(message)",
+    "mutated": "                pass",
+    "id": 23,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 305,
+    "op": "delete raise",
+    "original": "            raise Abort(message)",
+    "mutated": "            pass",
+    "id": 24,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 348,
+    "op": "delete statement",
+    "original": "            record_failure()",
+    "mutated": "            pass",
+    "id": 25,
+    "killed": true,
+    "how": "rc=1"
+   },
+   {
+    "path": "src/click/termui.py",
+    "line": 360,
+    "op": "delete statement",
+    "original": "        record_failure()",
+    "mutated": "        pass",
+    "id": 26,
+    "killed": true,
+    "how": "rc=1"
+   }
+  ]
+ }
+]

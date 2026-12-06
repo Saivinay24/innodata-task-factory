@@ -1,0 +1,6 @@
+bytesize-param-type: nop=[0.0, 0.0] oracle=[1.0, 1.0] ok=True
+echo-table: nop=[0.0, 0.0] oracle=[1.0, 1.0] ok=True
+nushell-completion: nop=[0.0, 0.0] oracle=[1.0, 1.0] ok=True
+option-mutually-exclusive-with: nop=[0.0, 0.0] oracle=[1.0, 1.0] ok=True
+prompt-max-attempts: nop=[0.0, 0.0] oracle=[1.0, 1.0] ok=True
+evidence: evidence/harbor_matrix_20261206-1412.json

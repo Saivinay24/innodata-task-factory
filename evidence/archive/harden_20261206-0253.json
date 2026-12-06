@@ -1,0 +1,50 @@
+{
+ "at": "20261206-0253",
+ "mutation_source": "mutation_20261206-0153.json",
+ "reports": [
+  {
+   "task": "prompt-max-attempts",
+   "survivors": 7,
+   "tests_before": 12,
+   "room": 2,
+   "verdicts": [
+    {
+     "mutant": 2,
+     "killable": false,
+     "reason": "This string is only a typing helper name (TypeVar or annotation-level identifier), so emptying it changes no runtime behaviour reachable through the public API."
+    },
+    {
+     "mutant": 7,
+     "killable": false,
+     "reason": "This is the text of the ValueError for a non-positive limit, and the specification says that message is unspecified."
+    },
+    {
+     "mutant": 8,
+     "killable": false,
+     "reason": "This default belongs to a signature whose defaults are never used at runtime (an overload stub or an internal helper always called with explicit arguments); if public click.prompt defaulted to hide_input=True, existing tests expecting unmasked error lines would already fail."
+    },
+    {
+     "mutant": 9,
+     "killable": false,
+     "reason": "Same non-runtime signature as mutant 8; if public click.prompt defaulted to confirmation_prompt=True, existing single-input tests would already abort."
+    },
+    {
+     "mutant": 11,
+     "killable": false,
+     "reason": "This default is in the same non-runtime signature, which the public prompt always calls with explicit arguments, so it cannot be observed."
+    },
+    {
+     "mutant": 12,
+     "killable": false,
+     "reason": "This default is in the same non-runtime signature, so the public err default that the spec relies on is not affected."
+    },
+    {
+     "mutant": 13,
+     "killable": false,
+     "reason": "This default is in the same non-runtime signature, so the public show_choices behaviour is not affected."
+    }
+   ],
+   "status": "no new tests (all survivors judged not killable under the spec)"
+  }
+ ]
+}

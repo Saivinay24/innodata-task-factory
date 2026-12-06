@@ -1,0 +1,25 @@
+{
+ "edits": [
+  {
+   "path": "src/click/shell_completion.py",
+   "search": "import collections.abc as cabc\nimport os\n",
+   "replace": "import collections.abc as cabc\nimport json\nimport os\n"
+  },
+  {
+   "path": "src/click/shell_completion.py",
+   "search": "class _SourceVarsDict(t.TypedDict):",
+   "replace": "# Nushell external completer. The previously configured external\n# completer (if any) is kept and used for every other command. Each\n# output line from the program is a JSON record with ``value`` and\n# ``description`` fields, which is the format Nushell expects.\n_SOURCE_NUSHELL = \"\"\"\\\n# Nushell completion for %(prog_name)s\nlet %(complete_func)s_previous = ($env.config?.completions?.external?.completer?)\n\nlet %(complete_func)s = {|spans: list<string>|\n    if ($spans | is-empty) or (($spans | first) != \"%(prog_name)s\") {\n        if $%(complete_func)s_previous != null {\n            return (do $%(complete_func)s_previous $spans)\n        }\n        return null\n    }\n\n    let response = (with-env {\n        %(complete_var)s: \"nushell_complete\"\n        COMP_WORDS: ($spans | str join \" \")\n        COMP_CWORD: ((($spans | length) - 1) | into string)\n    } {\n        ^%(prog_name)s | complete\n    })\n\n    $response.stdout\n    | lines\n    | where {|line| ($line | str trim) != \"\" }\n    | each {|line| $line | from json }\n}\n\n$env.config.completions.external.enable = true\n$env.config.completions.external.completer = $%(complete_func)s\n\"\"\"\n\n\nclass _SourceVarsDict(t.TypedDict):"
+  },
+  {
+   "path": "src/click/shell_completion.py",
+   "search": "_available_shells: t.Final[dict[str, type[ShellComplete]]] = {\n    \"bash\": BashComplete,\n    \"fish\": FishComplete,\n",
+   "replace": "class NushellComplete(ShellComplete):\n    \"\"\"Shell completion for Nushell, using an external completer\n    closure that parses JSON records with ``value`` and\n    ``description`` fields.\n\n    .. versionadded:: 8.5.0\n    \"\"\"\n\n    name: t.ClassVar[str] = \"nushell\"\n    source_template: t.ClassVar[str] = _SOURCE_NUSHELL\n\n    def get_completion_args(self) -> tuple[list[str], str]:\n        cwords = split_arg_string(os.environ[\"COMP_WORDS\"])\n        cword = int(os.environ[\"COMP_CWORD\"])\n        args = cwords[1:cword]\n\n        try:\n            incomplete = cwords[cword]\n        except IndexError:\n            incomplete = \"\"\n\n        return args, incomplete\n\n    def format_completion(self, item: CompletionItem[str]) -> str:\n        # One JSON record per line; json.dumps escapes newlines so the\n        # line framing is never broken by multi-line help text.\n        return json.dumps({\"value\": item.value, \"description\": item.help or \"\"})\n\n\n_available_shells: t.Final[dict[str, type[ShellComplete]]] = {\n    \"bash\": BashComplete,\n    \"fish\": FishComplete,\n    \"nushell\": NushellComplete,\n"
+  },
+  {
+   "path": "src/click/shell_completion.py",
+   "search": "@t.overload\ndef get_completion_class(shell: t.Literal[\"zsh\"]) -> type[ZshComplete]: ...\n",
+   "replace": "@t.overload\ndef get_completion_class(shell: t.Literal[\"zsh\"]) -> type[ZshComplete]: ...\n@t.overload\ndef get_completion_class(shell: t.Literal[\"nushell\"]) -> type[NushellComplete]: ...\n"
+  }
+ ],
+ "notes": "Adds NushellComplete to shell_completion.py and pre-registers it as \"nushell\" in _available_shells. Because the existing shell_complete dispatcher is reused, nushell_source and nushell_complete work automatically, and unknown instructions or shells still exit with 1. get_completion_args copies the Bash/Zsh/PowerShell logic: split_arg_string on COMP_WORDS, int(COMP_CWORD), args = words[1:cword], and incomplete = words[cword] or \"\". KeyError and ValueError propagate unchanged. format_completion returns json.dumps({\"value\": ..., \"description\": help or \"\"}) with default settings, so key order is fixed, non-ASCII characters are escaped, newlines are escaped and type is omitted. The source template contains no literal % signs, so %-formatting is safe. It defines a Nushell closure named after the sanitized func_name. That closure runs the program via with-env, setting <complete_var>=nushell_complete, COMP_WORDS to the spans joined by spaces, and COMP_CWORD to len(spans)-1. It then drops empty lines of stdout, parses each remaining line with `from json`, and returns the records. The script installs the closure as $env.config.completions.external.completer. It saves any previously configured completer first and delegates to it for other commands, so existing completions are not clobbered. A typing overload for get_completion_class(\"nushell\") was added. Nothing new is exported from the top-level click package. I have not run the test suite or loaded the script in a real Nushell, so both still need checking."
+}

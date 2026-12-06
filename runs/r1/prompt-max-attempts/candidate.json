@@ -1,0 +1,21 @@
+{
+ "slug": "prompt-max-attempts",
+ "title": "Limit retry count for invalid prompt input",
+ "category": "interactive-prompt",
+ "primary_file": "src/click/termui.py",
+ "files": [
+  "src/click/termui.py",
+  "src/click/core.py"
+ ],
+ "summary": "click.prompt loops forever when the user keeps entering invalid values. Scripts fed through stdin can then hang, or fail with EOF only at the very end of input. Add max_prompt_attempts to click.prompt and to Option, defaulting to None (unlimited). After that many failed conversions, or confirmation mismatches, click raises BadParameter for options or Abort for plain prompts. The message is \"Too many invalid attempts (3).\" Each failed attempt still prints the usual error message, and a value of 0 or lower raises ValueError.",
+ "new_symbols": [
+  "max_prompt_attempts"
+ ],
+ "upstream": {
+  "ok": true,
+  "hits": {},
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_ref": "origin/main",
+  "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+ }
+}

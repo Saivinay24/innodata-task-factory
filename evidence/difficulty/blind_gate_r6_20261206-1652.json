@@ -1,0 +1,1766 @@
+{
+ "at": "20261206-1652",
+ "model": "opus",
+ "rows": [
+  {
+   "task": "command-aliases",
+   "model": "opus",
+   "rounds": [
+    {
+     "round": 0,
+     "instruction_chars": 9379,
+     "uncovered": [],
+     "lint": [],
+     "run": {
+      "task": "command-aliases",
+      "model": "opus",
+      "attempt": 1,
+      "files": [
+       "src/click/core.py",
+       "src/click/decorators.py",
+       "src/click/__init__.py"
+      ],
+      "cost_usd": 0.7047,
+      "calls": 2,
+      "fresh_calls": 2,
+      "error": null,
+      "patch_lines": 183,
+      "reward": 1.0,
+      "harbor_out": ".work/harbor_jobs_blind/command-aliases__opus-a1-r0__oracle__20261206-164630",
+      "seconds": 22.1,
+      "f2p_total": 17,
+      "f2p_passed": 17,
+      "failing": [],
+      "p2p_broken": [],
+      "f2p_log_tail": "ases\\n'\nE         \nE         - aliases\nE         + attribute\n\ntests/test_feature_command_aliases.py:143: AssertionError\n________________ test_constructor_attribute_reregistration_map _________________\n\n    def test_constructor_attribute_reregistration_map():\n        cli, remove, show = make_cli()\n        runner = CliRunner()\n        result = runner.invoke(cli, [\"--help\"])\n        assert result.exit_code == 0, result.output\n        assert \"Usage: cli [OPTIONS] COMMAND [ARGS]...\" in result.output\n        assert \"Commands:\\n\" in result.output\n        assert \"  remove (rm, del)  Remove a file.\\n\" in result.output\n        assert \"  show              Show files.\\n\" in result.output\n    \n        hidden_name = \"zzhidden\"\n        hidden_alias = \"qqalias\"\n        hidden_help = \"Unique hidden text.\"\n    \n        @click.group()\n        def g():\n            pass\n    \n        @g.command(command_aliases=[\"rm\"])\n        def remove():\n            \"\"\"Remove a file.\"\"\"\n    \n        @g.command(name=hidden_name, hidden=True, command_aliases=[hidden_alias])\n        def secret():\n            pass\n    \n        secret.help = hidden_help\n    \n        result = runner.invoke(g, [\"--help\"])\n        assert result.exit_code == 0, result.output\n        assert \"remove (rm)\" in result.output\n        assert hidden_name not in result.output\n        assert hidden_alias not in result.output\n        assert hidden_help not in result.output\n    \n        @click.command()\n        @click.option(\"--replaces\", type=int, default=0)\n        def cli(replaces):\n            click.echo(replaces * 2)\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"--replaces\", \"85\"])\n        assert result.exit_code == 0\n>       assert result.output == \"171\\n\"\nE       AssertionError: assert '170\\n' == '171\\n'\nE         \nE         - 171\nE         ?   ^\nE         + 170\nE         ?   ^\n\ntests/test_feature_command_aliases.py:302: AssertionError\n____________________________ test_default_preserves ____________________________\n\n    def test_default_preserves():\n        @click.command()\n        @click.argument(\"nested\")\n        def cli(nested):\n            click.echo(nested)\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"old\"])\n        assert result.exit_code == 0\n>       assert result.output == \"chained\\n\"\nE       AssertionError: assert 'old\\n' == 'chained\\n'\nE         \nE         - chained\nE         + old\n\ntests/test_feature_command_aliases.py:338: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_command_aliases.py::test_aliases_name_tuple - Asser...\nFAILED tests/test_feature_command_aliases.py::test_follow_aliases - Assertion...\nFAILED tests/test_feature_command_aliases.py::test_drops_preserves_defaults\nFAILED tests/test_feature_command_aliases.py::test_constructor_attribute_reregistration_map\nFAILED tests/test_feature_command_aliases.py::test_default_preserves - Assert...\n5 failed, 19 passed in 0.07s\n"
+     },
+     "classification": {
+      "label": "pass",
+      "spec_gap_tests": [],
+      "model_weakness": []
+     },
+     "coverage": {
+      "test_command_aliases_attribute_defaults_and_tuple": {
+       "checks": [
+        {
+         "behaviour": "Command without aliases has command_aliases == () and it is a tuple",
+         "source": "spec",
+         "quote": "The attribute is always a `tuple` of strings in the order given. It is `()` when no aliases were given.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "List of aliases is stored as a tuple in the given order",
+         "source": "spec",
+         "quote": "The attribute is always a `tuple` of strings in the order given.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Tuple of aliases keeps its order",
+         "source": "spec",
+         "quote": "The attribute is always a `tuple` of strings in the order given.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "click.Group accepts command_aliases and stores it as a tuple",
+         "source": "spec",
+         "quote": "`Group`, and any `Command` or `Group` subclass, accepts `command_aliases` through the keyword arguments it forwards to `Command`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Group without aliases has command_aliases == ()",
+         "source": "spec",
+         "quote": "It is `()` when no aliases were given.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "click.command, click.group, group.command and group.group decorators forward command_aliases and store it as a tuple",
+         "source": "spec",
+         "quote": "All of these decorators forward `command_aliases` to the created command, because they forward keyword arguments unchanged:",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_single_string_aliases_raises_type_error": {
+       "checks": [
+        {
+         "behaviour": "Command(..., command_aliases='rm') raises TypeError",
+         "source": "spec",
+         "quote": "Passing a single `str` as `command_aliases` raises `TypeError` with the message given in \"Exact messages\".",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "The TypeError message is exact",
+         "source": "spec",
+         "quote": "'command_aliases' must be a sequence of strings, not a single string.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "@click.command(command_aliases='rm') raises the same TypeError when the decorator is applied",
+         "source": "spec",
+         "quote": "All of these decorators forward `command_aliases` to the created command, because they forward keyword arguments unchanged:",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_invoke_via_alias_preserves_typed_name": {
+       "checks": [
+        {
+         "behaviour": "`cli rm a.txt` exits 0 and prints 'rm: a.txt'",
+         "source": "spec",
+         "quote": "`cli rm a.txt` prints `rm: a.txt` and exits with code 0.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Invoking via 'del' sets ctx.info_name to 'del'",
+         "source": "spec",
+         "quote": "The sub-context's `ctx.info_name` is the typed name.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "`cli remove a.txt` prints 'remove: a.txt'",
+         "source": "spec",
+         "quote": "`cli remove a.txt` prints `remove: a.txt`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "`cli rm --help` exits 0 and output starts with 'Usage: cli rm [OPTIONS] PATH'",
+         "source": "spec",
+         "quote": "`cli rm --help` starts with `Usage: cli rm [OPTIONS] PATH`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Parent ctx.invoked_subcommand is the typed alias",
+         "source": "spec",
+         "quote": "The parent's `ctx.invoked_subcommand` is also the typed name, for non-chained groups.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Sub-context command_path uses the typed alias ('top ls')",
+         "source": "spec",
+         "quote": "Values derived from `info_name` follow the typed name. These include `ctx.command_path` (and therefore the usage line, for example `Usage: cli rm [OPTIONS] PATH`), the auto env-var prefix, and the `default_map` sub-key lookup.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "prog_name sets the root name in command_path",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_help_shows_alias_labels": {
+       "checks": [
+        {
+         "behaviour": "Help exits 0 and contains the usage line 'Usage: cli [OPTIONS] COMMAND [ARGS]...'",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Help contains a 'Commands:' section",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Exact line '  remove (rm, del)  Remove a file.'",
+         "source": "spec",
+         "quote": "  remove (rm, del)  Remove a file.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Show line is padded to the alias-label column width",
+         "source": "spec",
+         "quote": "  show              Show files.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "A single alias is labelled 'remove (rm)'",
+         "source": "spec",
+         "quote": "Examples: `remove (rm)` and `remove (rm, del)`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Hidden command name, its alias and its help are absent from help",
+         "source": "spec",
+         "quote": "Hidden commands remain omitted, aliases included.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_listing_lookup_and_completion_exclude_aliases": {
+       "checks": [
+        {
+         "behaviour": "list_commands returns ['remove', 'show'] with no aliases",
+         "source": "spec",
+         "quote": "`Group.list_commands(ctx)` returns only primary names, sorted as before. Aliases never appear in it.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "group.commands keys are only primary names",
+         "source": "spec",
+         "quote": "`Group.commands` contains only primary names as keys.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "get_command resolves 'del', 'rm' and 'remove' to the remove command",
+         "source": "spec",
+         "quote": "`Group.get_command(ctx, name)` returns the command when `name` is either its registered primary name or one of its registered aliases.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "get_command('show') returns show",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "get_command('nope') returns None",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "remove.name stays 'remove'",
+         "source": "spec",
+         "quote": "`Command.name` is never changed by aliasing.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Shell completion with an empty prefix includes primary names and excludes aliases",
+         "source": "spec",
+         "quote": "Shell completion of subcommand names offers only primary names, not aliases.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Shell completion with prefix 'r' returns only ['remove'], not 'rm'",
+         "source": "spec",
+         "quote": "Shell completion of subcommand names offers only primary names, not aliases.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_add_command_conflicts_raise_and_leave_group_unchanged": {
+       "checks": [
+        {
+         "behaviour": "(a) An alias equal to another command's primary name raises ValueError",
+         "source": "spec",
+         "quote": "**(a)** An alias equals the primary name of a different command already registered in the group.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "(b) An alias equal to an existing alias raises ValueError, reporting the conflicting alias 'rm'",
+         "source": "spec",
+         "quote": "**(b)** An alias equals an alias already registered in the group for a different registration.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "(c) An alias equal to the registration name raises ValueError",
+         "source": "spec",
+         "quote": "**(c)** An alias equals the name under which this command is being registered.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "(d) A duplicate alias in the command's own aliases raises ValueError",
+         "source": "spec",
+         "quote": "**(d)** The same alias appears more than once in the command's own `command_aliases`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Alias-conflict message format",
+         "source": "spec",
+         "quote": "The alias '<alias>' of command '<name>' is already used by the command '<other>' in this group.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "In cases (c) and (d) <other> equals the registration name",
+         "source": "spec",
+         "quote": "(equal to `<name>` in cases (c) and (d))",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "(e) A name, implicit or explicit, equal to an existing alias raises ValueError",
+         "source": "spec",
+         "quote": "**(e)** The name being registered equals an alias already registered in the group for a different command.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Name-conflict message format",
+         "source": "spec",
+         "quote": "The command name '<name>' is already used as an alias of the command '<other>' in this group.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Names in messages use repr quoting",
+         "source": "spec",
+         "quote": "In these messages, names are rendered with Python `repr` quoting, for example `'rm'`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "After the error the group is unchanged (listing, commands, lookups); a failed replacement of 'remove' removes nothing",
+         "source": "spec",
+         "quote": "When `add_command` raises `ValueError`, the group is left completely unchanged. Neither the command nor any of its aliases are registered, and nothing is removed.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Invoking 'rm a.txt' still works after the failed registration",
+         "source": "spec",
+         "quote": "When `add_command` raises `ValueError`, the group is left completely unchanged.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_reregistration_replaces_and_drops_old_aliases": {
+       "checks": [
+        {
+         "behaviour": "Re-adding the same command under the same name succeeds and keeps its aliases",
+         "source": "spec",
+         "quote": "Re-adding the same command object under the same name therefore succeeds.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "A new command under the existing primary name replaces the old one",
+         "source": "spec",
+         "quote": "Re-registering a command under a primary name that is already registered still replaces the previous command, as before.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "The new command may reuse an alias of the replaced command ('rm')",
+         "source": "spec",
+         "quote": "Entries belonging to the registration being replaced (requirement 7) are not counted as conflicts.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "The new command's aliases resolve to it",
+         "source": "spec",
+         "quote": "The new command's aliases are then registered.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "The old alias 'del' resolves to None",
+         "source": "spec",
+         "quote": "The aliases belonging to the replaced command are removed from the group.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "list_commands stays ['remove', 'show']",
+         "source": "spec",
+         "quote": "Aliases never appear in it.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "The freed alias 'del' can be registered by another command",
+         "source": "spec",
+         "quote": "The aliases belonging to the replaced command are removed from the group.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "add_command with an explicit name registers under that name",
+         "source": "spec",
+         "quote": "`Group.add_command(cmd, name=None)` registers the command under `name`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "add_command with an explicit name also registers the aliases",
+         "source": "spec",
+         "quote": "It also registers every entry of `cmd.command_aliases` as an alias in that group.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "The alias is not in list_commands",
+         "source": "spec",
+         "quote": "Aliases never appear in it.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Invoking the new alias exits 0 and runs the callback",
+         "source": "spec",
+         "quote": "It runs exactly as if invoked by its primary name, with the same callback, parameters and result-callback behaviour.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_group_constructor_registers_aliases": {
+       "checks": [
+        {
+         "behaviour": "The list form of commands= registers aliases and lists primary names",
+         "source": "spec",
+         "quote": "Commands passed to the `Group(commands=...)` constructor have their aliases registered too. This applies to both the list form and the mapping form.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "commands keys are only primary names",
+         "source": "spec",
+         "quote": "`Group.commands` contains only primary names as keys.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "The mapping form registers under the mapping keys and registers aliases",
+         "source": "spec",
+         "quote": "Each entry is handled as if `add_command(cmd, name)` were called in iteration order, with the same conflict checks.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Invoking via an alias in the mapping-form group exits 0 and runs the callback",
+         "source": "spec",
+         "quote": "It runs exactly as if invoked by its primary name, with the same callback, parameters and result-callback behaviour.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "A conflicting alias in the constructor raises ValueError with the alias-conflict message",
+         "source": "spec",
+         "quote": "Each entry is handled as if `add_command(cmd, name)` were called in iteration order, with the same conflict checks.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Constructor conflict message text",
+         "source": "spec",
+         "quote": "The alias '<alias>' of command '<name>' is already used by the command '<other>' in this group.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_chained_and_nested_groups_with_aliases": {
+       "checks": [
+        {
+         "behaviour": "A chained group invokes subcommands via aliases mixed with primary names and exits 0",
+         "source": "spec",
+         "quote": "This works for both normal and chained groups.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "The result callback receives the return values in order",
+         "source": "spec",
+         "quote": "It runs exactly as if invoked by its primary name, with the same callback, parameters and result-callback behaviour.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "In a chained group, info_name is the typed alias 'b'",
+         "source": "spec",
+         "quote": "The sub-context's `ctx.info_name` is the typed name.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "A nested group alias plus a command alias invoke with options",
+         "source": "spec",
+         "quote": "It works for nested groups that have aliases.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Nested command_path is 'cli s l' via aliases",
+         "source": "spec",
+         "quote": "Values derived from `info_name` follow the typed name. These include `ctx.command_path` (and therefore the usage line, for example `Usage: cli rm [OPTIONS] PATH`), the auto env-var prefix, and the `default_map` sub-key lookup.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "The primary path 'cli sub lst' works with the default option value",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Group help shows the label 'sub (s)' for the subgroup",
+         "source": "spec",
+         "quote": "Help label format: `<name> (<alias1>, <alias2>, ...)`, for example `remove (rm, del)`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_envvar_prefix_and_default_map_follow_typed_name": {
+       "checks": [
+        {
+         "behaviour": "Invoking as 'rm' reads env var G_RM_FLAG",
+         "source": "spec",
+         "quote": "Values derived from `info_name` follow the typed name. These include `ctx.command_path` (and therefore the usage line, for example `Usage: cli rm [OPTIONS] PATH`), the auto env-var prefix, and the `default_map` sub-key lookup.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Invoking as 'remove' reads G_REMOVE_FLAG",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "default_map sub-key 'rm' is used when invoked as 'rm'",
+         "source": "spec",
+         "quote": "Values derived from `info_name` follow the typed name. These include `ctx.command_path` (and therefore the usage line, for example `Usage: cli rm [OPTIONS] PATH`), the auto env-var prefix, and the `default_map` sub-key lookup.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "default_map sub-key 'remove' is not used when invoked as 'rm' (option default kept)",
+         "source": "spec",
+         "quote": "Values derived from `info_name` follow the typed name. These include `ctx.command_path` (and therefore the usage line, for example `Usage: cli rm [OPTIONS] PATH`), the auto env-var prefix, and the `default_map` sub-key lookup.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_command_collection_normalize_and_unknown_command": {
+       "checks": [
+        {
+         "behaviour": "CommandCollection list_commands returns only primary names",
+         "source": "spec",
+         "quote": "Its `list_commands` still contains only primary names.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "CommandCollection get_command resolves a source group's alias",
+         "source": "spec",
+         "quote": "`CommandCollection` resolves aliases registered in any of its source groups, because it delegates lookup to those sources.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Invoking the CommandCollection via an alias exits 0 with info_name 'del'",
+         "source": "spec",
+         "quote": "The sub-context's `ctx.info_name` is the typed name.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "token_normalize_func maps 'RM' to alias 'rm' and invokes the command",
+         "source": "spec",
+         "quote": "If the raw token does not match, the normalized token is looked up among both names and aliases.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "An unknown command exits 2 with \"Error: No such command 'nope'.\"",
+         "source": "spec",
+         "quote": "It exits with code 2 and prints `Error: No such command '<name>'.`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      }
+     }
+    }
+   ],
+   "instruction_repaired": false,
+   "final_label": "pass",
+   "final_reward": 1.0,
+   "latent_uncovered_passed": []
+  },
+  {
+   "task": "help-first-column-max",
+   "model": "opus",
+   "rounds": [
+    {
+     "round": 0,
+     "instruction_chars": 6921,
+     "uncovered": [],
+     "lint": [],
+     "run": {
+      "task": "help-first-column-max",
+      "model": "opus",
+      "attempt": 1,
+      "files": [
+       "src/click/core.py",
+       "src/click/formatting.py",
+       "src/click/__init__.py"
+      ],
+      "cost_usd": 0.566,
+      "calls": 2,
+      "fresh_calls": 2,
+      "error": null,
+      "patch_lines": 119,
+      "reward": 1.0,
+      "harbor_out": ".work/harbor_jobs_blind/help-first-column-max__opus-a1-r0__oracle__20261206-164821",
+      "seconds": 22.8,
+      "f2p_total": 11,
+      "f2p_passed": 11,
+      "failing": [],
+      "p2p_broken": [],
+      "f2p_log_tail": "lumn_max\": 40, \"terminal_width\": 80}\n        )\n        def grp():\n            pass\n    \n        @grp.command(context_settings={\"help_first_column_max\": 10})\n        @click.option(\"--a-really-very-long-option-name\", help=\"Some help.\")\n        @click.pass_context\n        def sub(ctx, a_really_very_long_option_name):\n            click.echo(repr(ctx.help_first_column_max))\n    \n        runner = CliRunner()\n        result = runner.invoke(grp, [\"sub\"])\n        assert result.exit_code == 0, result.output\n        assert result.output.strip() == \"10\"\n    \n        result = runner.invoke(grp, [\"sub\", \"--help\"])\n        assert result.exit_code == 0\n        # first column = min(37, 10) + 2 = 12, plus indent 2 -> description at 14\n        assert (\n            \"  --a-really-very-long-option-name TEXT\\n\" + \" \" * 14 + \"Some help.\\n\"\n        ) in result.output\n    \n        @click.command()\n        @click.option(\"--commands\", type=int, default=0)\n        def cli(commands):\n            click.echo(commands * 7)\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"--commands\", \"36\"])\n        assert result.exit_code == 0\n>       assert result.output == \"259\\n\"\nE       AssertionError: assert '252\\n' == '259\\n'\nE         \nE         - 259\nE         ?   ^\nE         + 252\nE         ?   ^\n\ntests/test_feature_help_first_column_max.py:106: AssertionError\n______________________ test_invalid_column_section_output ______________________\n\n    def test_invalid_column_section_output():\n        @click.command()\n        @click.argument(\"own\")\n        def cli(own):\n            click.echo(own)\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"inherited\"])\n        assert result.exit_code == 0\n>       assert result.output == \"make\\n\"\nE       AssertionError: assert 'inherited\\n' == 'make\\n'\nE         \nE         - make\nE         + inherited\n\ntests/test_feature_help_first_column_max.py:199: AssertionError\n____________________ test_formatter_own_invalid_constructor ____________________\n\n    def test_formatter_own_invalid_constructor():\n        @click.command()\n        @click.option(\"--one\", type=int, default=0)\n        def cli(one):\n            click.echo(one * 7)\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"--one\", \"27\"])\n        assert result.exit_code == 0\n>       assert result.output == \"194\\n\"\nE       AssertionError: assert '189\\n' == '194\\n'\nE         \nE         - 194\nE         ?   -\nE         + 189\nE         ?  +\n\ntests/test_feature_help_first_column_max.py:282: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_help_first_column_max.py::test_attribute_commands_inherited\nFAILED tests/test_feature_help_first_column_max.py::test_formatter_help_own\nFAILED tests/test_feature_help_first_column_max.py::test_invalid_column_section_output\nFAILED tests/test_feature_help_first_column_max.py::test_formatter_own_invalid_constructor\n4 failed, 13 passed in 0.04s\n"
+     },
+     "classification": {
+      "label": "pass",
+      "spec_gap_tests": [],
+      "model_weakness": []
+     },
+     "coverage": {
+      "test_default_help_output_unchanged": {
+       "checks": [
+        {
+         "behaviour": "exit code 0 for --help",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "default Options layout: long option on its own line, description at column 34, --help padded to column 34",
+         "source": "spec",
+         "quote": "When `help_first_column_max` is not provided anywhere, all rendered help output is byte-for-byte identical to the output before this change.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Context without setting and without parent has help_first_column_max == 30",
+         "source": "spec",
+         "quote": "Otherwise it is `30`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "help_first_column_max is an int",
+         "source": "spec",
+         "quote": "Every context exposes the resolved value as the attribute `Context.help_first_column_max`, which is always an `int`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_widened_column_via_context_settings": {
+       "checks": [
+        {
+         "behaviour": "setting accepted via context_settings",
+         "source": "spec",
+         "quote": "through a command's `context_settings` dict;",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exit code 0 for --help",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "long option and description on one line with two-space gap",
+         "source": "spec",
+         "quote": "--a-really-very-long-option-name TEXT  Some help.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "--help description aligned to column 41",
+         "source": "spec",
+         "quote": "(The description column starts at column 41.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "terminal_width 80 gives formatter width 78",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_constructor_and_make_formatter_and_min_value_one": {
+       "checks": [
+        {
+         "behaviour": "constructor accepts help_first_column_max=40",
+         "source": "spec",
+         "quote": "directly to the `Context` constructor;",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "explicit value 40 is stored on the context",
+         "source": "spec",
+         "quote": "If a value is explicitly given (not `None`), that value is used.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "make_formatter returns a click.HelpFormatter",
+         "source": "spec",
+         "quote": "`click.Context.make_formatter() -> HelpFormatter`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "formatter.col_max equals the context's help_first_column_max (40)",
+         "source": "spec",
+         "quote": "`Context.make_formatter()` creates the formatter as `formatter_class(width=..., max_width=..., col_max=self.help_first_column_max)`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "default context formatter has col_max 30",
+         "source": "spec",
+         "quote": "Otherwise it is `30`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "value 1 is accepted and no error is raised",
+         "source": "spec",
+         "quote": "The value `1` is valid.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_inherited_by_subcommand_and_child_contexts": {
+       "checks": [
+        {
+         "behaviour": "exit code 0 when invoking the subcommand",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "subcommand context inherits 40 from group context_settings",
+         "source": "spec",
+         "quote": "This makes it inherited by subcontexts, including subcommand contexts and contexts created by `Context.invoke`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "child Context(parent=...) inherits 17 from parent",
+         "source": "spec",
+         "quote": "Otherwise, if the context has a parent, the parent's `help_first_column_max` is used.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "explicit value 5 on child overrides parent's 17",
+         "source": "spec",
+         "quote": "If a value is explicitly given (not `None`), that value is used.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_inherited_through_context_invoke": {
+       "checks": [
+        {
+         "behaviour": "exit code 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "context created by ctx.invoke inherits 40",
+         "source": "spec",
+         "quote": "This makes it inherited by subcontexts, including subcommand contexts and contexts created by `Context.invoke`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_subcommand_own_setting_overrides_parent": {
+       "checks": [
+        {
+         "behaviour": "exit code 0 when invoking sub and sub --help",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "subcommand's own context_settings value 10 overrides group's 40",
+         "source": "spec",
+         "quote": "A subcommand whose own `context_settings` contains `help_first_column_max` uses its own value.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Options section uses the context's value as first-column max",
+         "source": "spec",
+         "quote": "The \"Options\" section, the \"Positional arguments\" section, and a group's \"Commands\" section all use the context's `help_first_column_max` as the first-column maximum.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "first column width is min(37,10)+2 = 12, so with indent 2 the description starts at column 14",
+         "source": "spec",
+         "quote": "The first column width is `min(longest term length, col_max) + col_spacing`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "long term on its own line, description on the next line",
+         "source": "spec",
+         "quote": "A term longer than `col_max` is written on its own line, and its description starts on the next line, indented to the second column.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_invalid_value_in_constructor_raises_value_error": {
+       "checks": [
+        {
+         "behaviour": "values 0 and -5 raise ValueError at construction",
+         "source": "spec",
+         "quote": "If the explicitly given value is less than `1` (for example `0` or `-5`), constructing the `Context` raises `ValueError` with the message given in \"Exact messages\".",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact message text with value interpolated",
+         "source": "spec",
+         "quote": "help_first_column_max must be at least 1, got {value}.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exception is not a ClickException",
+         "source": "spec",
+         "quote": "The error is a plain `ValueError` and not a Click usage error.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_invalid_value_via_main_and_context_settings_propagates": {
+       "checks": [
+        {
+         "behaviour": "main() accepts help_first_column_max as an extra kwarg",
+         "source": "spec",
+         "quote": "as an extra keyword argument to `Command.main()` / `Command.make_context()`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "ValueError propagates from main() even with standalone_mode=True",
+         "source": "spec",
+         "quote": "It propagates to the caller, even in standalone mode.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact message for 0 and -5",
+         "source": "spec",
+         "quote": "help_first_column_max must be at least 1, got {value}.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "invalid value from context_settings raises at context creation, before the callback runs ('ran' absent)",
+         "source": "spec",
+         "quote": "The check happens at context creation, so it also fires inside `make_context` / `main()` when the value comes from `context_settings`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "CliRunner captures the exception in result.exception",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exit code not 2 and no 'Error:' in output",
+         "source": "spec",
+         "quote": "It is not converted into an `Error:` line or exit code 2.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "make_context raises ValueError for invalid context_settings value",
+         "source": "spec",
+         "quote": "The check happens at context creation, so it also fires inside `make_context` / `main()` when the value comes from `context_settings`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_help_formatter_col_max_attribute_and_write_dl": {
+       "checks": [
+        {
+         "behaviour": "HelpFormatter accepts col_max and stores it as an attribute",
+         "source": "spec",
+         "quote": "`click.HelpFormatter` accepts a new keyword argument `col_max: int = 30` and stores it as the attribute `HelpFormatter.col_max`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "write_dl without col_max uses the attribute (10)",
+         "source": "spec",
+         "quote": "When `col_max` is `None` (the default), the formatter's `col_max` attribute is used as the first-column maximum.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "first column = 12; --help padded to 12",
+         "source": "spec",
+         "quote": "The first column width is `min(longest term length, col_max) + col_spacing`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "long term on its own line, description indented 12 on the next line",
+         "source": "spec",
+         "quote": "A term longer than `col_max` is written on its own line, and its description starts on the next line, indented to the second column.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "importable as click.formatting.HelpFormatter",
+         "source": "spec",
+         "quote": "Also importable as `click.formatting.HelpFormatter`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "explicit write_dl col_max=40 overrides attribute 10 (first column 39)",
+         "source": "spec",
+         "quote": "When an explicit integer is passed, it takes precedence over the attribute.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "default HelpFormatter col_max is 30",
+         "source": "spec",
+         "quote": "`click.HelpFormatter` accepts a new keyword argument `col_max: int = 30` and stores it as the attribute `HelpFormatter.col_max`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_group_commands_section_uses_setting": {
+       "checks": [
+        {
+         "behaviour": "exit code 0 for group --help",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'Commands:' heading present",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Commands section uses help_first_column_max=40, so the name and help are on one line with a two-space gap",
+         "source": "spec",
+         "quote": "The \"Options\" section, the \"Positional arguments\" section, and a group's \"Commands\" section all use the context's `help_first_column_max` as the first-column maximum.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "default: 34-char command name on its own line, help at column 34",
+         "source": "spec",
+         "quote": "When `help_first_column_max` is not provided anywhere, all rendered help output is byte-for-byte identical to the output before this change.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      }
+     }
+    }
+   ],
+   "instruction_repaired": false,
+   "final_label": "pass",
+   "final_reward": 1.0,
+   "latent_uncovered_passed": []
+  },
+  {
+   "task": "multiple-occurrence-bounds",
+   "model": "opus",
+   "rounds": [
+    {
+     "round": 0,
+     "instruction_chars": 6541,
+     "uncovered": [],
+     "lint": [],
+     "run": {
+      "task": "multiple-occurrence-bounds",
+      "model": "opus",
+      "attempt": 1,
+      "files": [
+       "src/click/core.py",
+       "src/click/__init__.py"
+      ],
+      "cost_usd": 0.5542,
+      "calls": 2,
+      "fresh_calls": 2,
+      "error": null,
+      "patch_lines": 104,
+      "reward": 1.0,
+      "harbor_out": ".work/harbor_jobs_blind/multiple-occurrence-bounds__opus-a1-r0__oracle__20261206-165010",
+      "seconds": 23.1,
+      "f2p_total": 12,
+      "f2p_passed": 12,
+      "failing": [],
+      "p2p_broken": [],
+      "f2p_log_tail": "):\n    \n            @click.command()\n            @click.option(\"--tag\", max_occurrences=3)\n            def cli(tag):\n                pass\n    \n        @click.command()\n        @click.argument(\"without\")\n        def cli(without):\n            click.echo(without)\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"too\"])\n        assert result.exit_code == 0\n>       assert result.output == \"error\\n\"\nE       AssertionError: assert 'too\\n' == 'error\\n'\nE         \nE         - error\nE         + too\n\ntests/test_feature_multiple_occurrence_bounds.py:181: AssertionError\n_______________________________ test_takes_error _______________________________\n\n    def test_takes_error():\n        calls = []\n    \n        def cb(ctx, param, value):\n            calls.append(value)\n            return value\n    \n        @click.command()\n        @click.option(\n            \"--num\",\n            type=int,\n            multiple=True,\n            min_occurrences=2,\n            max_occurrences=2,\n            callback=cb,\n        )\n        def cli(num):\n            click.echo(repr(num))\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"--num\", \"1\"])\n        assert result.exit_code == 2\n        assert \"requires at least 2 values, got 1\" in result.output\n        assert calls == []\n    \n        result = runner.invoke(cli, [\"--num\", \"1\", \"--num\", \"2\"])\n        assert result.exit_code == 0, result.output\n        assert calls == [(1, 2)]\n        assert repr((1, 2)) in result.output\n    \n        @click.command()\n        @click.argument(\"few\")\n        def cli(few):\n            click.echo(few)\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"within\"])\n        assert result.exit_code == 0\n>       assert result.output == \"attributes\\n\"\nE       AssertionError: assert 'within\\n' == 'attributes\\n'\nE         \nE         - attributes\nE         + within\n\ntests/test_feature_multiple_occurrence_bounds.py:267: AssertionError\n_______________________ test_none_attributes_precedence ________________________\n\n    def test_none_attributes_precedence():\n        @click.command()\n        @click.option(\"--fail\", type=int, default=0)\n        def cli(fail):\n            click.echo(fail * 2)\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"--fail\", \"32\"])\n        assert result.exit_code == 0\n>       assert result.output == \"67\\n\"\nE       AssertionError: assert '64\\n' == '67\\n'\nE         \nE         - 67\nE         + 64\n\ntests/test_feature_multiple_occurrence_bounds.py:308: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_multiple_occurrence_bounds.py::test_callback_does_are\nFAILED tests/test_feature_multiple_occurrence_bounds.py::test_than_callback_tuple_required\nFAILED tests/test_feature_multiple_occurrence_bounds.py::test_takes_error - A...\nFAILED tests/test_feature_multiple_occurrence_bounds.py::test_none_attributes_precedence\n4 failed, 14 passed in 0.04s\n"
+     },
+     "classification": {
+      "label": "pass",
+      "spec_gap_tests": [],
+      "model_weakness": []
+     },
+     "coverage": {
+      "test_attributes_stored_and_default_to_none": {
+       "checks": [
+        {
+         "behaviour": "Option accepts min_occurrences/max_occurrences keyword parameters",
+         "source": "spec",
+         "quote": "`click.Option` (and therefore `@click.option`) accepts two new keyword parameters, `min_occurrences` and `max_occurrences`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "min_occurrences=2 and max_occurrences=3 are stored as attributes unchanged",
+         "source": "spec",
+         "quote": "Both values are stored unchanged on the option instance as the attributes `min_occurrences` and `max_occurrences`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Both attributes default to None when not passed",
+         "source": "spec",
+         "quote": "Both are `int | None` and default to `None`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "click.core.Option accepts the parameters; the unset bound is None",
+         "source": "spec",
+         "quote": "Both are keyword parameters of `click.Option` (importable as `click.Option` and `click.core.Option`).",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Explicit None for both, without multiple, raises no error and stores None",
+         "source": "spec",
+         "quote": "Passing `None` explicitly is always allowed, with or without `multiple`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "min == max (2, 2) is accepted and stored",
+         "source": "spec",
+         "quote": "`min_occurrences == max_occurrences` is allowed.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Zero bounds (0, 0) are accepted with no error and stored",
+         "source": "spec",
+         "quote": "No other validation of the integers is required, for example of zero or negative values.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_declaration_errors_without_multiple": {
+       "checks": [
+        {
+         "behaviour": "min_occurrences without multiple raises TypeError at construction",
+         "source": "spec",
+         "quote": "If `min_occurrences` is not `None` and `multiple` is not `True`, raise `TypeError`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Exact min TypeError message",
+         "source": "spec",
+         "quote": "'min_occurrences' is only valid with 'multiple'.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "max_occurrences without multiple raises TypeError at construction",
+         "source": "spec",
+         "quote": "If `max_occurrences` is not `None` and `multiple` is not `True`, raise `TypeError`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Exact max TypeError message",
+         "source": "spec",
+         "quote": "'max_occurrences' is only valid with 'multiple'.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Both invalid without multiple: the min error is raised",
+         "source": "spec",
+         "quote": "If both bounds are invalid without `multiple`, the `min_occurrences` error is raised first.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "@click.option forwards max_occurrences",
+         "source": "spec",
+         "quote": "They are forwarded by `click.option(...)`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Error is raised when the decorator is applied, not at invocation",
+         "source": "spec",
+         "quote": "are raised when the `Option` is constructed, which is when the decorator is applied",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_declaration_error_min_greater_than_max": {
+       "checks": [
+        {
+         "behaviour": "multiple=True with min > max raises ValueError at construction",
+         "source": "spec",
+         "quote": "If both are given and neither error above applies, but `min_occurrences > max_occurrences`, raise `ValueError`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Exact ValueError message",
+         "source": "spec",
+         "quote": "'min_occurrences' cannot be greater than 'max_occurrences'.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_within_range_succeeds": {
+       "checks": [
+        {
+         "behaviour": "Count equal to min (2) is accepted with exit 0",
+         "source": "spec",
+         "quote": "If `min_occurrences` is set and the count is less than it, raise `click.BadParameter`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Count equal to max (3) is accepted with exit 0, so the bound is inclusive",
+         "source": "spec",
+         "quote": "If `max_occurrences` is set and the count is greater than it, raise `click.BadParameter`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Command receives the tuple and echoes its repr",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_too_few_and_zero_occurrences": {
+       "checks": [
+        {
+         "behaviour": "Too few values gives exit code 2",
+         "source": "spec",
+         "quote": "Exit code 2.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Output contains the Usage line",
+         "source": "spec",
+         "quote": "Usage: cli [OPTIONS]",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Output contains the help hint line",
+         "source": "spec",
+         "quote": "Try 'cli --help' for help.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Exact error line for 1 of min 2",
+         "source": "spec",
+         "quote": "Error: Invalid value for '--tag': requires at least 2 values, got 1",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "No occurrences gives exit 2 and 'got 0' attributed to --tag",
+         "source": "spec",
+         "quote": "If the option is not given anywhere, its value is the empty tuple. With `min_occurrences=2`, this is an error reporting `got 0`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_too_many_with_multiple_names_and_singular": {
+       "checks": [
+        {
+         "behaviour": "Mixed -t/--tag occurrences are counted together; 4 > 3 gives exit 2 and the 'at most' message",
+         "source": "spec",
+         "quote": "`requires at most {max} values, got {count}`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Output contains the Usage line",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Hint joins multiple option names as '-t' / '--tag'",
+         "source": "spec",
+         "quote": "When the option has several names, the hint joins them as usual, for example `'-t' / '--tag'`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Singular message for max 1",
+         "source": "spec",
+         "quote": "`requires at most 1 value, got 2`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Singular message for min 1 with zero occurrences, exit 2",
+         "source": "spec",
+         "quote": "`requires at least 1 value, got 0`",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_envvar_and_auto_envvar_sources_are_validated": {
+       "checks": [
+        {
+         "behaviour": "Envvar value is whitespace-split into multiple values",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Envvar-provided values are validated: 4 > max 3 gives exit 2",
+         "source": "spec",
+         "quote": "The same applies when the values come from an envvar",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Exact error line for an envvar source",
+         "source": "spec",
+         "quote": "Error: Invalid value for '--tag': requires at most 3 values, got 4",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Envvar within range succeeds with the tuple",
+         "source": "spec",
+         "quote": "an environment variable (including auto envvar prefix)",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Auto envvar prefix value is validated: 1 < min 2",
+         "source": "spec",
+         "quote": "an environment variable (including auto envvar prefix)",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Auto envvar name APP_TAG resolution and the single value 'x'",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_default_and_default_map_sources_are_validated": {
+       "checks": [
+        {
+         "behaviour": "Option default is validated: 1 < min 2 gives exit 2 with the exact line",
+         "source": "spec",
+         "quote": "the command line, an environment variable (including auto envvar prefix), `default_map`, the option's `default`, or an interactive prompt.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Exact error line for a default source",
+         "source": "spec",
+         "quote": "Error: Invalid value for '--tag': requires at least 2 values, got 1",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "default_map value is validated: 4 > max 3 gives exit 2",
+         "source": "spec",
+         "quote": "`default_map`, the option's `default`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "default_map within range succeeds with the converted tuple",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_required_check_takes_precedence": {
+       "checks": [
+        {
+         "behaviour": "required=True with nothing given gives exit 2 and 'Missing option'",
+         "source": "spec",
+         "quote": "Exception: when `required=True` and the value is missing, the existing `Missing option` error is raised instead.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "The occurrence message is absent",
+         "source": "spec",
+         "quote": "The required check takes precedence over the occurrence check.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_callback_not_called_on_failure_and_receives_converted_tuple": {
+       "checks": [
+        {
+         "behaviour": "Failure gives exit 2 with 'requires at least 2 values, got 1'",
+         "source": "spec",
+         "quote": "`requires at least {min} values, got {count}`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Callback is not invoked when the check fails",
+         "source": "spec",
+         "quote": "If the check fails, the callback is not invoked.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Callback receives the type-converted tuple (1, 2) on success",
+         "source": "spec",
+         "quote": "The occurrence check runs after type conversion and after the required check, and before the user `callback`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Callback is called once with the tuple and its return value reaches the command",
+         "source": "spec",
+         "quote": "If it passes, the callback receives the tuple as usual.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_nargs_occurrences_counted_as_one_each": {
+       "checks": [
+        {
+         "behaviour": "Each nargs=2 occurrence counts as one value; 2 occurrences succeed with nested int tuples",
+         "source": "spec",
+         "quote": "For `multiple=True` with `nargs > 1`, each occurrence is one inner tuple and counts as one value.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "4 occurrences > max 3 gives exit 2 and the exact line 'got 4'",
+         "source": "spec",
+         "quote": "Error: Invalid value for '--tag': requires at most 3 values, got 4",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_resilient_parsing_does_not_fail": {
+       "checks": [
+        {
+         "behaviour": "Too few and too many values do not raise in resilient_parsing make_context",
+         "source": "spec",
+         "quote": "In resilient parsing mode, for example during shell completion, an occurrence violation does not fail.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Non-resilient make_context raises click.BadParameter directly",
+         "source": "spec",
+         "quote": "If `min_occurrences` is set and the count is less than it, raise `click.BadParameter`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      }
+     }
+    }
+   ],
+   "instruction_repaired": false,
+   "final_label": "pass",
+   "final_reward": 1.0,
+   "latent_uncovered_passed": []
+  },
+  {
+   "task": "complete-deprecated-items",
+   "model": "opus",
+   "rounds": [
+    {
+     "round": 0,
+     "instruction_chars": 7196,
+     "uncovered": [],
+     "lint": [],
+     "run": {
+      "task": "complete-deprecated-items",
+      "model": "opus",
+      "attempt": 1,
+      "files": [
+       "src/click/core.py",
+       "src/click/shell_completion.py",
+       "src/click/__init__.py"
+      ],
+      "cost_usd": 0.642,
+      "calls": 2,
+      "fresh_calls": 2,
+      "error": null,
+      "patch_lines": 174,
+      "reward": 1.0,
+      "harbor_out": ".work/harbor_jobs_blind/complete-deprecated-items__opus-a1-r0__oracle__20261206-165210",
+      "seconds": 23.0,
+      "f2p_total": 10,
+      "f2p_passed": 10,
+      "failing": [],
+      "p2p_broken": [],
+      "f2p_log_tail": "cli(per):\n            click.echo(per)\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"chained\"])\n        assert result.exit_code == 0\n>       assert result.output == \"hide\\n\"\nE       AssertionError: assert 'chained\\n' == 'hide\\n'\nE         \nE         - hide\nE         + chained\n\ntests/test_feature_complete_deprecated_items.py:61: AssertionError\n__________________________ test_completion_show_uses ___________________________\n\n    def test_completion_show_uses():\n        @click.command()\n        @click.option(\"--hidden\", default=\"items\")\n        def cli(hidden):\n            click.echo(hidden)\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [])\n        assert result.exit_code == 0\n>       assert result.output == \"per\\n\"\nE       AssertionError: assert 'items\\n' == 'per\\n'\nE         \nE         - per\nE         + items\n\ntests/test_feature_complete_deprecated_items.py:77: AssertionError\n___________________ test_explicit_default_prefix_subcommands ___________________\n\n    def test_explicit_default_prefix_subcommands():\n        def build(sub_settings):\n            @click.group(chain=True, context_settings={\"complete_deprecated_items\": \"hide\"})\n            def cli():\n                pass\n    \n            @cli.command(context_settings=sub_settings)\n            def first():\n                pass\n    \n            @cli.command(deprecated=True)\n            def old():\n                pass\n    \n            @cli.command()\n            def new():\n                pass\n    \n            return cli\n    \n        result = _complete(build({}), \"cli first \", 2)\n        assert result.exit_code == 0\n        lines = result.output.splitlines()\n        assert \"plain,new\" in lines\n        assert \"plain,old\" not in lines\n    \n        result = _complete(build({}), \"cli first old\", 2)\n        assert result.exit_code == 0\n        assert \"plain,old\" in result.output.splitlines()\n    \n        result = _complete(build({\"complete_deprecated_items\": \"show\"}), \"cli first \", 2)\n        assert result.exit_code == 0\n        lines = result.output.splitlines()\n        assert \"plain,old\" in lines\n        assert \"plain,new\" in lines\n    \n        @click.command()\n        @click.option(\"--mode\", default=\"default\")\n        def cli(mode):\n            click.echo(mode)\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [])\n        assert result.exit_code == 0\n>       assert result.output == \"settings\\n\"\nE       AssertionError: assert 'default\\n' == 'settings\\n'\nE         \nE         - settings\nE         + default\n\ntests/test_feature_complete_deprecated_items.py:167: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_complete_deprecated_items.py::test_items_option_mark\nFAILED tests/test_feature_complete_deprecated_items.py::test_completion_show_uses\nFAILED tests/test_feature_complete_deprecated_items.py::test_explicit_default_prefix_subcommands\n3 failed, 13 passed in 0.05s\n"
+     },
+     "classification": {
+      "label": "pass",
+      "spec_gap_tests": [],
+      "model_weakness": []
+     },
+     "coverage": {
+      "test_context_default_inheritance_and_context_settings": {
+       "checks": [
+        {
+         "behaviour": "Root Context with no value resolves complete_deprecated_items to 'show'",
+         "source": "spec",
+         "quote": "If the value is `None` and there is no parent context, the value is `\"show\"`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Child context with no value inherits the parent's resolved 'show'",
+         "source": "spec",
+         "quote": "If the value is `None` and there is a parent context, the parent's resolved value is inherited.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "An explicit 'mark' value is stored on the attribute complete_deprecated_items",
+         "source": "spec",
+         "quote": "The resolved value is stored on the context as the attribute `complete_deprecated_items`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Child and grandchild contexts inherit 'mark' from the root",
+         "source": "spec",
+         "quote": "If the value is `None` and there is a parent context, the parent's resolved value is inherited.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "An explicit 'hide' on a child overrides the parent's 'mark'",
+         "source": "spec",
+         "quote": "It then applies to that command's context and to every descendant context that does not override it.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "context_settings on a single command sets the value through make_context",
+         "source": "spec",
+         "quote": "The setting can also be supplied through a command's `context_settings`",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_hide_subcommands_and_options_end_to_end": {
+       "checks": [
+        {
+         "behaviour": "Completion run exits with code 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "In 'hide' mode with an empty incomplete value, only 'plain,new' is output and deprecated 'old' is left out",
+         "source": "spec",
+         "quote": "When a group completes subcommand names, a deprecated subcommand is left out.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Incomplete 'old' exactly equal to the deprecated subcommand still offers 'plain,old'",
+         "source": "spec",
+         "quote": "The exception is when the incomplete value is exactly equal to that subcommand's name.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Option completion '--' leaves out deprecated --old and keeps --name",
+         "source": "spec",
+         "quote": "Completing options of `old` with `--` leaves out `--old` but keeps the others:",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Remaining options appear as --name then --help, so help is kept and order is preserved",
+         "source": "spec",
+         "quote": "Non-deprecated items are unaffected, including the automatic help option. Their order is unchanged.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_mark_zsh_end_to_end": {
+       "checks": [
+        {
+         "behaviour": "Completion run exits with code 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Non-deprecated 'new' keeps help 'New thing.'",
+         "source": "spec",
+         "quote": "Non-deprecated items keep their help unchanged.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Deprecated subcommand 'old' gets help '(Deprecated) (DEPRECATED)'",
+         "source": "spec",
+         "quote": "(Deprecated) (DEPRECATED)",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Order is unchanged: 'new' comes before 'old'",
+         "source": "spec",
+         "quote": "All items appear exactly as with `\"show\"`, in the same order.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Completing '--o' gives deprecated option help '(Deprecated) Old. (DEPRECATED)'",
+         "source": "spec",
+         "quote": "Completing `--o` within `old` gives an option item with help `(Deprecated) Old. (DEPRECATED)`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_show_default_is_identical_to_explicit_show": {
+       "checks": [
+        {
+         "behaviour": "Default context gives the same subcommand triples as explicit 'show'",
+         "source": "spec",
+         "quote": "If the value is `None` and there is no parent context, the value is `\"show\"`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'show' offers both 'new' and 'old' in current order, as current behaviour",
+         "source": "spec",
+         "quote": "Completion results are identical to current behaviour:",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Option triples are identical under default and explicit 'show', and include deprecated --old",
+         "source": "spec",
+         "quote": "Completion results are identical to current behaviour:",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'mark' keeps the same values, types and order as default",
+         "source": "spec",
+         "quote": "All items appear exactly as with `\"show\"`, in the same order.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_mark_prefix_rules_relative_to_show": {
+       "checks": [
+        {
+         "behaviour": "Subcommand values and order are identical between 'show' and 'mark'",
+         "source": "spec",
+         "quote": "All items appear exactly as with `\"show\"`, in the same order.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Types are unchanged in 'mark'; only help differs",
+         "source": "spec",
+         "quote": "The only difference is the `help` of each `CompletionItem` for a deprecated command or option:",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Deprecated command with non-empty show help H gets help '(Deprecated) ' + H (covers deprecated=True and deprecated=reason)",
+         "source": "spec",
+         "quote": "If the existing help text is a non-empty string `H`, the new help is `\"(Deprecated) \" + H`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "A command with deprecated='' is not treated as deprecated, so its help is unchanged",
+         "source": "spec",
+         "quote": "A command counts as deprecated when its `deprecated` attribute is truthy, meaning `True` or a non-empty string.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Non-deprecated commands and options keep help unchanged",
+         "source": "spec",
+         "quote": "Non-deprecated items keep their help unchanged.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Option values and order are identical between 'show' and 'mark'",
+         "source": "spec",
+         "quote": "All items appear exactly as with `\"show\"`, in the same order.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Deprecated options (True or a reason) count as deprecated",
+         "source": "spec",
+         "quote": "An option counts as deprecated under the same rule.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Deprecated option with None or empty help gets exactly '(Deprecated)'",
+         "source": "spec",
+         "quote": "If the existing help is `None` or empty, the new help is exactly `\"(Deprecated)\"`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Deprecated option with help H gets '(Deprecated) ' + H, and the result starts with '(Deprecated)'",
+         "source": "spec",
+         "quote": "If the existing help text is a non-empty string `H`, the new help is `\"(Deprecated) \" + H`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_hide_option_names_per_name_exact_match": {
+       "checks": [
+        {
+         "behaviour": "With '--' in 'hide' mode, all names of deprecated options (--old, --old-x, --legacy, --no-legacy) are left out, giving ['--name', '--help']",
+         "source": "spec",
+         "quote": "This covers both its primary and secondary option strings.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Order of the remaining options is unchanged and --help is kept",
+         "source": "spec",
+         "quote": "Non-deprecated items are unaffected, including the automatic help option. Their order is unchanged.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Incomplete '--old' gives only ['--old']; '--old-x' is left out even though it starts with the incomplete value",
+         "source": "spec",
+         "quote": "The rule is applied per name: other names of the same option that merely start with the incomplete value are still left out.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "An exact secondary name '--no-legacy' is kept",
+         "source": "spec",
+         "quote": "A name is kept only if it is exactly equal to the incomplete value.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "An exact primary name '--legacy' gives only ['--legacy']",
+         "source": "spec",
+         "quote": "A name is kept only if it is exactly equal to the incomplete value.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'show' still offers every primary and secondary option name plus --help",
+         "source": "spec",
+         "quote": "Completion results are identical to current behaviour:",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_hide_chained_siblings_uses_subcommand_context": {
+       "checks": [
+        {
+         "behaviour": "Completion run exits with code 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "In a chained group, deprecated sibling 'old' is left out and 'new' is offered",
+         "source": "spec",
+         "quote": "When a command inside a chained group completes sibling command names, the same rule applies.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "A root 'hide' setting applies to the subcommand context through inheritance",
+         "source": "spec",
+         "quote": "Because the value is inherited, a value set on the root group applies everywhere unless a subcommand's `context_settings` overrides it.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "An exact sibling match 'old' is still offered",
+         "source": "spec",
+         "quote": "When a command inside a chained group completes sibling command names, the same rule applies.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "A subcommand context_settings 'show' override is used for sibling completion instead of the group's 'hide'",
+         "source": "spec",
+         "quote": "For chained sibling commands, the same context is used, not the parent group's context.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_invalid_value_stored_and_raises_on_shell_complete": {
+       "checks": [
+        {
+         "behaviour": "Constructing a Context with 'bogus' does not raise and stores 'bogus'",
+         "source": "spec",
+         "quote": "Constructing a `Context` with any other value must **not** raise. The value is stored as given.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Group.shell_complete raises ValueError with the exact message",
+         "source": "spec",
+         "quote": "complete_deprecated_items must be 'show', 'mark' or 'hide', got 'bogus'.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "A child context inherits the invalid value 'bogus'",
+         "source": "spec",
+         "quote": "If the value is `None` and there is a parent context, the parent's resolved value is inherited.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Command.shell_complete raises with both '--' and '' even though no deprecated items exist",
+         "source": "spec",
+         "quote": "This applies on every call, whether or not deprecated items exist.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'HIDE' is invalid because matching is case-sensitive",
+         "source": "spec",
+         "quote": "The valid values are exactly the strings `\"show\"`, `\"mark\"` and `\"hide\"`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "The error message renders the value with repr(), as 'HIDE'",
+         "source": "spec",
+         "quote": "The value is rendered with `repr()`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_hidden_items_never_offered_in_any_mode": {
+       "checks": [
+        {
+         "behaviour": "A hidden deprecated subcommand is never offered in any mode, even on an exact match",
+         "source": "spec",
+         "quote": "Items that are hidden (`hidden=True`) are never offered, regardless of this setting.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "A hidden deprecated option is never offered, even on an exact match; --name is still offered",
+         "source": "spec",
+         "quote": "Items that are hidden (`hidden=True`) are never offered, regardless of this setting.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_hide_does_not_affect_value_completion_help_or_invocation": {
+       "checks": [
+        {
+         "behaviour": "Completion and invocation runs exit with code 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Choice value completion for a deprecated option still offers 'new' and 'old'",
+         "source": "spec",
+         "quote": "completion of option values or argument values (parameter or type `shell_complete`);",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "A deprecated command and option still run and echo the value",
+         "source": "spec",
+         "quote": "Parsing and invocation of deprecated commands and options are unchanged. They remain usable when typed.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "--help still lists 'old' with '(DEPRECATED)'",
+         "source": "spec",
+         "quote": "Help pages are unchanged:",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      }
+     }
+    }
+   ],
+   "instruction_repaired": false,
+   "final_label": "pass",
+   "final_reward": 1.0,
+   "latent_uncovered_passed": []
+  }
+ ],
+ "summary": {
+  "command-aliases": {
+   "label": "pass",
+   "reward": 1.0,
+   "instruction_repaired": false,
+   "repair_rounds": 0,
+   "matrix_after_repair": null
+  },
+  "help-first-column-max": {
+   "label": "pass",
+   "reward": 1.0,
+   "instruction_repaired": false,
+   "repair_rounds": 0,
+   "matrix_after_repair": null
+  },
+  "multiple-occurrence-bounds": {
+   "label": "pass",
+   "reward": 1.0,
+   "instruction_repaired": false,
+   "repair_rounds": 0,
+   "matrix_after_repair": null
+  },
+  "complete-deprecated-items": {
+   "label": "pass",
+   "reward": 1.0,
+   "instruction_repaired": false,
+   "repair_rounds": 0,
+   "matrix_after_repair": null
+  }
+ }
+}

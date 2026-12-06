@@ -1,0 +1,11 @@
+blind echo-table opus a1: reward=1.0 (12/12) cost=$0.2535 err=None
+{
+ "echo-table": {
+  "label": "pass",
+  "reward": 1.0,
+  "instruction_repaired": false,
+  "repair_rounds": 0,
+  "matrix_after_repair": null
+ }
+}
+evidence: evidence/blind_gate_20261206-0226.json

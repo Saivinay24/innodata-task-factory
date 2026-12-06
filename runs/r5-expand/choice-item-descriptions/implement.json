@@ -1,0 +1,40 @@
+{
+ "edits": [
+  {
+   "path": "src/click/types.py",
+   "search": "    class ChoiceInfoDict(ParamTypeInfoDict, t.Generic[_ValueT_co]):\n        choices: tuple[_ValueT_co, ...]\n        case_sensitive: bool\nelse:\n\n    class ChoiceInfoDict(ParamTypeInfoDict):\n        choices: tuple[t.Any, ...]\n        case_sensitive: bool",
+   "replace": "    class ChoiceInfoDict(ParamTypeInfoDict, t.Generic[_ValueT_co]):\n        choices: tuple[_ValueT_co, ...]\n        case_sensitive: bool\n        choice_descriptions: dict[t.Any, str]\nelse:\n\n    class ChoiceInfoDict(ParamTypeInfoDict):\n        choices: tuple[t.Any, ...]\n        case_sensitive: bool\n        choice_descriptions: dict[t.Any, str]"
+  },
+  {
+   "path": "src/click/types.py",
+   "search": "    :param case_sensitive: Set to false to make choices case\n        insensitive. Defaults to true.\n\n    .. versionchanged:: 8.4.0\n        Now generic in the choice value type.",
+   "replace": "    :param case_sensitive: Set to false to make choices case\n        insensitive. Defaults to true.\n    :param choice_descriptions: Map choices (or their normalized\n        string form) to a short description shown in option help text\n        and shell completion menus.\n\n    .. versionchanged:: 8.5.0\n        Added the ``choice_descriptions`` parameter.\n\n    .. versionchanged:: 8.4.0\n        Now generic in the choice value type."
+  },
+  {
+   "path": "src/click/types.py",
+   "search": "    choices: tuple[_ValueT_co, ...]\n    case_sensitive: bool\n\n    def __init__(\n        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True\n    ) -> None:\n        self.choices = tuple(choices)\n        self.case_sensitive = case_sensitive\n\n    def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:\n        return {\n            \"choices\": self.choices,\n            \"case_sensitive\": self.case_sensitive,\n            **super().to_info_dict(),\n        }",
+   "replace": "    choices: tuple[_ValueT_co, ...]\n    case_sensitive: bool\n    choice_descriptions: dict[t.Any, str]\n\n    def __init__(\n        self,\n        choices: cabc.Iterable[_ValueT_co],\n        case_sensitive: bool = True,\n        choice_descriptions: cabc.Mapping[t.Any, str] | None = None,\n    ) -> None:\n        self.choices = tuple(choices)\n        self.case_sensitive = case_sensitive\n        self.choice_descriptions = dict(choice_descriptions or {})\n\n        for key in self.choice_descriptions:\n            if not any(self._key_matches(key, choice) for choice in self.choices):\n                raise ValueError(\n                    _(\n                        \"Description key {key!r} is not one of the declared choices.\"\n                    ).format(key=key)\n                )\n\n    def _key_matches(self, key: t.Any, choice: t.Any) -> bool:\n        \"\"\"Whether a description key identifies the given choice.\"\"\"\n        return bool(key == choice) or self.normalize_choice(\n            key, None\n        ) == self.normalize_choice(choice, None)\n\n    def _get_choice_description(self, choice: t.Any) -> str | None:\n        \"\"\"Return the description of a choice, or ``None`` if it has none.\n        A later matching key in :attr:`choice_descriptions` wins.\n        \"\"\"\n        description = None\n\n        for key, value in self.choice_descriptions.items():\n            if self._key_matches(key, choice):\n                description = value\n\n        return description or None\n\n    def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:\n        return {\n            \"choices\": self.choices,\n            \"case_sensitive\": self.case_sensitive,\n            \"choice_descriptions\": self.choice_descriptions,\n            **super().to_info_dict(),\n        }"
+  },
+  {
+   "path": "src/click/types.py",
+   "search": "        str_choices = [self.normalize_choice(choice, ctx) for choice in self.choices]\n        if self.case_sensitive:\n            matched = (c for c in str_choices if c.startswith(incomplete))\n        else:\n            incomplete = incomplete.lower()\n            matched = (c for c in str_choices if c.lower().startswith(incomplete))\n\n        return [CompletionItem(c) for c in matched]",
+   "replace": "        str_choices = [\n            (self.normalize_choice(choice, ctx), choice) for choice in self.choices\n        ]\n        if self.case_sensitive:\n            matched = (p for p in str_choices if p[0].startswith(incomplete))\n        else:\n            incomplete = incomplete.lower()\n            matched = (p for p in str_choices if p[0].lower().startswith(incomplete))\n\n        return [\n            CompletionItem(c, help=self._get_choice_description(choice))\n            for c, choice in matched\n        ]"
+  },
+  {
+   "path": "src/click/types.py",
+   "search": "    envvars: tuple[str, ...]\n    default: str\n    range: str\n    required: str",
+   "replace": "    envvars: tuple[str, ...]\n    default: str\n    range: str\n    choice_descriptions: tuple[str, ...]\n    required: str"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        if \"range\" in extra:\n            extra_items.append(extra[\"range\"])\n        if \"required\" in extra:",
+   "replace": "        if \"range\" in extra:\n            extra_items.append(extra[\"range\"])\n        if \"choice_descriptions\" in extra:\n            extra_items.append(\", \".join(extra[\"choice_descriptions\"]))\n        if \"required\" in extra:"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "            if range_str:\n                extra[\"range\"] = range_str\n\n        if self.required:",
+   "replace": "            if range_str:\n                extra[\"range\"] = range_str\n\n        if self.show_choices and isinstance(self.type, types.Choice):\n            choice_type = self.type\n            descriptions = tuple(\n                f\"{choice_type.normalize_choice(choice, ctx)}: {desc}\"\n                for choice in choice_type.choices\n                if (desc := choice_type._get_choice_description(choice))\n            )\n\n            if descriptions:\n                extra[\"choice_descriptions\"] = descriptions\n\n        if self.required:"
+  }
+ ],
+ "notes": "`Choice` gains an optional `choice_descriptions` mapping, stored as a fresh `dict` copy. Each key is checked at construction with an explicit `ValueError`, not an `assert`, so the check still runs under `-O`. A key matches a choice if it is equal (`==`) or if both give the same string from `normalize_choice(..., None)`. That means enum names work, and case-insensitive types accept keys that differ only in case. A private helper `_get_choice_description` looks up a choice's description: the last matching key wins, and an empty string counts as no description. `shell_complete` now keeps each normalized string paired with its original choice, so it can set `CompletionItem.help`. Which values match, their order, and the value strings are all unchanged. Because the existing zsh, fish and PowerShell formatters already render `help`, those shells pick up the descriptions with no changes to them. `to_info_dict` always includes `choice_descriptions`, placed right after `case_sensitive`, and the info `TypedDict` declares the new key. For options with `show_choices` turned on, `Option.get_help_extra` adds a `choice_descriptions` tuple of `\"<value>: <desc>\"` entries. Each value is the choice normalized with the context, which is exactly how the metavar shows it, and entries follow the declared choice order. `get_help_record` joins these entries with `\", \"` and inserts them after the range item and before required. Arguments and metavars are untouched. I have not run the test suite on these edits."
+}

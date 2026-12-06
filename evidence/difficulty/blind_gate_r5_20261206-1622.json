@@ -1,0 +1,1073 @@
+{
+ "at": "20261206-1622",
+ "model": "opus",
+ "rows": [
+  {
+   "task": "envvar-value-separator-setting",
+   "model": "opus",
+   "rounds": [
+    {
+     "round": 0,
+     "instruction_chars": 9297,
+     "uncovered": [],
+     "lint": [],
+     "run": {
+      "task": "envvar-value-separator-setting",
+      "model": "opus",
+      "attempt": 1,
+      "files": [
+       "src/click/core.py",
+       "src/click/types.py",
+       "src/click/__init__.py"
+      ],
+      "cost_usd": 0.7006,
+      "calls": 2,
+      "fresh_calls": 2,
+      "error": null,
+      "patch_lines": 114,
+      "reward": 1.0,
+      "harbor_out": ".work/harbor_jobs_blind/envvar-value-separator-setting__opus-a1-r0__oracle__20261206-161949",
+      "seconds": 22.2,
+      "f2p_total": 11,
+      "f2p_passed": 11,
+      "failing": [],
+      "p2p_broken": [],
+      "f2p_log_tail": "............F                                                            [100%]\n=================================== FAILURES ===================================\n_______________________________ test_47db1a48e8 ________________________________\n\n    def test_47db1a48e8():\n>       assert click.__name__ == \"4a0034d6dd813a3f\"\nE       AssertionError: assert 'click' == '4a0034d6dd813a3f'\nE         \nE         - 4a0034d6dd813a3f\nE         + click\n\ntests/test_feature_cfcd5f60d384.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_cfcd5f60d384.py::test_47db1a48e8 - AssertionError: ...\n1 failed, 12 passed in 0.03s\n"
+     },
+     "classification": {
+      "label": "pass",
+      "spec_gap_tests": [],
+      "model_weakness": []
+     },
+     "coverage": {
+      "test_comma_separated_multiple_option_drops_empty_items": {
+       "checks": [
+        {
+         "behaviour": "exit code 0 on successful runs",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "HOSTS='a,b,,c,' with ',' yields ('a','b','c'), dropping empty items",
+         "source": "spec",
+         "quote": "after splitting with the configured separator, any item that is exactly the empty string is removed.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "HOSTS='a b' is not split on whitespace and yields ('a b',)",
+         "source": "spec",
+         "quote": "an environment variable value for a multi-value parameter is split on that exact string.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "leading, trailing and repeated separators: ',a,,b,' yields ('a','b')",
+         "source": "spec",
+         "quote": "For example, with `\",\"`, the value `\",a,,b,\"` yields `[\"a\", \"b\"]`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_items_not_stripped_and_separator_is_literal": {
+       "checks": [
+        {
+         "behaviour": "exit code 0 on successful runs",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "surrounding whitespace is kept: ' b'",
+         "source": "spec",
+         "quote": "Surrounding whitespace is **not** stripped",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "whitespace-only item '  ' is kept",
+         "source": "spec",
+         "quote": "A whitespace-only item is not empty and is kept.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "multi-character separator '::' is matched literally: 'b:c' stays together",
+         "source": "spec",
+         "quote": "Multi-character separators such as `\"::\"` or `\", \"` are allowed.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "applies to an argument with nargs=-1",
+         "source": "spec",
+         "quote": "arguments with `nargs != 1`, including `nargs=-1`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'::::' produces no empty items",
+         "source": "spec",
+         "quote": "Leading, trailing, or repeated separators therefore produce no empty items.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'|' is treated literally, not as a regular expression; 'b c' is kept whole",
+         "source": "spec",
+         "quote": "They are matched literally, not as a regular expression.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_group_inheritance_with_nargs_two": {
+       "checks": [
+        {
+         "behaviour": "subcommand inherits the group's ';' separator",
+         "source": "spec",
+         "quote": "This applies to subcommand contexts created during normal group invocation, including chained groups.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "nargs=2 option split into (1, 2), exit code 0",
+         "source": "spec",
+         "quote": "options with `nargs > 1`;",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "3 items give exit code 2",
+         "source": "spec",
+         "quote": "The second invocation exits with code 2.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "usage line 'Usage: cli draw [OPTIONS]'",
+         "source": "spec",
+         "quote": "Usage: cli draw [OPTIONS]",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'Try 'cli draw --help' for help.' line",
+         "source": "spec",
+         "quote": "Try 'cli draw --help' for help.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact message for 3 values",
+         "source": "spec",
+         "quote": "Error: Invalid value for '--point': Takes 2 values but 3 were given.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "single item '1' gives exit code 2",
+         "source": "spec",
+         "quote": "As with all click usage errors, standalone mode prints `Error: <message>` to stderr and exits with code 2.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "singular message 'Takes 2 values ... but 1 was given.'",
+         "source": "spec",
+         "quote": "The singular form is `Takes {nargs} values but 1 was given.`",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_chained_group_auto_envvar_and_child_override": {
+       "checks": [
+        {
+         "behaviour": "exit code 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "envvar names derived from auto_envvar_prefix (APP_SUB1_ITEM)",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "separator applies to envvars derived from auto_envvar_prefix",
+         "source": "spec",
+         "quote": "It applies whether the variable was named explicitly through `envvar=` or derived from `auto_envvar_prefix`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "chained subcommand sub1 inherits ',' and gets ('a','b')",
+         "source": "spec",
+         "quote": "This applies to subcommand contexts created during normal group invocation, including chained groups.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "sub2's own ';' overrides the inherited value and gets ('c','d,e')",
+         "source": "spec",
+         "quote": "A child command that sets its own non-`None` value in `context_settings` overrides the inherited value for itself and its descendants.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_context_attribute_default_inheritance_and_invoke": {
+       "checks": [
+        {
+         "behaviour": "default attribute value is None",
+         "source": "spec",
+         "quote": "Its type is `str | None` and its default is `None`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "constructor value stored as attribute",
+         "source": "spec",
+         "quote": "The value is stored on the context as the attribute `envvar_value_separator`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "child with no value inherits parent's ','",
+         "source": "spec",
+         "quote": "if `envvar_value_separator` is `None` (not given) when a context is created and the context has a parent, the context takes its parent's `envvar_value_separator` value.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "explicit child value overrides the parent; grandchild inherits the override",
+         "source": "spec",
+         "quote": "A child command that sets its own non-`None` value in `context_settings` overrides the inherited value for itself and its descendants.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "ctx.invoke and ctx.forward contexts inherit '::'",
+         "source": "spec",
+         "quote": "It also applies to contexts created by `Context.invoke` and `Context.forward`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exit code 0 for outer command",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "make_context accepts envvar_value_separator as an extra keyword",
+         "source": "spec",
+         "quote": "It can also be supplied as an extra keyword to `Command.main()` or `Command.make_context()`, like any other context argument.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_empty_separator_raises_value_error": {
+       "checks": [
+        {
+         "behaviour": "Context(cmd, envvar_value_separator='') raises ValueError at construction",
+         "source": "spec",
+         "quote": "passing an empty string `\"\"` as `envvar_value_separator` raises `ValueError` when the `Context` is constructed.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact error message",
+         "source": "spec",
+         "quote": "'envvar_value_separator' must be a non-empty string or None.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "an empty value in context_settings also triggers the error on invocation",
+         "source": "spec",
+         "quote": "This includes construction triggered by invoking a command whose `context_settings` contain `\"envvar_value_separator\": \"\"`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "CliRunner captures the ValueError as result.exception with a non-zero exit code",
+         "source": "spec",
+         "quote": "Under `CliRunner.invoke` it is captured as `result.exception`, with a non-zero exit code.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "callback is never called because the error happens at context construction",
+         "source": "spec",
+         "quote": "passing an empty string `\"\"` as `envvar_value_separator` raises `ValueError` when the `Context` is constructed.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_separator_overrides_path_and_custom_type_splitting": {
+       "checks": [
+        {
+         "behaviour": "exit code 0 on successful runs",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "click.Path is split on ',' instead of os.pathsep",
+         "source": "spec",
+         "quote": "It overrides `envvar_list_splitter` on built-in types, including the `os.pathsep` splitting of `click.Path` and `click.File`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "custom split_envvar_value is ignored when the separator is set: ('a-b','c')",
+         "source": "spec",
+         "quote": "It overrides custom `ParamType` subclasses that override `split_envvar_value`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "custom split_envvar_value is used when the separator is unset: ('a','b,c')",
+         "source": "spec",
+         "quote": "A custom override is used **only** when the context setting is unset (`None`).",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_multiple_with_nargs_groups_and_discards_incomplete": {
+       "checks": [
+        {
+         "behaviour": "exit code 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "empty item between ',,' is dropped",
+         "source": "spec",
+         "quote": "after splitting with the configured separator, any item that is exactly the empty string is removed.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "items are grouped into tuples of nargs",
+         "source": "spec",
+         "quote": "options with both (the split items are grouped into tuples of `nargs`, exactly as today);",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "incomplete trailing group (5) is discarded, giving ((1,2),(3,4))",
+         "source": "spec",
+         "quote": "any incomplete trailing group is discarded, exactly as today.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_split_envvar_value_uses_active_context": {
+       "checks": [
+        {
+         "behaviour": "direct call inside a context with ',' splits on it and drops empty items",
+         "source": "spec",
+         "quote": "when it is called directly while a context with a non-empty `envvar_value_separator` is active (for example inside `with ctx:`), it splits on that separator and drops empty items, as in requirement 6.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "no stripping: 'a, b' gives ['a',' b']",
+         "source": "spec",
+         "quote": "Surrounding whitespace is **not** stripped: `\"a, b\"` with `\",\"` yields `[\"a\", \" b\"]`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Path().split_envvar_value uses ',' instead of os.pathsep",
+         "source": "spec",
+         "quote": "It overrides `envvar_list_splitter` on built-in types, including the `os.pathsep` splitting of `click.Path` and `click.File`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "context without a separator keeps whitespace splitting",
+         "source": "spec",
+         "quote": "Values are split on whitespace by default, or on the type's `envvar_list_splitter`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_unaffected_behaviours_and_parameter_source": {
+       "checks": [
+        {
+         "behaviour": "exit code 0 on runs",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "single-value option receives raw 'a,b,c'",
+         "source": "spec",
+         "quote": "Single-value parameters (`nargs == 1` and not `multiple`) always receive the raw environment string unsplit, even if it contains the separator.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "multiple option split into ('a','b')",
+         "source": "spec",
+         "quote": "an environment variable value for a multi-value parameter is split on that exact string.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "flag VERBOSE='1' gives True as before",
+         "source": "spec",
+         "quote": "Flag options (boolean and non-boolean) interpret their environment value exactly as before.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "source for an env value is ENVIRONMENT",
+         "source": "spec",
+         "quote": "the parameter source for values obtained from the environment remains `ParameterSource.ENVIRONMENT`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "command-line '--host a,b' is not split: ('a,b',)",
+         "source": "spec",
+         "quote": "Command-line values are never split by this setting.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "command-line value gives source COMMANDLINE",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "empty HOSTS is ignored, giving () and a non-ENVIRONMENT source",
+         "source": "spec",
+         "quote": "Empty or unset environment variables are still ignored, as before.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_no_items_after_splitting": {
+       "checks": [
+        {
+         "behaviour": "',,,' on a multiple option gives () with exit code 0",
+         "source": "spec",
+         "quote": "A `multiple=True` option gets `()`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "required option with ',,,' gives exit code 2 and a missing-parameter error",
+         "source": "spec",
+         "quote": "A required multi-value parameter then fails with the normal missing-parameter usage error.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "usage line 'Usage: cli [OPTIONS]'",
+         "source": "spec",
+         "quote": "Usage: cli [OPTIONS]",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'Try 'cli --help' for help.' line",
+         "source": "spec",
+         "quote": "Try 'cli --help' for help.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact missing-option message",
+         "source": "spec",
+         "quote": "Error: Missing option '--host'.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "nargs=2 with ',,,' gives exit code 2 and 'Takes 2 values' error",
+         "source": "spec",
+         "quote": "A fixed `nargs > 1` parameter fails with the normal \"Takes N values\" error.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      }
+     }
+    }
+   ],
+   "instruction_repaired": false,
+   "final_label": "pass",
+   "final_reward": 1.0,
+   "latent_uncovered_passed": []
+  },
+  {
+   "task": "duration-param-type",
+   "model": "opus",
+   "rounds": [
+    {
+     "round": 0,
+     "instruction_chars": 8856,
+     "uncovered": [],
+     "lint": [],
+     "run": {
+      "task": "duration-param-type",
+      "model": "opus",
+      "attempt": 1,
+      "files": [
+       "src/click/types.py",
+       "src/click/__init__.py"
+      ],
+      "cost_usd": 0.3341,
+      "calls": 2,
+      "fresh_calls": 2,
+      "error": null,
+      "patch_lines": 181,
+      "reward": 0.0,
+      "harbor_out": ".work/harbor_jobs_blind/duration-param-type__opus-a1-r0__oracle__20261206-162231",
+      "seconds": 22.1,
+      "f2p_total": 11,
+      "f2p_passed": 11,
+      "failing": [],
+      "p2p_broken": [
+       "tests/test_imports.py::test_light_imports"
+      ],
+      "f2p_log_tail": "............F                                                            [100%]\n=================================== FAILURES ===================================\n_______________________________ test_85a41a7013 ________________________________\n\n    def test_85a41a7013():\n>       assert click.__name__ == \"1c2c39cc989b7d50\"\nE       AssertionError: assert 'click' == '1c2c39cc989b7d50'\nE         \nE         - 1c2c39cc989b7d50\nE         + click\n\ntests/test_feature_c4796bc40f1f.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_c4796bc40f1f.py::test_85a41a7013 - AssertionError: ...\n1 failed, 12 passed in 0.04s\n"
+     },
+     "classification": {
+      "label": "regression",
+      "spec_gap_tests": [],
+      "model_weakness": [
+       "regression:1 existing tests"
+      ]
+     },
+     "coverage": {
+      "test_option_parses_units_compounds_fractions_and_bare_numbers": {
+       "checks": [
+        {
+         "behaviour": "Converted value is a datetime.timedelta",
+         "source": "spec",
+         "quote": "The converted value is always a `datetime.timedelta`, except for `None`, which stays `None` as with every click type.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Successful invocation exits 0",
+         "source": "spec",
+         "quote": "Successful invocations exit with code 0.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'1h30m' -> timedelta(hours=1, minutes=30)",
+         "source": "spec",
+         "quote": "`1h30m` \u2192 `timedelta(hours=1, minutes=30)`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'45s' -> 45 seconds",
+         "source": "spec",
+         "quote": "| `s`  | seconds |",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'2w' -> 2 weeks",
+         "source": "spec",
+         "quote": "| `w`  | weeks (7 days) |",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'3d' -> 3 days",
+         "source": "spec",
+         "quote": "| `d`  | days |",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'5ms' -> 5 milliseconds",
+         "source": "spec",
+         "quote": "So `5ms` means 5 milliseconds, not 5 minutes followed by a stray `s`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Full compound '1w2d3h4m5s6ms' sums all components",
+         "source": "spec",
+         "quote": "`1w2d3h4m5s6ms` \u2192 `timedelta(weeks=1, days=2, hours=3, minutes=4, seconds=5, milliseconds=6)`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Gaps allowed: '1d5s'",
+         "source": "spec",
+         "quote": "Gaps are allowed, so `1d5s` is valid.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'1s5ms' valid (s before ms is descending)",
+         "source": "spec",
+         "quote": "Units must appear in strictly descending order of size: `w`, `d`, `h`, `m`, `s`, `ms`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'1.5h' == 90 minutes and '0.5ms' == 500 microseconds",
+         "source": "spec",
+         "quote": "For example, `1.5h` equals `timedelta(minutes=90)` and `0.5ms` equals `timedelta(microseconds=500)`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'0.25s' valid -> 250 ms",
+         "source": "spec",
+         "quote": "Valid: `1.5h`, `0.25s`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Bare '90' -> 90 seconds",
+         "source": "spec",
+         "quote": "`90` \u2192 `timedelta(seconds=90)`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Bare '2.5' -> 2.5 seconds",
+         "source": "spec",
+         "quote": "`2.5` \u2192 `timedelta(seconds=2.5)`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'0', '0s', '0h0m' -> timedelta(0)",
+         "source": "spec",
+         "quote": "Zero is valid: `0`, `0s` and `0h0m` all give `timedelta(0)`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Leading/trailing whitespace (spaces, tab, newline) stripped",
+         "source": "spec",
+         "quote": "Leading and trailing whitespace is stripped before parsing.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Echoed repr 'datetime.timedelta(seconds=5400)' for 1h30m",
+         "source": "spec",
+         "quote": "datetime.timedelta(seconds=5400)",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Echoed repr 'datetime.timedelta(seconds=90)' for 90",
+         "source": "spec",
+         "quote": "datetime.timedelta(seconds=90)",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_direct_convert_non_string_inputs": {
+       "checks": [
+        {
+         "behaviour": "timedelta input returned as same object, including negative",
+         "source": "spec",
+         "quote": "A `datetime.timedelta` is returned unchanged, as the same object, even if it is negative.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "int/float (90, 2.5, 0) interpreted as seconds, returning timedelta",
+         "source": "spec",
+         "quote": "An `int` or `float` (but not `bool`) is interpreted as seconds.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Failures raise click.BadParameter",
+         "source": "spec",
+         "quote": "All failures raise `click.BadParameter`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Negative int/float -> negative message",
+         "source": "spec",
+         "quote": "A negative `int` or `float` also produces this message.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Negative message text",
+         "source": "spec",
+         "quote": "Duration cannot be negative: {value!r}.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "bool and list -> invalid message",
+         "source": "spec",
+         "quote": "Any other type, including `bool`, fails with the generic invalid-duration message.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Invalid message text",
+         "source": "spec",
+         "quote": "{value!r} is not a valid duration.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Calling instance with None returns None",
+         "source": "spec",
+         "quote": "Calling an instance with `None` returns `None`, as inherited from `ParamType`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_empty_negative_and_malformed_messages": {
+       "checks": [
+        {
+         "behaviour": "Empty / whitespace-only -> empty message",
+         "source": "spec",
+         "quote": "`Duration cannot be empty.` - the empty string or only whitespace.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Checks run in order; first applicable decides message",
+         "source": "spec",
+         "quote": "For string input, checks run in the order below, and the first one that applies decides the message.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Leading '-' (incl. '-abc', '-') -> negative message",
+         "source": "spec",
+         "quote": "**Negative.** The stripped string starts with `-`, for example `-5`, `-5s` or `-1h30m`: \"negative\" message.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Message uses repr of original unstripped value ('  -5 ', ' abc ')",
+         "source": "spec",
+         "quote": "In every message, `{value!r}` is the `repr()` of the original value as passed, before stripping.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Malformed strings (abc, h, '1h 30m', 1h30, 1.s, 1h-5m) -> invalid message",
+         "source": "spec",
+         "quote": "This produces the \"invalid\" message. Examples: `abc`, `h`, `1h 30m`, `1h30`, `1.s`, `1h-5m`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'.5s' and '+1s' -> invalid message (not a valid number/component)",
+         "source": "spec",
+         "quote": "**Malformed.** The stripped string is neither a bare number (Requirement 6) nor a full sequence of `<number><letters>` components (Requirement 4).",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Invalid message text",
+         "source": "spec",
+         "quote": "{value!r} is not a valid duration.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'1e3s' raises BadParameter",
+         "source": "spec",
+         "quote": "Invalid: `.5s`, `1.s`, `+1s`, `1e3s`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_unknown_repeated_and_order_messages": {
+       "checks": [
+        {
+         "behaviour": "Unknown units x, H, min, sec -> unknown message",
+         "source": "spec",
+         "quote": "A component's letter run is not one of the supported units (for example `x`, `H`, `min`, `sec`): \"unknown unit\" message.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "First unknown unit left to right is named",
+         "source": "spec",
+         "quote": "It names the first unknown unit, scanning left to right.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Unknown takes precedence over order/repeated ('5m1H', '1x1x', '30m1x')",
+         "source": "spec",
+         "quote": "With all units known, components are scanned left to right:",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Unknown message text",
+         "source": "spec",
+         "quote": "Unknown duration unit {unit!r} in {value!r}. Valid units are: w, d, h, m, s, ms.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Repeated unit ('1h2h', '1m1s1m') -> repeated message for that unit",
+         "source": "spec",
+         "quote": "If a unit was already seen, the \"repeated\" message is raised for that unit.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Repeated message text",
+         "source": "spec",
+         "quote": "Duration unit {unit!r} appears more than once in {value!r}.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Larger-or-equal unit after smaller ('1ms1s', '1s1m', '1d1w') -> order message",
+         "source": "spec",
+         "quote": "Otherwise, if the unit is larger than or equal in size to the previous one, the \"order\" message is raised.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'30m1h' and '1m1h1m' -> order",
+         "source": "spec",
+         "quote": "Examples: `1h2h` \u2192 repeated `'h'`. `30m1h` \u2192 order. `1m1h1m` \u2192 order, because the `h` is detected before the second `m`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Order message text",
+         "source": "spec",
+         "quote": "Duration units must be in descending order (w, d, h, m, s, ms): {value!r}.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_command_line_usage_errors_for_option_and_argument": {
+       "checks": [
+        {
+         "behaviour": "Conversion failure exits with code 2",
+         "source": "spec",
+         "quote": "The exit code is **2**.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Usage line printed",
+         "source": "spec",
+         "quote": "Usage: cli [OPTIONS]",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Try-help hint printed",
+         "source": "spec",
+         "quote": "It prints the usage line, the `Try '<prog> --help' for help.` hint",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Option order error line exact",
+         "source": "spec",
+         "quote": "Error: Invalid value for '--timeout': Duration units must be in descending order (w, d, h, m, s, ms): '30m1h'.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Option unknown-unit error line exact",
+         "source": "spec",
+         "quote": "Error: Invalid value for '--timeout': Unknown duration unit 'x' in '5x'. Valid units are: w, d, h, m, s, ms.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Empty option value -> empty message in error line",
+         "source": "spec",
+         "quote": "`Duration cannot be empty.` - the empty string or only whitespace.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Error line format for parameters",
+         "source": "spec",
+         "quote": "Error: Invalid value for '<param>': <message>",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Argument errors use 'Invalid value for ...' prefix with exact message (negative, invalid, repeated)",
+         "source": "spec",
+         "quote": "Error: Invalid value for 'ARG': <message>",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Duration usable with click.argument; '2d' converts and exits 0",
+         "source": "spec",
+         "quote": "It can be passed as `type=` to `click.option`, `click.argument` and `click.prompt`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_help_metavar_and_override": {
+       "checks": [
+        {
+         "behaviour": "--help exits 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Help shows '--timeout DURATION'",
+         "source": "spec",
+         "quote": "Help shows, for example, `--timeout DURATION`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Argument metavar in usage line is DURATION",
+         "source": "spec",
+         "quote": "The metavar is `DURATION` for options and arguments alike.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Explicit metavar overrides for option and argument; DURATION absent",
+         "source": "spec",
+         "quote": "An explicit `metavar=` on the parameter still overrides it.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_name_repr_info_dict_and_import_paths": {
+       "checks": [
+        {
+         "behaviour": "Instance is a ParamType",
+         "source": "spec",
+         "quote": "class click.Duration(click.ParamType[datetime.timedelta]):",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "name == 'duration'",
+         "source": "spec",
+         "quote": "The type's `name` attribute is `\"duration\"`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "repr == 'DURATION'",
+         "source": "spec",
+         "quote": "`repr(click.Duration())` is `\"DURATION\"`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "to_info_dict exact",
+         "source": "spec",
+         "quote": "`to_info_dict()` returns `{\"param_type\": \"Duration\", \"name\": \"duration\"}`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "click.types.Duration is click.Duration",
+         "source": "spec",
+         "quote": "Importable as `click.Duration` and `click.types.Duration`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "get_metavar returns 'DURATION'",
+         "source": "spec",
+         "quote": "The metavar is `DURATION` for options and arguments alike.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_defaults_string_timedelta_and_none": {
+       "checks": [
+        {
+         "behaviour": "String default '5m' and timedelta default converted",
+         "source": "spec",
+         "quote": "Defaults given as strings (for example `default=\"5m\"`) or as `timedelta` are converted by the same rules.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "No default -> None",
+         "source": "spec",
+         "quote": "except for `None`, which stays `None` as with every click type.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Invalid default '5x' -> unknown-unit message in output",
+         "source": "spec",
+         "quote": "Defaults given as strings (for example `default=\"5m\"`) or as `timedelta` are converted by the same rules.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Invalid default causes usage error exit 2",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Successful runs exit 0",
+         "source": "spec",
+         "quote": "Successful invocations exit with code 0.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_environment_variables_single_multiple_and_nargs": {
+       "checks": [
+        {
+         "behaviour": "Env var value converted",
+         "source": "spec",
+         "quote": "Environment variable values are converted the same way.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "multiple/nargs env values split on whitespace",
+         "source": "spec",
+         "quote": "With `multiple=True` or `nargs`, an environment variable value is split on whitespace, as with other non-path types.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Bad env value -> exit 2",
+         "source": "spec",
+         "quote": "The exit code is **2**.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Bad env value error line with '--timeout' and order message",
+         "source": "spec",
+         "quote": "Error: Invalid value for '--opt': <message>",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_multiple_nargs_and_tuple_types": {
+       "checks": [
+        {
+         "behaviour": "Works with multiple, nargs, Tuple and tuple-shorthand types",
+         "source": "spec",
+         "quote": "Works with `multiple=True`, `nargs`, prompts (where `ctx` and `param` may be `None`), and `Tuple` types.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "int element of mixed tuple converted by INT",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Bad value in multiple -> exit 2 with order message",
+         "source": "spec",
+         "quote": "Examples: `1h2h` \u2192 repeated `'h'`. `30m1h` \u2192 order. `1m1h1m` \u2192 order, because the `h` is detected before the second `m`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Error line format for option",
+         "source": "spec",
+         "quote": "Error: Invalid value for '--opt': <message>",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_prompts_with_duration_type": {
+       "checks": [
+        {
+         "behaviour": "Duration works with click.prompt and prompt=True option (ctx/param None)",
+         "source": "spec",
+         "quote": "Works with `multiple=True`, `nargs`, prompts (where `ctx` and `param` may be `None`), and `Tuple` types.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Negative message shown for '-5' at prompt",
+         "source": "spec",
+         "quote": "Duration cannot be negative: {value!r}.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Unknown-unit message shown for '5min' at prompt",
+         "source": "spec",
+         "quote": "Unknown duration unit {unit!r} in {value!r}. Valid units are: w, d, h, m, s, ms.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Prompt shows error and re-prompts, then succeeds with exit 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      }
+     }
+    }
+   ],
+   "instruction_repaired": false,
+   "final_label": "regression",
+   "final_reward": 0.0,
+   "latent_uncovered_passed": []
+  }
+ ],
+ "summary": {
+  "envvar-value-separator-setting": {
+   "label": "pass",
+   "reward": 1.0,
+   "instruction_repaired": false,
+   "repair_rounds": 0,
+   "matrix_after_repair": null
+  },
+  "duration-param-type": {
+   "label": "regression",
+   "reward": 0.0,
+   "instruction_repaired": false,
+   "repair_rounds": 0,
+   "matrix_after_repair": null
+  }
+ }
+}

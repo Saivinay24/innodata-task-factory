@@ -1,0 +1,66 @@
+{
+ "slug": "command-aliases",
+ "ok": true,
+ "layout_problems": [],
+ "task_dir": ".work/staging_tasks/command-aliases",
+ "rounds": [
+  {
+   "round": 0,
+   "failure": "Hidden test module violates the test rules:\n- line 54: asserted literal 'grp2' is not stated in instruction.md\n- line 101: asserted literal 'del: b.txt' is not stated in instruction.md\n- line 124: asserted literal 'invoked=ls' is not stated in instruction.md\n- line 125: asserted literal 'path=top ls' is not stated in instruction.md\n- line 152: asserted literal 'remove2 (rm)  Remove things.' is not stated in instruction.md\n- line 179: asserted literal 'plain,remove' is not stated in instruction.md\n- line 180: asserted literal 'plain,show' is not stated in instruction.md\n- line 181: asserted literal 'plain,rm' is not stated in instruction.md\n- line 182: asserted literal 'plain,del' is not stated in instruction.md\n- line 191: asserted literal 'plain,remove' is not stated in instruction.md\n- line 192: asserted literal 'plain,rm' is not stated in instruction.md\n- line 364: asserted literal 'name=b' is not stated in instruction.md\n- line 365: asserted literal \"results=['A', 'B', 'A']\" is not stated in instruction.md\n- line 383: asserted literal 'path=cli s l n=3' is not stated in instruction.md\n- line 387: asserted literal 'path=cli sub lst n=1' is not stated in instruction.md\n- line 390: asserted literal 'sub (s)' is not stated in instruction.md\n- line 411: asserted literal 'flag=env-rm' is not stated in instruction.md\n- line 420: asserted literal 'flag=env-remove' is not stated in instruction.md\n- line 424: asserted literal 'flag=dm-rm' is not stated in instruction.md\n- line 428: asserted literal 'flag=none' is not stated in instruction.md\n- line 454: asserted literal 'removed x' is not stated in instruction.md",
+   "gate": null
+  },
+  {
+   "round": 1,
+   "failure": null,
+   "gate": {
+    "feature_ids": [
+     "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases0-None-other-The alias 'show' of command 'other' is already used by the command 'show' in this group.]",
+     "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases1-None-other-The alias 'rm' of command 'other' is already used by the command 'remove' in this group.]",
+     "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases2-alt-other-The alias 'alt' of command 'alt' is already used by the command 'alt' in this group.]",
+     "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases3-None-other-The alias 'dup' of command 'other' is already used by the command 'other' in this group.]",
+     "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases4-None-rm-The command name 'rm' is already used as an alias of the command 'remove' in this group.]",
+     "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases5-del-other-The command name 'del' is already used as an alias of the command 'remove' in this group.]",
+     "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases6-None-remove-The alias 'show' of command 'remove' is already used by the command 'show' in this group.]",
+     "tests/test_feature_command_aliases.py::test_chained_and_nested_groups_with_aliases",
+     "tests/test_feature_command_aliases.py::test_command_aliases_attribute_defaults_and_tuple",
+     "tests/test_feature_command_aliases.py::test_command_collection_normalize_and_unknown_command",
+     "tests/test_feature_command_aliases.py::test_envvar_prefix_and_default_map_follow_typed_name",
+     "tests/test_feature_command_aliases.py::test_group_constructor_registers_aliases",
+     "tests/test_feature_command_aliases.py::test_help_shows_alias_labels",
+     "tests/test_feature_command_aliases.py::test_invoke_via_alias_preserves_typed_name",
+     "tests/test_feature_command_aliases.py::test_listing_lookup_and_completion_exclude_aliases",
+     "tests/test_feature_command_aliases.py::test_reregistration_replaces_and_drops_old_aliases",
+     "tests/test_feature_command_aliases.py::test_single_string_aliases_raises_type_error"
+    ],
+    "f2p": [
+     "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases0-None-other-The alias 'show' of command 'other' is already used by the command 'show' in this group.]",
+     "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases1-None-other-The alias 'rm' of command 'other' is already used by the command 'remove' in this group.]",
+     "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases2-alt-other-The alias 'alt' of command 'alt' is already used by the command 'alt' in this group.]",
+     "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases3-None-other-The alias 'dup' of command 'other' is already used by the command 'other' in this group.]",
+     "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases4-None-rm-The command name 'rm' is already used as an alias of the command 'remove' in this group.]",
+     "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases5-del-other-The command name 'del' is already used as an alias of the command 'remove' in this group.]",
+     "tests/test_feature_command_aliases.py::test_add_command_conflicts_raise_and_leave_group_unchanged[aliases6-None-remove-The alias 'show' of command 'remove' is already used by the command 'show' in this group.]",
+     "tests/test_feature_command_aliases.py::test_chained_and_nested_groups_with_aliases",
+     "tests/test_feature_command_aliases.py::test_command_aliases_attribute_defaults_and_tuple",
+     "tests/test_feature_command_aliases.py::test_command_collection_normalize_and_unknown_command",
+     "tests/test_feature_command_aliases.py::test_envvar_prefix_and_default_map_follow_typed_name",
+     "tests/test_feature_command_aliases.py::test_group_constructor_registers_aliases",
+     "tests/test_feature_command_aliases.py::test_help_shows_alias_labels",
+     "tests/test_feature_command_aliases.py::test_invoke_via_alias_preserves_typed_name",
+     "tests/test_feature_command_aliases.py::test_listing_lookup_and_completion_exclude_aliases",
+     "tests/test_feature_command_aliases.py::test_reregistration_replaces_and_drops_old_aliases",
+     "tests/test_feature_command_aliases.py::test_single_string_aliases_raises_type_error"
+    ],
+    "passing_at_base": [],
+    "failing_with_patch": [],
+    "regressions": [],
+    "ok": true,
+    "p2p_count": 2434
+   }
+  }
+ ],
+ "repairs": 1,
+ "f2p": 17,
+ "category": "command-dispatch",
+ "primary_file": "src/click/core.py"
+}

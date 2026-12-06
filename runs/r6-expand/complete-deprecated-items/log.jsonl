@@ -1,0 +1,6 @@
+{"at": "2026-12-06T16:41:27", "event": "spec", "chars": 7196}
+{"at": "2026-12-06T16:43:14", "event": "authored", "edits": 8}
+{"at": "2026-12-06T16:43:15", "event": "gate", "round": 0, "ok": false, "failure": "Hidden test module violates the test rules:\n- line 232: asserted literal 'plain,c' is not stated in instruction.md\n- line 233: asserted literal 'plain,b' is not stated in instruction.md\n- line 237: asserted literal 'plain,b' is not stated in instruction.md\n- line 242: asserted literal 'plain,b' is not stated in instruction.md\n- line 243: asserted literal 'plain,c' is not stated in instruction.md\n-"}
+{"at": "2026-12-06T16:44:07", "event": "repair", "round": 1, "fault": "tests", "diagnosis": "The reference implementation satisfies the spec. The hidden tests fail the gate because some assertions use literals not stated in instruction.md: the chained sibling names 'b'/'c', the choice values 'xval'/'yval', the invocation echo \"old='xval'\", and the command names 'visible'/'secret'. Renaming the fixtures to spec-stated names ('new', 'old', '--old', '--name') keeps every requirement check intact."}
+{"at": "2026-12-06T16:44:11", "event": "gate", "round": 1, "ok": true, "failure": ""}
+{"at": "2026-12-06T16:44:11", "event": "packaged", "task_dir": ".work/staging_tasks/complete-deprecated-items", "repairs": 1, "f2p": 10}

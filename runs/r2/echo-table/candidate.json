@@ -1,0 +1,21 @@
+{
+ "slug": "echo-table",
+ "title": "click.echo_table for aligned tabular output",
+ "category": "output-formatting",
+ "primary_file": "src/click/utils.py",
+ "files": [
+  "src/click/utils.py",
+  "src/click/__init__.py"
+ ],
+ "summary": "Printing simple aligned tables is a common CLI need, and click already has the measuring logic internally but does not expose it. Add click.echo_table(rows, headers=None, col_align=None, file=None, err=False). Values are converted with str(), and each column is padded to its widest cell using the display width after ANSI styles are stripped. Columns are separated by two spaces, and a header row is followed by a dashed rule. col_align takes 'left' or 'right' for each column. A row of the wrong length, or a col_align of the wrong length or with an invalid value, raises ValueError. Output goes through click.echo, so CliRunner captures it and styles are removed when the output is not a tty.",
+ "new_symbols": [
+  "echo_table"
+ ],
+ "upstream": {
+  "ok": true,
+  "hits": {},
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_ref": "origin/main",
+  "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+ }
+}

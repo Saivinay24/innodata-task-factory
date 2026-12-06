@@ -1,0 +1,96 @@
+{
+ "slug": "duration-param-type",
+ "ok": true,
+ "layout_problems": [],
+ "task_dir": ".work/staging_tasks/duration-param-type",
+ "rounds": [
+  {
+   "round": 0,
+   "failure": "Hidden test module violates the test rules:\n- line 91: asserted literal 'Duration cannot be negative: -5.' is not stated in instruction.md\n- line 92: asserted literal 'Duration cannot be negative: -1.5.' is not stated in instruction.md\n- line 94: asserted literal 'True is not a valid duration.' is not stated in instruction.md\n- line 95: asserted literal 'False is not a valid duration.' is not stated in instruction.md\n- line 96: asserted literal '[1] is not a valid duration.' is not stated in instruction.md\n- line 139: asserted literal \"Duration unit 'm' appears more than once in '1m1s1m'.\" is not stated in instruction.md\n- line 139: asserted literal '1m1s1m' is not stated in instruction.md\n- line 174: asserted literal \"Error: Invalid value for '--timeout': Duration cannot be empty.\" is not stated in instruction.md\n- line 186: asserted literal \"Error: Invalid value for 'ARG': Duration cannot be negative: '-5s'.\" is not stated in instruction.md\n- line 193: asserted literal \"Error: Invalid value for 'ARG': '1h30' is not a valid duration.\" is not stated in instruction.md\n- line 199: asserted literal \"Error: Invalid value for 'ARG': Duration unit 'h' appears more than once in '1h2h'.\" is not stated in instruction.md\n- line 220: asserted literal '--other TIME' is not stated in instruction.md\n- line 221: asserted literal 'Usage: cli [OPTIONS] DURATION' is not stated in instruction.md\n- line 230: asserted literal 'Usage: cli2 [OPTIONS] SPAN' is not stated in instruction.md\n- line 350: asserted literal \"Error: Invalid value for '--every': Duration units must be in descending order (w, d, h, m, s, ms): '1m1h1m'.\" is not stated in instruction.md\n- line 368: asserted literal \"Duration cannot be negative: '-5'.\" is not stated in instruction.md\n- line 380: asserted literal \"Unknown duration unit 'min' in '5min'. Valid units are: w, d, h, m, s, ms.\" is not stated in instruction.md",
+   "gate": null
+  },
+  {
+   "round": 1,
+   "failure": "1 feature test(s) FAIL with the reference patch applied: ['tests/test_feature_duration_param_type.py::test_command_line_usage_errors_for_option_and_argument']\n\npytest output (patched):\n....F......                                                              [100%]\n=================================== FAILURES ===================================\n____________ test_command_line_usage_errors_for_option_and_argument ____________\n\n    def test_command_line_usage_errors_for_option_and_argument():\n        @click.command()\n        @click.option(\"--timeout\", type=click.Duration(), default=\"30s\")\n        def cli(timeout):\n            click.echo(repr(timeout))\n    \n        runner = CliRunner()\n        opt = \"--timeout\"\n    \n        value = \"30m1h\"\n        result = runner.invoke(cli, [opt, value])\n        assert result.exit_code == 2\n        assert \"Usage: cli [OPTIONS]\" in result.output\n        assert \"Try 'cli --help' for help.\" in result.output\n        assert _cli_error(opt, ORDER.format(value=value)) in result.output\n    \n        value = \"5x\"\n        result = runner.invoke(cli, [opt, value])\n        assert result.exit_code == 2\n        assert _cli_error(opt, UNKNOWN.format(unit=\"x\", value=value)) in result.output\n    \n        value = \"\"\n        result = runner.invoke(cli, [opt, value])\n        assert result.exit_code == 2\n        assert _cli_error(opt, EMPTY) in result.output\n    \n        @click.command()\n        @click.argument(\"arg\", type=click.Duration())\n        def cmd(arg):\n            click.echo(repr(arg))\n    \n        arg = \"ARG\"\n    \n        value = \"-5s\"\n        result = runner.invoke(cmd, [\"--\", value])\n        assert result.exit_code == 2\n>       assert _cli_error(arg, NEGATIVE.format(value=value)) in result.output\nE       assert \"Error: Invalid value for 'ARG': Duration cannot be negative: '-5s'.\" in \"Usage: cmd [OPTIONS] DURATION\\nTry 'cmd --help' for help.\\n\\nError: Invalid value for 'DURATION': Duration cannot be negative: '-5s'.\\n\"\nE        +  where \"Error: Invalid value for 'ARG': Duration cannot be negative: '-5s'.\" = _cli_error('ARG', \"Duration cannot be negative: '-5s'.\")\nE        +    where \"Duration cannot be negative: '-5s'.\" = <built-in method format of str object at 0xf9d06a491840>(value='-5s')\nE        +      where <built-in method format of str object at 0xf9d06a491840> = 'Duration cannot be negative: {value!r}.'.format\nE        +  and   \"Usage: cmd [OPTIONS] DURATION\\nTry 'cmd --help' for help.\\n\\nError: Invalid value for 'DURATION': Duration cannot be negative: '-5s'.\\n\" = <Result SystemExit(2)>.output\n\ntests/test_feature_duration_param_type.py:188: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_feature_duration_param_type.py::test_command_line_usage_errors_for_option_and_argument\n1 failed, 10 passed in 0.04s\n",
+   "gate": {
+    "feature_ids": [
+     "tests/test_feature_duration_param_type.py::test_command_line_usage_errors_for_option_and_argument",
+     "tests/test_feature_duration_param_type.py::test_defaults_string_timedelta_and_none",
+     "tests/test_feature_duration_param_type.py::test_direct_convert_non_string_inputs",
+     "tests/test_feature_duration_param_type.py::test_empty_negative_and_malformed_messages",
+     "tests/test_feature_duration_param_type.py::test_environment_variables_single_multiple_and_nargs",
+     "tests/test_feature_duration_param_type.py::test_help_metavar_and_override",
+     "tests/test_feature_duration_param_type.py::test_multiple_nargs_and_tuple_types",
+     "tests/test_feature_duration_param_type.py::test_name_repr_info_dict_and_import_paths",
+     "tests/test_feature_duration_param_type.py::test_option_parses_units_compounds_fractions_and_bare_numbers",
+     "tests/test_feature_duration_param_type.py::test_prompts_with_duration_type",
+     "tests/test_feature_duration_param_type.py::test_unknown_repeated_and_order_messages"
+    ],
+    "f2p": [
+     "tests/test_feature_duration_param_type.py::test_defaults_string_timedelta_and_none",
+     "tests/test_feature_duration_param_type.py::test_direct_convert_non_string_inputs",
+     "tests/test_feature_duration_param_type.py::test_empty_negative_and_malformed_messages",
+     "tests/test_feature_duration_param_type.py::test_environment_variables_single_multiple_and_nargs",
+     "tests/test_feature_duration_param_type.py::test_help_metavar_and_override",
+     "tests/test_feature_duration_param_type.py::test_multiple_nargs_and_tuple_types",
+     "tests/test_feature_duration_param_type.py::test_name_repr_info_dict_and_import_paths",
+     "tests/test_feature_duration_param_type.py::test_option_parses_units_compounds_fractions_and_bare_numbers",
+     "tests/test_feature_duration_param_type.py::test_prompts_with_duration_type",
+     "tests/test_feature_duration_param_type.py::test_unknown_repeated_and_order_messages"
+    ],
+    "passing_at_base": [],
+    "failing_with_patch": [
+     "tests/test_feature_duration_param_type.py::test_command_line_usage_errors_for_option_and_argument"
+    ],
+    "regressions": [],
+    "ok": false
+   }
+  },
+  {
+   "round": 2,
+   "failure": "Hidden test module violates the test rules:\n- line 196: asserted literal \"Try 'cmd --help' for help.\" is not stated in instruction.md",
+   "gate": null
+  },
+  {
+   "round": 3,
+   "failure": null,
+   "gate": {
+    "feature_ids": [
+     "tests/test_feature_duration_param_type.py::test_command_line_usage_errors_for_option_and_argument",
+     "tests/test_feature_duration_param_type.py::test_defaults_string_timedelta_and_none",
+     "tests/test_feature_duration_param_type.py::test_direct_convert_non_string_inputs",
+     "tests/test_feature_duration_param_type.py::test_empty_negative_and_malformed_messages",
+     "tests/test_feature_duration_param_type.py::test_environment_variables_single_multiple_and_nargs",
+     "tests/test_feature_duration_param_type.py::test_help_metavar_and_override",
+     "tests/test_feature_duration_param_type.py::test_multiple_nargs_and_tuple_types",
+     "tests/test_feature_duration_param_type.py::test_name_repr_info_dict_and_import_paths",
+     "tests/test_feature_duration_param_type.py::test_option_parses_units_compounds_fractions_and_bare_numbers",
+     "tests/test_feature_duration_param_type.py::test_prompts_with_duration_type",
+     "tests/test_feature_duration_param_type.py::test_unknown_repeated_and_order_messages"
+    ],
+    "f2p": [
+     "tests/test_feature_duration_param_type.py::test_command_line_usage_errors_for_option_and_argument",
+     "tests/test_feature_duration_param_type.py::test_defaults_string_timedelta_and_none",
+     "tests/test_feature_duration_param_type.py::test_direct_convert_non_string_inputs",
+     "tests/test_feature_duration_param_type.py::test_empty_negative_and_malformed_messages",
+     "tests/test_feature_duration_param_type.py::test_environment_variables_single_multiple_and_nargs",
+     "tests/test_feature_duration_param_type.py::test_help_metavar_and_override",
+     "tests/test_feature_duration_param_type.py::test_multiple_nargs_and_tuple_types",
+     "tests/test_feature_duration_param_type.py::test_name_repr_info_dict_and_import_paths",
+     "tests/test_feature_duration_param_type.py::test_option_parses_units_compounds_fractions_and_bare_numbers",
+     "tests/test_feature_duration_param_type.py::test_prompts_with_duration_type",
+     "tests/test_feature_duration_param_type.py::test_unknown_repeated_and_order_messages"
+    ],
+    "passing_at_base": [],
+    "failing_with_patch": [],
+    "regressions": [],
+    "ok": true,
+    "p2p_count": 2434
+   }
+  }
+ ],
+ "repairs": 3,
+ "f2p": 11,
+ "category": "value-conversion",
+ "primary_file": "src/click/types.py"
+}

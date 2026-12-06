@@ -1,0 +1,20 @@
+{
+ "slug": "option-mutually-exclusive-with",
+ "title": "Declare mutually exclusive options with mutually_exclusive_with=",
+ "category": "parse-validation",
+ "primary_file": "src/click/core.py",
+ "files": [
+  "src/click/core.py"
+ ],
+ "summary": "Users often need options that cannot be combined, such as --json and --csv. Today they must write a custom callback that inspects ctx.params, and that check depends on processing order. Add a new Option parameter, mutually_exclusive_with: a list of other parameter names. After parsing, if this option and any listed option both have a ParameterSource other than DEFAULT or DEFAULT_MAP, click raises UsageError naming both options, for example \"Option '--json' cannot be used together with '--csv'.\" Listing a name that does not belong to a parameter of the command raises TypeError when the context is created.",
+ "new_symbols": [
+  "mutually_exclusive_with"
+ ],
+ "upstream": {
+  "ok": true,
+  "hits": {},
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_ref": "origin/main",
+  "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+ }
+}

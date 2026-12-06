@@ -1,0 +1,52 @@
+{
+ "slug": "complete-deprecated-items",
+ "ok": true,
+ "layout_problems": [],
+ "task_dir": ".work/staging_tasks/complete-deprecated-items",
+ "rounds": [
+  {
+   "round": 0,
+   "failure": "Hidden test module violates the test rules:\n- line 232: asserted literal 'plain,c' is not stated in instruction.md\n- line 233: asserted literal 'plain,b' is not stated in instruction.md\n- line 237: asserted literal 'plain,b' is not stated in instruction.md\n- line 242: asserted literal 'plain,b' is not stated in instruction.md\n- line 243: asserted literal 'plain,c' is not stated in instruction.md\n- line 319: asserted literal 'plain,xval' is not stated in instruction.md\n- line 320: asserted literal 'plain,yval' is not stated in instruction.md\n- line 325: asserted literal \"old='xval'\" is not stated in instruction.md\n- line 297: asserted literal 'visible' is not stated in instruction.md\n- line 298: asserted literal 'secret' is not stated in instruction.md",
+   "gate": null
+  },
+  {
+   "round": 1,
+   "failure": null,
+   "gate": {
+    "feature_ids": [
+     "tests/test_feature_complete_deprecated_items.py::test_context_default_inheritance_and_context_settings",
+     "tests/test_feature_complete_deprecated_items.py::test_hidden_items_never_offered_in_any_mode",
+     "tests/test_feature_complete_deprecated_items.py::test_hide_chained_siblings_uses_subcommand_context",
+     "tests/test_feature_complete_deprecated_items.py::test_hide_does_not_affect_value_completion_help_or_invocation",
+     "tests/test_feature_complete_deprecated_items.py::test_hide_option_names_per_name_exact_match",
+     "tests/test_feature_complete_deprecated_items.py::test_hide_subcommands_and_options_end_to_end",
+     "tests/test_feature_complete_deprecated_items.py::test_invalid_value_stored_and_raises_on_shell_complete",
+     "tests/test_feature_complete_deprecated_items.py::test_mark_prefix_rules_relative_to_show",
+     "tests/test_feature_complete_deprecated_items.py::test_mark_zsh_end_to_end",
+     "tests/test_feature_complete_deprecated_items.py::test_show_default_is_identical_to_explicit_show"
+    ],
+    "f2p": [
+     "tests/test_feature_complete_deprecated_items.py::test_context_default_inheritance_and_context_settings",
+     "tests/test_feature_complete_deprecated_items.py::test_hidden_items_never_offered_in_any_mode",
+     "tests/test_feature_complete_deprecated_items.py::test_hide_chained_siblings_uses_subcommand_context",
+     "tests/test_feature_complete_deprecated_items.py::test_hide_does_not_affect_value_completion_help_or_invocation",
+     "tests/test_feature_complete_deprecated_items.py::test_hide_option_names_per_name_exact_match",
+     "tests/test_feature_complete_deprecated_items.py::test_hide_subcommands_and_options_end_to_end",
+     "tests/test_feature_complete_deprecated_items.py::test_invalid_value_stored_and_raises_on_shell_complete",
+     "tests/test_feature_complete_deprecated_items.py::test_mark_prefix_rules_relative_to_show",
+     "tests/test_feature_complete_deprecated_items.py::test_mark_zsh_end_to_end",
+     "tests/test_feature_complete_deprecated_items.py::test_show_default_is_identical_to_explicit_show"
+    ],
+    "passing_at_base": [],
+    "failing_with_patch": [],
+    "regressions": [],
+    "ok": true,
+    "p2p_count": 2434
+   }
+  }
+ ],
+ "repairs": 1,
+ "f2p": 10,
+ "category": "shell-completion",
+ "primary_file": "src/click/shell_completion.py"
+}

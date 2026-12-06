@@ -1,0 +1,2556 @@
+{
+ "at": "20261206-0236",
+ "model": "opus",
+ "rows": [
+  {
+   "task": "bytesize-param-type",
+   "model": "opus",
+   "rounds": [
+    {
+     "round": 0,
+     "instruction_chars": 7406,
+     "uncovered": [
+      "test_direct_conversion_values",
+      "test_multiple_and_nargs_convert_each_item"
+     ],
+     "lint": [],
+     "run": {
+      "task": "bytesize-param-type",
+      "model": "opus",
+      "attempt": 1,
+      "files": [
+       "src/click/types.py",
+       "src/click/__init__.py"
+      ],
+      "cost_usd": 0.3118,
+      "calls": 2,
+      "fresh_calls": 2,
+      "error": null,
+      "patch_lines": 111,
+      "reward": 1.0,
+      "harbor_out": ".work/harbor_jobs_blind/bytesize-param-type__opus-a1-r0__oracle__20261206-022802",
+      "seconds": 22.0,
+      "f2p_total": 51,
+      "f2p_passed": 51,
+      "failing": [],
+      "p2p_broken": [],
+      "f2p_log_tail": "...................................................                      [100%]\n51 passed in 0.03s\n"
+     },
+     "classification": {
+      "label": "pass",
+      "spec_gap_tests": [],
+      "model_weakness": []
+     },
+     "coverage": {
+      "test_type_identity_name_info_dict_and_import_paths": {
+       "checks": [
+        {
+         "behaviour": "click.ByteSize() is a ParamType instance",
+         "source": "spec",
+         "quote": "`click.ByteSize()` returns a parameter type instance.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "click.types.ByteSize is click.ByteSize",
+         "source": "spec",
+         "quote": "The class is importable as `click.ByteSize` and as `click.types.ByteSize`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "name == 'bytesize'",
+         "source": "spec",
+         "quote": "The type's `name` attribute is `\"bytesize\"`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "to_info_dict exact dict",
+         "source": "spec",
+         "quote": "`to_info_dict()` returns exactly `{\"param_type\": \"ByteSize\", \"name\": \"bytesize\"}`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "convert_type(int)/convert_type(str) still INT/STRING",
+         "source": "spec",
+         "quote": "Passing `int` or `str` as a type still maps to `INT` and `STRING`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_direct_conversion_values": {
+       "checks": [
+        {
+         "behaviour": "result type is exactly int",
+         "source": "spec",
+         "quote": "Successful conversion always returns a Python `int`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "no unit means bytes ('1024' -> 1024)",
+         "source": "spec",
+         "quote": "When the unit is omitted, the number is a count of bytes. For example, `\"1024\"` returns `1024`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "KB = 1000",
+         "source": "spec",
+         "quote": "| `KB` | 1000 |",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "MB = 1000^2",
+         "source": "spec",
+         "quote": "| `MB` | 1000\u00b2 |",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "GB = 1000^3",
+         "source": "spec",
+         "quote": "| `GB` | 1000\u00b3 |",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "TB = 1000^4",
+         "source": "spec",
+         "quote": "| `TB` | 1000\u2074 |",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "KiB = 1024",
+         "source": "spec",
+         "quote": "| `KiB` | 1024 |",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "MiB = 1024^2",
+         "source": "spec",
+         "quote": "| `MiB` | 1024\u00b2 |",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "GiB = 1024^3",
+         "source": "spec",
+         "quote": "| `GiB` | 1024\u00b3 |",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "TiB = 1024^4",
+         "source": "spec",
+         "quote": "| `TiB` | 1024\u2074 |",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "B = 1 ('1.9B' -> 1)",
+         "source": "spec",
+         "quote": "`\"1.9B\"` \u2192 `1`",
+         "quote_valid": false
+        },
+        {
+         "behaviour": "case-insensitive decimal units (kb, Kb, kB)",
+         "source": "spec",
+         "quote": "`kb`, `Kb`, `KB` and `kB` all mean 1000.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "case-insensitive binary units (kib, KIB)",
+         "source": "spec",
+         "quote": "`kib`, `KIB` and `KiB` all mean 1024.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "whitespace (space or tab) or none between number and unit",
+         "source": "spec",
+         "quote": "Any amount of whitespace is permitted:",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "space, tab and no separator between number and unit are equivalent",
+         "source": "spec",
+         "quote": "between the number and the unit",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "leading/trailing whitespace stripped",
+         "source": "spec",
+         "quote": "before and after the whole value (`\"  10MB  \"`)",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "fractional numbers accepted",
+         "source": "spec",
+         "quote": "It may be followed by a `.` and one or more ASCII digits. For example, `10`, `1.5` and `0.25` are valid.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "result is floor of number x multiplier",
+         "source": "spec",
+         "quote": "The result is the floor of (number \u00d7 multiplier).",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact decimal arithmetic",
+         "source": "spec",
+         "quote": "The computation must be exact (decimal arithmetic), not binary floating point.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'1.5KB' -> 1500",
+         "source": "spec",
+         "quote": "`\"1.5KB\"` \u2192 `1500`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'1.5KiB' -> 1536",
+         "source": "spec",
+         "quote": "`\"1.5KiB\"` \u2192 `1536`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'0.29KB' -> 290",
+         "source": "spec",
+         "quote": "`\"0.29KB\"` \u2192 `290`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'1.0005KB' -> 1000",
+         "source": "spec",
+         "quote": "`\"1.0005KB\"` \u2192 `1000`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'0.5' -> 0",
+         "source": "spec",
+         "quote": "`\"0.5\"` \u2192 `0`",
+         "quote_valid": false
+        },
+        {
+         "behaviour": "'0.25KiB' -> 256 (follows from the floor rule and the KiB multiplier)",
+         "source": "spec",
+         "quote": "The result is the floor of (number \u00d7 multiplier).",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'1000000TiB' computed exactly",
+         "source": "spec",
+         "quote": "`\"1000000TiB\"` \u2192 `1000000 * 1024**4`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "type instance callable directly, returns same int",
+         "source": "spec",
+         "quote": "it can be called directly, like any other click parameter type.",
+         "quote_valid": true
+        }
+       ],
+       "covered": false
+      },
+      "test_non_string_input": {
+       "checks": [
+        {
+         "behaviour": "non-negative int returned unchanged as int (0, 4096)",
+         "source": "spec",
+         "quote": "A value that is already an `int` (excluding `bool`) and is \u2265 0 is returned unchanged.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "None -> None via __call__",
+         "source": "spec",
+         "quote": "`None` converts to `None`, as with every parameter type.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "negative int raises BadParameter",
+         "source": "spec",
+         "quote": "A negative `int` fails.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "failure raises click.BadParameter",
+         "source": "spec",
+         "quote": "Every failure raises `click.BadParameter` with the single message given in \"Exact messages\".",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "message for -5 exact",
+         "source": "spec",
+         "quote": "`-5` (int) \u2192 `-5 is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "message exposed via BadParameter.message attribute",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_invalid_strings_raise_bad_parameter_with_exact_message": {
+       "checks": [
+        {
+         "behaviour": "failures raise click.BadParameter",
+         "source": "spec",
+         "quote": "Every failure raises `click.BadParameter` with the single message given in \"Exact messages\".",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "message template",
+         "source": "spec",
+         "quote": "{value!r} is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "value in message is repr of original input",
+         "source": "spec",
+         "quote": "The `{value!r}` in the message is the `repr()` of the original value as passed in, before whitespace stripping.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'-5MB' and '+5MB' rejected",
+         "source": "spec",
+         "quote": "a leading sign (`+` or `-`)",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'10XB','10K','10M','10KiB/s','10bytes','10kbit' rejected",
+         "source": "spec",
+         "quote": "For example, `K`, `M`, `KiB/s`, `bytes`, `kbit` and `XB` are all rejected.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'.5' rejected",
+         "source": "spec",
+         "quote": "a missing integer part (`.5`)",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'5.' rejected",
+         "source": "spec",
+         "quote": "a trailing bare dot (`5.`)",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'1e3' rejected",
+         "source": "spec",
+         "quote": "exponent notation (`1e3`)",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'1_000' and '1,000' rejected",
+         "source": "spec",
+         "quote": "digit separators (`1_000`, `1,000`)",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'' rejected",
+         "source": "spec",
+         "quote": "an empty or whitespace-only string,",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'MB' rejected",
+         "source": "spec",
+         "quote": "a unit with no number (`\"MB\"`),",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_exact_message_examples": {
+       "checks": [
+        {
+         "behaviour": "'10XB' exact message",
+         "source": "spec",
+         "quote": "`\"10XB\"` \u2192 `'10XB' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'-5MB' exact message",
+         "source": "spec",
+         "quote": "`\"-5MB\"` \u2192 `'-5MB' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'' exact message",
+         "source": "spec",
+         "quote": "`\"\"` \u2192 `'' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "raises click.BadParameter",
+         "source": "spec",
+         "quote": "Every failure raises `click.BadParameter` with the single message given in \"Exact messages\".",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_cli_valid_values_and_default": {
+       "checks": [
+        {
+         "behaviour": "exit code 0 on success",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "--size 1.5GiB -> 1610612736",
+         "source": "spec",
+         "quote": "$ cli --size 1.5GiB\n1610612736",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "--size '10 kb' -> 10000",
+         "source": "spec",
+         "quote": "$ cli --size \"10 kb\"\n10000",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "string default '1MB' converted to 1000000",
+         "source": "spec",
+         "quote": "a string default such as `default=\"1MB\"` is converted",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "int default 1000000 converted/kept as int",
+         "source": "spec",
+         "quote": "as is an int default.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_cli_unknown_unit_and_negative_are_usage_errors": {
+       "checks": [
+        {
+         "behaviour": "exit code 2",
+         "source": "spec",
+         "quote": "The command exits with code 2.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "usage line and Try hint present",
+         "source": "spec",
+         "quote": "preceded by the usage line and the \"Try ... for help.\" hint.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "error line for 10XB",
+         "source": "spec",
+         "quote": "Error: Invalid value for '--size': '10XB' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "error line for --size=-1KB",
+         "source": "spec",
+         "quote": "Error: Invalid value for '--size': '-1KB' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_argument_usage_metavar_and_error": {
+       "checks": [
+        {
+         "behaviour": "argument '2MiB' -> 2097152, exit 0",
+         "source": "spec",
+         "quote": "| `MiB` | 1024\u00b2 |",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "invalid argument 'MB' exits 2",
+         "source": "spec",
+         "quote": "The command exits with code 2.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "argument error line names 'LIMIT'",
+         "source": "spec",
+         "quote": "For an argument, the parameter is named as usual, e.g. `Error: Invalid value for 'LIMIT': <message>`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'MB' message content",
+         "source": "spec",
+         "quote": "a unit with no number (`\"MB\"`),",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "LIMIT shown in usage/help",
+         "source": "spec",
+         "quote": "An argument named `limit` is shown in usage as `LIMIT`, following the normal argument behaviour.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "--help exit 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_help_shows_size_metavar": {
+       "checks": [
+        {
+         "behaviour": "--help exit 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "help contains '--size SIZE'",
+         "source": "spec",
+         "quote": "Help-text fragment for an option `--size`: `--size SIZE`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "get_metavar(param, ctx) returns 'SIZE'",
+         "source": "spec",
+         "quote": "def get_metavar(self, param: click.Parameter, ctx: click.Context) -> str: ...  # returns \"SIZE\"",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_envvar_and_auto_envvar": {
+       "checks": [
+        {
+         "behaviour": "envvar value '1.5GiB' read and converted",
+         "source": "spec",
+         "quote": "values are read and converted.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "invalid envvar value exits 2",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "invalid envvar message text",
+         "source": "spec",
+         "quote": "{value!r} is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "auto_envvar_prefix lookup (APP_LIMIT)",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "auto envvar '10 kb' -> 10000",
+         "source": "spec",
+         "quote": "`kb`, `Kb`, `KB` and `kB` all mean 1000.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_multiple_and_nargs_convert_each_item": {
+       "checks": [
+        {
+         "behaviour": "multiple values each converted (1000,1024,7)",
+         "source": "spec",
+         "quote": "**`multiple=True`:** each value is converted independently.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "nargs=2 items each converted (1000000,2)",
+         "source": "spec",
+         "quote": "**`nargs`:** each item is converted independently.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'2B' -> 2",
+         "source": "spec",
+         "quote": "| `B`  | 1 |",
+         "quote_valid": false
+        },
+        {
+         "behaviour": "multiple/nargs values delivered as tuples",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "one invalid item in multiple -> exit 2",
+         "source": "spec",
+         "quote": "The command exits with code 2.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "error line for invalid multiple item",
+         "source": "spec",
+         "quote": "Error: Invalid value for '--size': '10XB' is not a valid size. Accepted units: B, KB, MB, GB, TB, KiB, MiB, GiB, TiB.",
+         "quote_valid": true
+        }
+       ],
+       "covered": false
+      },
+      "test_prompt_converts_input": {
+       "checks": [
+        {
+         "behaviour": "prompt reads input from stdin",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "prompted value converted (1.5GiB -> 1610612736)",
+         "source": "spec",
+         "quote": "**Prompts:** conversion works with `ctx`/`param` set to `None`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "direct convert with None ctx/param and surrounding whitespace",
+         "source": "spec",
+         "quote": "before and after the whole value (`\"  10MB  \"`)",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      }
+     }
+    }
+   ],
+   "instruction_repaired": false,
+   "final_label": "pass",
+   "final_reward": 1.0,
+   "latent_uncovered_passed": [
+    "test_direct_conversion_values",
+    "test_multiple_and_nargs_convert_each_item"
+   ]
+  },
+  {
+   "task": "echo-table",
+   "model": "opus",
+   "rounds": [
+    {
+     "round": 0,
+     "instruction_chars": 8151,
+     "uncovered": [],
+     "lint": [],
+     "run": {
+      "task": "echo-table",
+      "model": "opus",
+      "attempt": 1,
+      "files": [
+       "src/click/termui.py",
+       "src/click/__init__.py"
+      ],
+      "cost_usd": 0.2535,
+      "calls": 2,
+      "fresh_calls": 0,
+      "error": null,
+      "patch_lines": 115,
+      "reward": 1.0,
+      "harbor_out": ".work/harbor_jobs_blind/echo-table__opus-a1-r0__oracle__20261206-022940",
+      "seconds": 22.1,
+      "f2p_total": 12,
+      "f2p_passed": 12,
+      "failing": [],
+      "p2p_broken": [],
+      "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n"
+     },
+     "classification": {
+      "label": "pass",
+      "spec_gap_tests": [],
+      "model_weakness": []
+     },
+     "coverage": {
+      "test_headers_default_left_alignment_and_return_none": {
+       "checks": [
+        {
+         "behaviour": "click.echo_table is accessible as a top-level attribute",
+         "source": "spec",
+         "quote": "Import it from the top-level package as `click.echo_table`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "command exits with code 0 when it finishes normally",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "echo_table returns None",
+         "source": "spec",
+         "quote": "writes a table and returns `None`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "int cells are converted with str()",
+         "source": "spec",
+         "quote": "Every cell value and every header value is converted with the built-in `str()` before it is measured or printed.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "column width is the max width, including the header cell",
+         "source": "spec",
+         "quote": "The width of each column is the largest display width among all cells in that column. The header cell counts when headers are given.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "with no col_align, every column is left-aligned",
+         "source": "spec",
+         "quote": "When `col_align` is `None`, every column is left-aligned.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "last column is padded and trailing spaces are kept",
+         "source": "spec",
+         "quote": "Every column is padded, including the last one. Trailing spaces are kept and not stripped.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "cells are joined by exactly two spaces",
+         "source": "spec",
+         "quote": "Each row becomes one line. Its padded cells are joined by exactly two spaces",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "each line ends with a newline",
+         "source": "spec",
+         "quote": "Each line ends with a newline.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "output order is header line, rule line, then data rows",
+         "source": "spec",
+         "quote": "When `headers` is not `None`, the output has this order:",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "rule line has dashes per column at column width, joined by two spaces",
+         "source": "spec",
+         "quote": "A rule line made of one group of `-` characters per column. Each group is exactly as long as the column's width. Groups are joined by two spaces.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "data rows keep their original order",
+         "source": "spec",
+         "quote": "The data rows, in their original order.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "output is captured by CliRunner",
+         "source": "spec",
+         "quote": "Output is captured by `click.testing.CliRunner`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_right_alignment_no_headers_styled_cells_unstyled_output": {
+       "checks": [
+        {
+         "behaviour": "exit code 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "number of columns comes from the first row when there are no headers",
+         "source": "spec",
+         "quote": "Otherwise, the number of columns is the length of the first row.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "col_align entry i sets the alignment of column i",
+         "source": "spec",
+         "quote": "Entry *i* sets the alignment of column *i*.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "right columns are padded before the text and left columns after it",
+         "source": "spec",
+         "quote": "A `\"left\"` column adds the spaces after the text. A `\"right\"` column adds them before the text.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "without headers, no header line or rule line is printed",
+         "source": "spec",
+         "quote": "Without headers, no header line or rule line is printed.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "display width ignores ANSI codes",
+         "source": "spec",
+         "quote": "The display width of a cell is the number of characters in its string after all ANSI escape sequences are removed, the same way `click.unstyle` removes them.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "styles are stripped when output is not a tty",
+         "source": "spec",
+         "quote": "ANSI styles are removed when the destination is not a terminal, exactly as `click.echo` does.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_positional_args_tuples_and_generator_rows": {
+       "checks": [
+        {
+         "behaviour": "exit code 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "all five parameters can be passed by position or by keyword with the given names",
+         "source": "spec",
+         "quote": "All parameters may be passed by position or by keyword, using the names shown above.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "headers and col_align may be tuples",
+         "source": "spec",
+         "quote": "`headers` and `col_align` may be any sequence, such as a list or a tuple.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "rows may be a generator or iterator, consumed once, with correct widths",
+         "source": "spec",
+         "quote": "`rows` may be any iterable of sequences, including a generator. It is consumed only once.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "column count is taken from the first row of an iterator when there are no headers",
+         "source": "spec",
+         "quote": "Otherwise, the number of columns is the length of the first row.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "output matches examples 1 and 2 in sequence",
+         "source": "spec",
+         "quote": "Every line is written through `click.echo`, using the same `file` and `err` arguments.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_cell_conversion_with_str": {
+       "checks": [
+        {
+         "behaviour": "None becomes 'None'",
+         "source": "spec",
+         "quote": "`None` becomes `\"None\"`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "5 becomes '5'",
+         "source": "spec",
+         "quote": "`5` becomes `\"5\"`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "b\"x\" becomes \"b'x'\"",
+         "source": "spec",
+         "quote": "`b\"x\"` becomes `\"b'x'\"`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the single (last) column is padded to the column width",
+         "source": "spec",
+         "quote": "Every column is padded, including the last one. Trailing spaces are kept and not stripped.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "a given file receives the output",
+         "source": "spec",
+         "quote": "A given `file` receives the output.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exactly 3 newline-terminated lines, with no header or rule",
+         "source": "spec",
+         "quote": "Without headers, no header line or rule line is printed.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "each line ends with a newline",
+         "source": "spec",
+         "quote": "Each line ends with a newline.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_styles_kept_with_color_and_widths_from_unstyled_text": {
+       "checks": [
+        {
+         "behaviour": "exit code 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "color is forced via CliRunner invoke color=True",
+         "source": "spec",
+         "quote": "No `color` parameter. Use the existing `click.echo` color resolution, such as forcing color via `CliRunner(...).invoke(..., color=True)`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the styled cell text appears unchanged in the output",
+         "source": "spec",
+         "quote": "The original text of each cell, including any ANSI codes, is kept unchanged. Only spaces are added.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "widths come from the unstyled text, so the unstyled output matches example 2",
+         "source": "spec",
+         "quote": "Column widths are always computed from the unstyled text. Columns therefore line up both with and without styling.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_empty_rows": {
+       "checks": [
+        {
+         "behaviour": "exit code 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "with empty rows and headers given, only the header and rule lines are written",
+         "source": "spec",
+         "quote": "If `rows` is empty and `headers` is given, only the header line and the rule line are written.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "headers given as a tuple are accepted",
+         "source": "spec",
+         "quote": "`headers` and `col_align` may be any sequence, such as a list or a tuple.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "rule groups have the header widths and are joined by two spaces",
+         "source": "spec",
+         "quote": "A rule line made of one group of `-` characters per column. Each group is exactly as long as the column's width. Groups are joined by two spaces.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "output ends with a newline",
+         "source": "spec",
+         "quote": "Each line ends with a newline.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "with empty rows and no headers, nothing is written, no error is raised, and an invalid col_align is ignored",
+         "source": "spec",
+         "quote": "If `rows` is empty and `headers` is `None`, nothing is written and no error is raised. `col_align` is not validated in this case.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "an empty iterator for rows is accepted",
+         "source": "spec",
+         "quote": "`rows` may be any iterable of sequences, including a generator. It is consumed only once.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_err_and_file_destinations": {
+       "checks": [
+        {
+         "behaviour": "exit code 0",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "err=True writes the table to stderr",
+         "source": "spec",
+         "quote": "`err=True` writes to stderr.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "stdout is empty when err=True",
+         "source": "spec",
+         "quote": "Every line is written through `click.echo`, using the same `file` and `err` arguments.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "CliRunner exposes separate result.stdout and result.stderr",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the given file receives the table and runner output is empty",
+         "source": "spec",
+         "quote": "A given `file` receives the output.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_row_length_error_reports_first_bad_row_and_writes_nothing": {
+       "checks": [
+        {
+         "behaviour": "exit code 1 and result.exception is the ValueError",
+         "source": "spec",
+         "quote": "Under `CliRunner.invoke`, `result.exception` is the `ValueError` and `result.exit_code` is `1`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "a ValueError is raised for a row length mismatch",
+         "source": "spec",
+         "quote": "If any row has a different number of cells than the number of columns, a `ValueError` is raised.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the column count comes from headers",
+         "source": "spec",
+         "quote": "If `headers` is not `None`, the number of columns is `len(headers)`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact message 'Row 1 has 3 columns, expected 2.'",
+         "source": "spec",
+         "quote": "Row 1 has 3 columns, expected 2.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the index is 0-based among data rows, excluding the header",
+         "source": "spec",
+         "quote": "The message gives the row's 0-based index among the data rows. The header row is not counted.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the first mismatching row is reported",
+         "source": "spec",
+         "quote": "The first mismatching row is the one reported.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "nothing is written, including the header",
+         "source": "spec",
+         "quote": "When a `ValueError` is raised, nothing has been written to the output stream.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "there is no 'Error:' usage-error output",
+         "source": "spec",
+         "quote": "These are not usage errors, so exit code 2 and an `Error:` prefix do not apply.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_row_length_error_without_headers_uses_first_row": {
+       "checks": [
+        {
+         "behaviour": "exit code 1 and result.exception is the ValueError",
+         "source": "spec",
+         "quote": "Under `CliRunner.invoke`, `result.exception` is the `ValueError` and `result.exit_code` is `1`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the column count comes from the first row",
+         "source": "spec",
+         "quote": "Otherwise, the number of columns is the length of the first row.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact message 'Row 1 has 3 columns, expected 2.'",
+         "source": "spec",
+         "quote": "Row 1 has 3 columns, expected 2.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "nothing is written",
+         "source": "spec",
+         "quote": "When a `ValueError` is raised, nothing has been written to the output stream.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_invalid_alignment_value_is_case_sensitive": {
+       "checks": [
+        {
+         "behaviour": "exit code 1 and result.exception is the ValueError",
+         "source": "spec",
+         "quote": "Under `CliRunner.invoke`, `result.exception` is the `ValueError` and `result.exit_code` is `1`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact message for 'center'",
+         "source": "spec",
+         "quote": "Invalid alignment 'center', expected 'left' or 'right'.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'Right' is rejected because the check is case-sensitive",
+         "source": "spec",
+         "quote": "Each entry must be exactly the string `\"left\"` or `\"right\"`. The check is case-sensitive.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the message embeds repr of the bad value",
+         "source": "spec",
+         "quote": "`{value!r}` is the `repr()` of the bad entry.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "message template for an invalid value",
+         "source": "spec",
+         "quote": "Invalid alignment {value!r}, expected 'left' or 'right'.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "col_align given as a tuple is accepted",
+         "source": "spec",
+         "quote": "`headers` and `col_align` may be any sequence, such as a list or a tuple.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "nothing is written",
+         "source": "spec",
+         "quote": "When a `ValueError` is raised, nothing has been written to the output stream.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_col_align_length_error": {
+       "checks": [
+        {
+         "behaviour": "exit code 1 and result.exception is the ValueError",
+         "source": "spec",
+         "quote": "Under `CliRunner.invoke`, `result.exception` is the `ValueError` and `result.exit_code` is `1`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "a ValueError is raised for a wrong col_align length",
+         "source": "spec",
+         "quote": "If `col_align` has a different length than the number of columns, a `ValueError` is raised.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact message 'col_align has 1 entries, expected 2.'",
+         "source": "spec",
+         "quote": "col_align has 1 entries, expected 2.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "nothing is written",
+         "source": "spec",
+         "quote": "When a `ValueError` is raised, nothing has been written to the output stream.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the expected count comes from headers when they are given",
+         "source": "spec",
+         "quote": "If `headers` is not `None`, the number of columns is `len(headers)`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the ValueError is raised directly at call time outside a command",
+         "source": "spec",
+         "quote": "It propagates as a normal Python exception and is not turned into a click usage error.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_validation_order": {
+       "checks": [
+        {
+         "behaviour": "the length error wins over an invalid value",
+         "source": "spec",
+         "quote": "When both the length and a value are wrong, the length error is reported.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the invalid-value error wins over a bad row length, and the length error wins over a bad row length",
+         "source": "spec",
+         "quote": "Checks run in this order:\n    1. `col_align` length.\n    2. `col_align` values.\n    3. Row lengths.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exact messages for the length and invalid-value errors",
+         "source": "spec",
+         "quote": "Invalid alignment 'center', expected 'left' or 'right'.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "a ValueError propagates directly at call time",
+         "source": "spec",
+         "quote": "It propagates as a normal Python exception and is not turned into a click usage error.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      }
+     }
+    }
+   ],
+   "instruction_repaired": false,
+   "final_label": "pass",
+   "final_reward": 1.0,
+   "latent_uncovered_passed": []
+  },
+  {
+   "task": "nushell-completion",
+   "model": "opus",
+   "rounds": [
+    {
+     "round": 0,
+     "instruction_chars": 7531,
+     "uncovered": [],
+     "lint": [],
+     "run": {
+      "task": "nushell-completion",
+      "model": "opus",
+      "attempt": 1,
+      "files": [
+       "src/click/shell_completion.py",
+       "src/click/__init__.py"
+      ],
+      "cost_usd": 0.2464,
+      "calls": 2,
+      "fresh_calls": 2,
+      "error": null,
+      "patch_lines": 105,
+      "reward": 1.0,
+      "harbor_out": ".work/harbor_jobs_blind/nushell-completion__opus-a1-r0__oracle__20261206-023118",
+      "seconds": 22.2,
+      "f2p_total": 11,
+      "f2p_passed": 11,
+      "failing": [],
+      "p2p_broken": [],
+      "f2p_log_tail": "...........                                                              [100%]\n11 passed in 0.02s\n"
+     },
+     "classification": {
+      "label": "pass",
+      "spec_gap_tests": [],
+      "model_weakness": []
+     },
+     "coverage": {
+      "test_class_is_registered_by_default": {
+       "checks": [
+        {
+         "behaviour": "NushellComplete is a subclass of ShellComplete",
+         "source": "spec",
+         "quote": "It is a subclass of `click.shell_completion.ShellComplete`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "NushellComplete.name == 'nushell'",
+         "source": "spec",
+         "quote": "The class attribute `NushellComplete.name` equals `\"nushell\"`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "get_completion_class('nushell') returns NushellComplete with no user action",
+         "source": "spec",
+         "quote": "`click.shell_completion.get_completion_class(\"nushell\")` returns `NushellComplete`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "source_template is a str class attribute",
+         "source": "spec",
+         "quote": "`source_template: ClassVar[str]`: the Nushell script template.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_source_instruction_prints_script": {
+       "checks": [
+        {
+         "behaviour": "nushell_source exits with code 0",
+         "source": "spec",
+         "quote": "It exits with code 0.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Constructor signature (cli, ctx_args, prog_name, complete_var)",
+         "source": "spec",
+         "quote": "`NushellComplete(cli, ctx_args, prog_name, complete_var)`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Output equals source() exactly, with no extra trailing newline",
+         "source": "spec",
+         "quote": "The output is the completion class's `source()` result, written without an extra trailing newline, consistent with the other shells.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Script contains the prog name 'foo'",
+         "source": "spec",
+         "quote": "It contains the program name (`prog_name`) verbatim.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Script contains '_FOO_COMPLETE'",
+         "source": "spec",
+         "quote": "It contains the completion variable name (`complete_var`) verbatim.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Script contains 'nushell_complete'",
+         "source": "spec",
+         "quote": "It contains the literal text `nushell_complete`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Script contains 'from json'",
+         "source": "spec",
+         "quote": "The literal text `from json` must appear in the script.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_source_script_contains_custom_names": {
+       "checks": [
+        {
+         "behaviour": "Script contains a custom prog name verbatim",
+         "source": "spec",
+         "quote": "It contains the program name (`prog_name`) verbatim.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Script contains a custom complete_var verbatim",
+         "source": "spec",
+         "quote": "It contains the completion variable name (`complete_var`) verbatim.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Script contains 'nushell_complete'",
+         "source": "spec",
+         "quote": "It contains the literal text `nushell_complete`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Script contains 'from json'",
+         "source": "spec",
+         "quote": "The literal text `from json` must appear in the script.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_complete_subcommands": {
+       "checks": [
+        {
+         "behaviour": "nushell_complete exits with code 0",
+         "source": "spec",
+         "quote": "It exits with code 0.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Output ends with exactly one trailing newline; lines joined by \\n",
+         "source": "spec",
+         "quote": "Lines are joined by `\"\\n\"` and followed by a single trailing newline.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "One line per completion item (2 lines)",
+         "source": "spec",
+         "quote": "It prints one formatted line per completion item, in the order Click produced them.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Subcommands hello and bye are offered for 'foo ' with their help text",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Exact line for hello",
+         "source": "spec",
+         "quote": "{\"value\": \"hello\", \"description\": \"Say hi.\"}",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Exact line for bye (no help gives empty description)",
+         "source": "spec",
+         "quote": "{\"value\": \"bye\", \"description\": \"\"}",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_complete_option": {
+       "checks": [
+        {
+         "behaviour": "Exit code 0",
+         "source": "spec",
+         "quote": "It exits with code 0.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Exact --help JSON line",
+         "source": "spec",
+         "quote": "{\"value\": \"--help\", \"description\": \"Show this message and exit.\"}",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Single trailing newline",
+         "source": "spec",
+         "quote": "Lines are joined by `\"\\n\"` and followed by a single trailing newline.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Only --help matches '--h'",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_complete_no_results_outputs_newline": {
+       "checks": [
+        {
+         "behaviour": "Exit code 0",
+         "source": "spec",
+         "quote": "It exits with code 0.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'zzzz' produces no completions",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Output is exactly '\\n' when there are no completions",
+         "source": "spec",
+         "quote": "If there are no completions, the output is just a newline.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_format_completion_json_rules": {
+       "checks": [
+        {
+         "behaviour": "help None or '' gives description ''",
+         "source": "spec",
+         "quote": "If `help` is `None` or an empty string, the value is the empty string `\"\"`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Output equals default json.dumps of {value, description}",
+         "source": "spec",
+         "quote": "The object is serialized with Python's standard `json.dumps` using default settings.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "No literal newline in output",
+         "source": "spec",
+         "quote": "Newlines, tabs and quotes inside the value or description are JSON-escaped, so the result never contains a literal newline.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Output is ASCII (non-ASCII escaped)",
+         "source": "spec",
+         "quote": "Non-ASCII characters are escaped.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Item type (file/dir) not included",
+         "source": "spec",
+         "quote": "The item's `type` (for example `\"file\"` or `\"dir\"`) is not included in the output.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Exactly keys value then description, in that order",
+         "source": "spec",
+         "quote": "returns a single line containing a JSON object with exactly two keys, in this order:",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_get_completion_args": {
+       "checks": [
+        {
+         "behaviour": "args are words[1:COMP_CWORD]",
+         "source": "spec",
+         "quote": "The returned `args` are the split words from index 1 up to, but not including, index `COMP_CWORD`. Index 0, the program name, is dropped.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "incomplete is words[COMP_CWORD], or '' when out of range",
+         "source": "spec",
+         "quote": "The returned `incomplete` is the word at index `COMP_CWORD`, or `\"\"` if that index is beyond the end of the word list.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Returns the tuple (args list, incomplete)",
+         "source": "spec",
+         "quote": "The method returns the tuple `(args, incomplete)`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Unterminated quote yields the partial token 'bar'",
+         "source": "spec",
+         "quote": "so an unterminated quote or a trailing escape does not cause an error and the partial token is used.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_get_completion_args_errors": {
+       "checks": [
+        {
+         "behaviour": "Missing COMP_WORDS or COMP_CWORD raises KeyError",
+         "source": "spec",
+         "quote": "If either environment variable is missing, a `KeyError` propagates.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Non-integer COMP_CWORD raises ValueError",
+         "source": "spec",
+         "quote": "If `COMP_CWORD` is not an integer, a `ValueError` propagates.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_unknown_instruction_and_unknown_shell": {
+       "checks": [
+        {
+         "behaviour": "get_completion_class('nushell') is NushellComplete",
+         "source": "spec",
+         "quote": "`click.shell_completion.get_completion_class(\"nushell\")` returns `NushellComplete`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "nushell_foo prints nothing and exits 1",
+         "source": "spec",
+         "quote": "An unknown instruction suffix for the shell (for example `nushell_foo`) behaves exactly as for other shells: nothing is printed and the exit code is 1.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "nosuchshell_source prints nothing and exits 1",
+         "source": "spec",
+         "quote": "Requesting a shell name that is not registered (for example `_FOO_COMPLETE=nosuchshell_source`) keeps the existing behaviour: nothing is printed and the exit code is 1.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "get_completion_class('nosuchshell') is None",
+         "source": "spec",
+         "quote": "`get_completion_class` returns `None` for unregistered names.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_user_registration_overrides_nushell": {
+       "checks": [
+        {
+         "behaviour": "Default registration is NushellComplete",
+         "source": "spec",
+         "quote": "`click.shell_completion.get_completion_class(\"nushell\")` returns `NushellComplete`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "add_completion_class overrides 'nushell'",
+         "source": "spec",
+         "quote": "`add_completion_class` can still override the `\"nushell\"` registration with a user-supplied class.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "nushell_source uses the overriding class's source(), exits 0, and differs from the original",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Re-registering the original class restores it",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      }
+     }
+    }
+   ],
+   "instruction_repaired": false,
+   "final_label": "pass",
+   "final_reward": 1.0,
+   "latent_uncovered_passed": []
+  },
+  {
+   "task": "option-mutually-exclusive-with",
+   "model": "opus",
+   "rounds": [
+    {
+     "round": 0,
+     "instruction_chars": 8787,
+     "uncovered": [],
+     "lint": [],
+     "run": {
+      "task": "option-mutually-exclusive-with",
+      "model": "opus",
+      "attempt": 1,
+      "files": [
+       "src/click/core.py",
+       "src/click/__init__.py"
+      ],
+      "cost_usd": 0.5804,
+      "calls": 2,
+      "fresh_calls": 2,
+      "error": null,
+      "patch_lines": 161,
+      "reward": 1.0,
+      "harbor_out": ".work/harbor_jobs_blind/option-mutually-exclusive-with__opus-a1-r0__oracle__20261206-023317",
+      "seconds": 21.5,
+      "f2p_total": 12,
+      "f2p_passed": 12,
+      "failing": [],
+      "p2p_broken": [],
+      "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n"
+     },
+     "classification": {
+      "label": "pass",
+      "spec_gap_tests": [],
+      "model_weakness": []
+     },
+     "coverage": {
+      "test_conflict_reports_usage_error_in_standalone_mode": {
+       "checks": [
+        {
+         "behaviour": "Conflict in standalone mode exits with code 2",
+         "source": "spec",
+         "quote": "In standalone mode this prints the usage line, the \"Try ... for help.\" hint and `Error: <message>` to stderr, and exits with code 2.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Output contains usage line 'Usage: cli [OPTIONS]' and the hint \"Try 'cli --help' for help.\"",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Exact error line for the conflict",
+         "source": "spec",
+         "quote": "Error: Option '--json' cannot be used together with '--csv'.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "The declaring option is named first whatever the command-line order",
+         "source": "spec",
+         "quote": "The error names `--json` first because it declares the exclusion, regardless of command line order.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Command body does not run when there is a conflict",
+         "source": "spec",
+         "quote": "On a conflict, Click raises `click.UsageError` with the context attached.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_each_option_alone_or_none_is_allowed": {
+       "checks": [
+        {
+         "behaviour": "--json alone succeeds and prints json=True csv=False",
+         "source": "spec",
+         "quote": "json=True csv=False",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "--csv alone succeeds and prints json=False csv=True",
+         "source": "spec",
+         "quote": "json=False csv=True",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "No options given succeeds with both values False",
+         "source": "spec",
+         "quote": "Providing none of the options is always allowed.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Exit code 0 on normal completion",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_attribute_is_always_a_list": {
+       "checks": [
+        {
+         "behaviour": "Attribute is [] when the parameter is omitted or None",
+         "source": "spec",
+         "quote": "It is an empty list when the parameter was omitted or `None`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "A single str becomes a one-element list",
+         "source": "spec",
+         "quote": "A single `str` is treated as a list containing that one name.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "A tuple becomes a list that keeps the given order",
+         "source": "spec",
+         "quote": "This attribute is a `list[str]` in the order given.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "The decorator forwards the keyword to Option",
+         "source": "spec",
+         "quote": "`@click.option(*param_decls, mutually_exclusive_with=[...], ...)` forwards the parameter to `Option`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_environment_is_explicit_but_default_map_and_defaults_are_not": {
+       "checks": [
+        {
+         "behaviour": "Envvar plus command line is a conflict with exit 2 and the exact message",
+         "source": "spec",
+         "quote": "The rule also applies across environment variables and the command line.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "default_map value is not explicit; prints json=True csv=True and exits 0",
+         "source": "spec",
+         "quote": "A value from `default_map` does not count, so running with `default_map={\"as_csv\": True}` and `--json` prints `json=True csv=True`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "A non-flag option default is not explicit",
+         "source": "spec",
+         "quote": "`ParameterSource.DEFAULT`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "A multiple option given zero times is not explicit",
+         "source": "spec",
+         "quote": "A `multiple=True` option given zero times is not explicit.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Conflict message format for valued options (--mode vs --tag)",
+         "source": "spec",
+         "quote": "Option '<option display>' cannot be used together with '<other display>'.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_prompt_counts_as_explicit": {
+       "checks": [
+        {
+         "behaviour": "A prompted value counts as explicit and causes a conflict",
+         "source": "spec",
+         "quote": "`ParameterSource.PROMPT`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "The check runs after prompts",
+         "source": "spec",
+         "quote": "including type conversion, callbacks and prompts",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Exit 2 with the message naming --json and --name",
+         "source": "spec",
+         "quote": "Option '<option display>' cannot be used together with '<other display>'.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Command body does not run",
+         "source": "spec",
+         "quote": "On a conflict, Click raises `click.UsageError` with the context attached.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_unknown_name_raises_type_error_on_context_creation": {
+       "checks": [
+        {
+         "behaviour": "Exact TypeError message for an unknown name",
+         "source": "spec",
+         "quote": "Option '<option display>' lists unknown parameter '<name>' in 'mutually_exclusive_with'.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "TypeError is raised from make_context, direct Context(), the runner, and --help",
+         "source": "spec",
+         "quote": "The `TypeError` happens on every path that creates a context: `Command.make_context`, `Command.main`, the test runner, direct `Context(cmd)` construction, `--help`, and shell completion.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "The runner reports a TypeError exception, not a usage error",
+         "source": "spec",
+         "quote": "The error is not converted into a usage error.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Runner exit code is nonzero for an uncaught exception",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "TypeError is still raised under resilient_parsing",
+         "source": "spec",
+         "quote": "The unknown-name `TypeError` from requirement 5 is still raised.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "'help' is an unknown name",
+         "source": "spec",
+         "quote": "The automatic help option does not count.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "The option string '--csv' is an unknown name",
+         "source": "spec",
+         "quote": "The names refer to the parameter `name` (the Python identifier the value is stored under, e.g. `\"csv\"`), not to option strings such as `\"--csv\"`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Listing its own name has no effect and the command runs",
+         "source": "spec",
+         "quote": "Listing the option's own name is not an error and has no effect.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_one_sided_both_sided_and_check_order": {
+       "checks": [
+        {
+         "behaviour": "A one-sided declaration on the later option still conflicts",
+         "source": "spec",
+         "quote": "If option A lists B, combining A and B is an error even when B does not list A.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "The declaring option is named first",
+         "source": "spec",
+         "quote": "The message names O first and the conflicting parameter second",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "A two-sided declaration gives exactly one error",
+         "source": "spec",
+         "quote": "Declaring the relationship on both sides is allowed and produces exactly one error.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "The error comes from the first declared option",
+         "source": "spec",
+         "quote": "Options are examined in the command's parameter declaration order.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Names are examined in listed order (--c before --b)",
+         "source": "spec",
+         "quote": "For each option, names are examined in the order listed.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Only one error is reported",
+         "source": "spec",
+         "quote": "The first conflict found is reported and only one error is raised.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "The conflict check runs before the extra-arguments error",
+         "source": "spec",
+         "quote": "The check happens before the \"Got unexpected extra argument(s)\" check.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_display_names_for_arguments_and_options": {
+       "checks": [
+        {
+         "behaviour": "An argument that is not given is not explicit; --force alone runs",
+         "source": "spec",
+         "quote": "`ParameterSource.DEFAULT`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Argument display is the upper-cased name FILE, or the metavar PATH",
+         "source": "spec",
+         "quote": "its human-readable name, which is the `metavar` if set and otherwise the upper-cased name, e.g. `FILE`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Option display uses the longest primary string (--force, not -f)",
+         "source": "spec",
+         "quote": "For example, `-j`/`--json` gives `--json`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "--no-shout on the command line is explicit",
+         "source": "spec",
+         "quote": "A boolean flag given in its secondary form (e.g. `--no-shout`) on the command line is explicit.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Display is --shout, not --no-shout",
+         "source": "spec",
+         "quote": "Secondary (`/--no-x`) strings are never used.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_eager_help_and_resilient_parsing_skip_conflict": {
+       "checks": [
+        {
+         "behaviour": "--json --csv --help shows help and exits 0 without a conflict error",
+         "source": "spec",
+         "quote": "Eager parameters that exit during processing exit before the conflict check, so `--json --csv --help` shows help and exits 0.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "resilient_parsing raises no conflict error",
+         "source": "spec",
+         "quote": "When the context uses `resilient_parsing=True`, no conflict error is raised.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "ctx.params holds both parsed values",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_standalone_false_propagates_usage_error_after_callbacks": {
+       "checks": [
+        {
+         "behaviour": "UsageError propagates from main with standalone_mode=False",
+         "source": "spec",
+         "quote": "With `standalone_mode=False` the `UsageError` propagates to the caller.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Exact format_message text",
+         "source": "spec",
+         "quote": "For example: `Option '--json' cannot be used together with '--csv'.`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "The error has ctx attached",
+         "source": "spec",
+         "quote": "On a conflict, Click raises `click.UsageError` with the context attached.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Both option callbacks have run",
+         "source": "spec",
+         "quote": "Callbacks of the conflicting options will already have run when the conflict error is raised.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Command body does not run",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_parameter_errors_take_precedence_and_invoke_is_unchecked": {
+       "checks": [
+        {
+         "behaviour": "BadParameter and MissingParameter are reported instead of the conflict",
+         "source": "spec",
+         "quote": "Errors raised while processing a single parameter, such as `BadParameter` or `MissingParameter`, take precedence.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Those errors exit with code 2",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "ctx.invoke with conflicting values is not checked and runs",
+         "source": "spec",
+         "quote": "Values supplied programmatically through `Context.invoke` or `Context.forward` are not checked.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_groups_check_own_level_and_argument_rejects_keyword": {
+       "checks": [
+        {
+         "behaviour": "Group --json plus subcommand --csv is not a conflict",
+         "source": "spec",
+         "quote": "In groups, each command checks only its own parameters, at its own level.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "A conflict at group level exits 2 with the exact message",
+         "source": "spec",
+         "quote": "Error: Option '--json' cannot be used together with '--csv'.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Subcommand does not run after a group usage error",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "A group option naming a subcommand parameter raises TypeError",
+         "source": "spec",
+         "quote": "Parameters of parent or child commands do not count.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "click.Argument rejects the keyword with TypeError",
+         "source": "spec",
+         "quote": "`click.Argument` does not accept `mutually_exclusive_with`. Passing it raises `TypeError`, as for any unexpected keyword argument.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      }
+     }
+    }
+   ],
+   "instruction_repaired": false,
+   "final_label": "pass",
+   "final_reward": 1.0,
+   "latent_uncovered_passed": []
+  },
+  {
+   "task": "prompt-max-attempts",
+   "model": "opus",
+   "rounds": [
+    {
+     "round": 0,
+     "instruction_chars": 7951,
+     "uncovered": [],
+     "lint": [],
+     "run": {
+      "task": "prompt-max-attempts",
+      "model": "opus",
+      "attempt": 1,
+      "files": [
+       "src/click/termui.py",
+       "src/click/core.py",
+       "src/click/__init__.py"
+      ],
+      "cost_usd": 0.7319,
+      "calls": 2,
+      "fresh_calls": 2,
+      "error": null,
+      "patch_lines": 214,
+      "reward": 1.0,
+      "harbor_out": ".work/harbor_jobs_blind/prompt-max-attempts__opus-a1-r0__oracle__20261206-023552",
+      "seconds": 21.4,
+      "f2p_total": 12,
+      "f2p_passed": 12,
+      "failing": [],
+      "p2p_broken": [],
+      "f2p_log_tail": "............                                                             [100%]\n12 passed in 0.02s\n"
+     },
+     "classification": {
+      "label": "pass",
+      "spec_gap_tests": [],
+      "model_weakness": []
+     },
+     "coverage": {
+      "test_option_limit_reached_in_standalone_mode": {
+       "checks": [
+        {
+         "behaviour": "exit code 2 when option limit reached in standalone mode",
+         "source": "spec",
+         "quote": "In standalone mode this is a usage error: the usage line and help hint are printed to stderr, followed by `Error: Invalid value for '<opt>': Too many invalid attempts (N).`, and the exit code is 2.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "each failed conversion prints 'Error: <message>' (for 'a' and 'b')",
+         "source": "spec",
+         "quote": "A conversion failure prints `Error: <message>`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "final failed attempt still prints its own error line before the limit error",
+         "source": "spec",
+         "quote": "This includes the final failed attempt that reaches the limit, which prints its normal error line before the limit error is raised.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "usage line 'Usage: cli [OPTIONS]' and help hint 'Try 'cli --help' for help.' printed",
+         "source": "spec",
+         "quote": "In standalone mode this is a usage error: the usage line and help hint are printed to stderr, followed by `Error: Invalid value for '<opt>': Too many invalid attempts (N).`, and the exit code is 2.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "final line 'Error: Invalid value for '--count': Too many invalid attempts (2).'",
+         "source": "spec",
+         "quote": "Error: Invalid value for '<opt>': Too many invalid attempts (N).",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "no third prompt and no third error after limit (third input not consumed)",
+         "source": "spec",
+         "quote": "Immediately after the `N`th failed attempt, prompting stops and an exception is raised; no further prompt is shown.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_option_limit_propagates_bad_parameter_without_standalone": {
+       "checks": [
+        {
+         "behaviour": "BadParameter propagates when standalone_mode=False",
+         "source": "spec",
+         "quote": "With `standalone_mode=False`, the `BadParameter` propagates to the caller.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "str(exc) == 'Too many invalid attempts (2).'",
+         "source": "spec",
+         "quote": "Its message is `Too many invalid attempts (N).`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exc.param is the 'count' option and its error hint is \"'--count'\"",
+         "source": "spec",
+         "quote": "It is associated with that option, so its parameter hint is the option's error hint, for example `'--count'`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_plain_prompt_limit_raises_abort_and_standalone_aborts": {
+       "checks": [
+        {
+         "behaviour": "plain prompt raises click.Abort when the limit is reached",
+         "source": "spec",
+         "quote": "For a plain `click.prompt` call, reaching the limit raises `click.Abort`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "str(Abort) == 'Too many invalid attempts (3).'",
+         "source": "spec",
+         "quote": "`str(exception)` is `Too many invalid attempts (N).`, with `N` replaced by the configured limit.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "all three error lines printed, including the final attempt",
+         "source": "spec",
+         "quote": "This includes the final failed attempt that reaches the limit, which prints its normal error line before the limit error is raised.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exactly 3 errors; the fourth input is never prompted for",
+         "source": "spec",
+         "quote": "Immediately after the `N`th failed attempt, prompting stops and an exception is raised; no further prompt is shown.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "caught exception means no result.exception and return_value is passed through",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "standalone: 'Aborted!' printed and exit code 1",
+         "source": "spec",
+         "quote": "Inside a command run in standalone mode, this follows the normal `Abort` handling: `Aborted!` is printed to stderr and the exit code is 1.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_valid_value_within_limit_is_returned": {
+       "checks": [
+        {
+         "behaviour": "option returns 7 after two failures with limit 3; error lines for a and b printed",
+         "source": "spec",
+         "quote": "If a valid value (and a matching confirmation, if enabled) is given on or before the `N`th attempt, it is returned normally.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "per-attempt error lines printed",
+         "source": "spec",
+         "quote": "A conversion failure prints `Error: <message>`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "limit 1 with a valid first entry returns 42",
+         "source": "spec",
+         "quote": "If a valid value (and a matching confirmation, if enabled) is given on or before the `N`th attempt, it is returned normally.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_default_none_keeps_unlimited_retries": {
+       "checks": [
+        {
+         "behaviour": "Option.max_prompt_attempts defaults to None",
+         "source": "spec",
+         "quote": "`Option.max_prompt_attempts` is a public attribute holding the configured value, which is `None` by default.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "explicit None is accepted by click.prompt",
+         "source": "spec",
+         "quote": "`None` and positive integers are accepted.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "None means unlimited retries; 10 failures then success returns the value",
+         "source": "spec",
+         "quote": "`None` means unlimited attempts, which is the existing behaviour.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "each failure prints its error line (10 times)",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "option with default None is unlimited and returns 6",
+         "source": "spec",
+         "quote": "With the default, behaviour and output are unchanged from before.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_confirmation_mismatch_counts_and_shares_counter": {
+       "checks": [
+        {
+         "behaviour": "a mismatch prints 'Error: The two entered values do not match.' once",
+         "source": "spec",
+         "quote": "A confirmation mismatch prints `Error: The two entered values do not match.`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "a mismatch counts as a failed attempt",
+         "source": "spec",
+         "quote": "(b) The confirmation entry does not match the first entry when `confirmation_prompt` is enabled.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "a matching confirmation within the limit returns 'c'",
+         "source": "spec",
+         "quote": "If a valid value (and a matching confirmation, if enabled) is given on or before the `N`th attempt, it is returned normally.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "a mismatch and a conversion failure share one counter, reaching limit 2",
+         "source": "spec",
+         "quote": "Conversion failures and confirmation mismatches share a single counter.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "after a mismatch, prompting restarts at the first prompt and the counter persists",
+         "source": "spec",
+         "quote": "After a confirmation mismatch, prompting restarts from the first prompt, as it does today, and the counter is not reset.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "plain prompt Abort message is 'Too many invalid attempts (2).'",
+         "source": "spec",
+         "quote": "`str(exception)` is `Too many invalid attempts (N).`, with `N` replaced by the configured limit.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "option with confirmation and limit 1: a mismatch yields exit 2 in standalone mode",
+         "source": "spec",
+         "quote": "In standalone mode this is a usage error: the usage line and help hint are printed to stderr, followed by `Error: Invalid value for '<opt>': Too many invalid attempts (N).`, and the exit code is 2.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "message for N=1 is 'Too many invalid attempts (1).'",
+         "source": "spec",
+         "quote": "The same form is used for `N = 1`: `Too many invalid attempts (1).`",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "non-standalone: BadParameter propagates",
+         "source": "spec",
+         "quote": "With `standalone_mode=False`, the `BadParameter` propagates to the caller.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "BadParameter has the exact message and the hint \"'--count'\"",
+         "source": "spec",
+         "quote": "It is associated with that option, so its parameter hint is the option's error hint, for example `'--count'`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_empty_input_not_counted_but_invalid_default_is": {
+       "checks": [
+        {
+         "behaviour": "empty inputs without a default are not counted; 5 is returned with limit 1",
+         "source": "spec",
+         "quote": "Empty input that is re-prompted because there is no default is not a failed attempt and does not count toward the limit.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "an invalid entry after empty inputs reaches limit 1 and gives the Abort message",
+         "source": "spec",
+         "quote": "`str(exception)` is `Too many invalid attempts (N).`, with `N` replaced by the configured limit.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "an invalid default substituted for empty input counts as a failure",
+         "source": "spec",
+         "quote": "The entered value (or the default substituted for empty input) is rejected during conversion or validation.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the invalid default prints \"Error: 'abc' is not a valid integer.\"",
+         "source": "spec",
+         "quote": "A conversion failure prints `Error: <message>`.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_callback_and_value_proc_failures_count": {
+       "checks": [
+        {
+         "behaviour": "BadParameter from an option callback counts as a failed attempt",
+         "source": "spec",
+         "quote": "This means a `click.UsageError`, including `click.BadParameter`, is raised by the type conversion, by `value_proc`, or by an option's type or callback.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exit code 2 after the limit in standalone mode",
+         "source": "spec",
+         "quote": "In standalone mode this is a usage error: the usage line and help hint are printed to stderr, followed by `Error: Invalid value for '<opt>': Too many invalid attempts (N).`, and the exit code is 2.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "exactly 3 'Error:' lines: two per-attempt lines plus the final usage error",
+         "source": "spec",
+         "quote": "This includes the final failed attempt that reaches the limit, which prints its normal error line before the limit error is raised.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "final line 'Error: Invalid value for '--count': Too many invalid attempts (2).'",
+         "source": "spec",
+         "quote": "Error: Invalid value for '<opt>': Too many invalid attempts (N).",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "callback passes on the second attempt and returns 50",
+         "source": "spec",
+         "quote": "If a valid value (and a matching confirmation, if enabled) is given on or before the `N`th attempt, it is returned normally.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "UsageError from value_proc counts; 2 error lines; the third input is not read",
+         "source": "spec",
+         "quote": "This means a `click.UsageError`, including `click.BadParameter`, is raised by the type conversion, by `value_proc`, or by an option's type or callback.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "value_proc limit gives the Abort message 'Too many invalid attempts (2).'",
+         "source": "spec",
+         "quote": "`str(exception)` is `Too many invalid attempts (N).`, with `N` replaced by the configured limit.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_invalid_limit_values_raise_value_error": {
+       "checks": [
+        {
+         "behaviour": "0 and negative values raise ValueError",
+         "source": "spec",
+         "quote": "`max_prompt_attempts` of `0` or any negative integer raises `ValueError`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "click.prompt raises at call time with no prompt output (output == '')",
+         "source": "spec",
+         "quote": "For `click.prompt`, the error is raised when the function is called, before any prompt is shown or input is read.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "command exits with code 0 when the error is caught",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "click.Option and @click.option raise ValueError at construction or decoration time",
+         "source": "spec",
+         "quote": "For `click.Option` (and `@click.option`), the error is raised when the option is constructed.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "None and 1 are accepted and stored on the attribute",
+         "source": "spec",
+         "quote": "`None` and positive integers are accepted.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_attribute_and_non_prompting_option_unaffected": {
+       "checks": [
+        {
+         "behaviour": "the value is stored as Option.max_prompt_attempts (4)",
+         "source": "spec",
+         "quote": "The value is stored on the option as the attribute `max_prompt_attempts`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the attribute defaults to None",
+         "source": "spec",
+         "quote": "`Option.max_prompt_attempts` is a public attribute holding the configured value, which is `None` by default.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the decorator forwards the value to Option (2)",
+         "source": "spec",
+         "quote": "The `@click.option` decorator accepts it too, because it forwards keyword arguments to `Option`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "a non-prompting option is accepted and unaffected (default 3, command-line value 9)",
+         "source": "spec",
+         "quote": "`max_prompt_attempts` on an option that does not prompt is accepted and has no effect.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "an invalid command-line value gives the normal usage error with exit 2",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        },
+        {
+         "behaviour": "no limit message for a non-prompting option",
+         "source": "spec",
+         "quote": "`max_prompt_attempts` on an option that does not prompt is accepted and has no effect.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_boolean_flag_prompt_not_limited": {
+       "checks": [
+        {
+         "behaviour": "a boolean flag prompt ignores the limit; no limit message after 2 invalid answers",
+         "source": "spec",
+         "quote": "Boolean flag options that prompt use the yes/no confirmation prompt (`click.confirm`). `max_prompt_attempts` does not affect them.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "confirm re-asks on invalid input and 'y' returns True",
+         "source": "existing",
+         "quote": null,
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      },
+      "test_abort_before_limit_and_hidden_input_masked": {
+       "checks": [
+        {
+         "behaviour": "end of input before the limit raises a plain Abort without the limit message",
+         "source": "spec",
+         "quote": "Aborting input (Ctrl+C or end of input) before the limit is reached still raises a plain `click.Abort`, exactly as today.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "the error line is printed for 'x' before the abort",
+         "source": "spec",
+         "quote": "A conversion failure prints `Error: <message>`.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "hidden input values are not echoed in error output",
+         "source": "spec",
+         "quote": "Hidden input is masked as it is today.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "two error lines for hidden input; the limit gives the Abort message (2)",
+         "source": "spec",
+         "quote": "This includes the final failed attempt that reaches the limit, which prints its normal error line before the limit error is raised.",
+         "quote_valid": true
+        },
+        {
+         "behaviour": "Abort str is 'Too many invalid attempts (2).'",
+         "source": "spec",
+         "quote": "`str(exception)` is `Too many invalid attempts (N).`, with `N` replaced by the configured limit.",
+         "quote_valid": true
+        }
+       ],
+       "covered": true
+      }
+     }
+    }
+   ],
+   "instruction_repaired": false,
+   "final_label": "pass",
+   "final_reward": 1.0,
+   "latent_uncovered_passed": []
+  }
+ ],
+ "summary": {
+  "bytesize-param-type": {
+   "label": "pass",
+   "reward": 1.0,
+   "instruction_repaired": false,
+   "repair_rounds": 0,
+   "matrix_after_repair": null
+  },
+  "echo-table": {
+   "label": "pass",
+   "reward": 1.0,
+   "instruction_repaired": false,
+   "repair_rounds": 0,
+   "matrix_after_repair": null
+  },
+  "nushell-completion": {
+   "label": "pass",
+   "reward": 1.0,
+   "instruction_repaired": false,
+   "repair_rounds": 0,
+   "matrix_after_repair": null
+  },
+  "option-mutually-exclusive-with": {
+   "label": "pass",
+   "reward": 1.0,
+   "instruction_repaired": false,
+   "repair_rounds": 0,
+   "matrix_after_repair": null
+  },
+  "prompt-max-attempts": {
+   "label": "pass",
+   "reward": 1.0,
+   "instruction_repaired": false,
+   "repair_rounds": 0,
+   "matrix_after_repair": null
+  }
+ }
+}

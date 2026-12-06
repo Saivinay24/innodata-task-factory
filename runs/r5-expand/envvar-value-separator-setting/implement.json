@@ -1,0 +1,50 @@
+{
+ "edits": [
+  {
+   "path": "src/click/core.py",
+   "search": "    :param show_default: Show the default value for commands. If this\n        value is not set, it defaults to the value from the parent\n        context. ``Command.show_default`` overrides this default for the\n        specific command.\n\n    .. versionchanged:: 8.2\n        The ``protected_args`` attribute is deprecated",
+   "replace": "    :param show_default: Show the default value for commands. If this\n        value is not set, it defaults to the value from the parent\n        context. ``Command.show_default`` overrides this default for the\n        specific command.\n    :param envvar_value_separator: The exact string used to split\n        environment variable values for multi-value parameters. Empty\n        items are dropped. Overrides type-specific splitting. If not\n        set, it defaults to the value from the parent context.\n\n    .. versionchanged:: 8.2\n        The ``protected_args`` attribute is deprecated"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "    show_default: bool | None\n    _close_callbacks: list[t.Callable[[], t.Any]]",
+   "replace": "    show_default: bool | None\n    envvar_value_separator: str | None\n    _close_callbacks: list[t.Callable[[], t.Any]]"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        show_default: bool | None = None,\n    ) -> None:\n        #: the parent context or `None` if none exists.",
+   "replace": "        show_default: bool | None = None,\n        envvar_value_separator: str | None = None,\n    ) -> None:\n        if envvar_value_separator == \"\":\n            raise ValueError(\n                \"'envvar_value_separator' must be a non-empty string or None.\"\n            )\n\n        #: the parent context or `None` if none exists."
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        #: Show option default values when formatting help text.\n        self.show_default = show_default\n",
+   "replace": "        #: Show option default values when formatting help text.\n        self.show_default = show_default\n\n        if envvar_value_separator is None and parent is not None:\n            envvar_value_separator = parent.envvar_value_separator\n\n        #: Separator used to split multi-value environment variables.\n        self.envvar_value_separator = envvar_value_separator\n"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "                if isinstance(value, str) and self.nargs != 1:\n                    value = self.type.split_envvar_value(value)",
+   "replace": "                if isinstance(value, str) and self.nargs != 1:\n                    value = self._split_envvar_value(ctx, value)"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        rv = self.resolve_envvar_value(ctx)\n\n        if rv is not None and self.nargs != 1:\n            return self.type.split_envvar_value(rv)\n\n        return rv",
+   "replace": "        rv = self.resolve_envvar_value(ctx)\n\n        if rv is not None and self.nargs != 1:\n            return self._split_envvar_value(ctx, rv)\n\n        return rv\n\n    def _split_envvar_value(self, ctx: Context, rv: str) -> cabc.Sequence[str]:\n        \"\"\"Split a string value for a multi-value parameter, using the\n        context's :attr:`Context.envvar_value_separator` if set, otherwise\n        the type's :meth:`~click.ParamType.split_envvar_value`.\n\n        :meta private:\n        \"\"\"\n        sep = ctx.envvar_value_separator\n\n        if sep:\n            return types._split_on_separator(rv, sep)\n\n        return self.type.split_envvar_value(rv)"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "            multi_rv = self.type.split_envvar_value(rv)",
+   "replace": "            multi_rv = self._split_envvar_value(ctx, rv)"
+  },
+  {
+   "path": "src/click/types.py",
+   "search": "        and trailing splitters usually lead to empty items being included.\n        \"\"\"\n        return (rv or \"\").split(self.envvar_list_splitter)",
+   "replace": "        and trailing splitters usually lead to empty items being included.\n\n        If the current context has\n        :attr:`~click.Context.envvar_value_separator` set, the value is split\n        on that exact string instead and empty items are dropped.\n        \"\"\"\n        from .globals import get_current_context\n\n        ctx = get_current_context(silent=True)\n\n        if ctx is not None and ctx.envvar_value_separator:\n            return _split_on_separator(rv, ctx.envvar_value_separator)\n\n        return (rv or \"\").split(self.envvar_list_splitter)"
+  },
+  {
+   "path": "src/click/types.py",
+   "search": "class CompositeParamType(ParamType[_ValueT_co]):",
+   "replace": "def _split_on_separator(rv: str, sep: str) -> list[str]:\n    \"\"\"Split ``rv`` on the literal ``sep`` and drop empty items.\"\"\"\n    return [item for item in (rv or \"\").split(sep) if item != \"\"]\n\n\nclass CompositeParamType(ParamType[_ValueT_co]):"
+  }
+ ],
+ "notes": "Context gains an `envvar_value_separator` keyword (default None). An empty string raises ValueError before any other setup. When the value is None and there is a parent, it is inherited from the parent, the same way `show_default` is. Every context-creation path goes through `__init__` with `parent`, so this covers subcommands, chained groups, `invoke` and `forward`. Splitting goes through a new private helper, `Parameter._split_envvar_value(ctx, rv)`. When `ctx.envvar_value_separator` is a non-empty string, the helper does a literal `str.split` and drops only exact empty strings, with no stripping. In that case the type's `split_envvar_value` is skipped entirely, so custom overrides and `envvar_list_splitter` (including `os.pathsep` for Path/File) are bypassed. Otherwise the helper delegates to `type.split_envvar_value` exactly as before. The helper is used in three places: `Parameter.value_from_envvar`, `Option.value_from_envvar` (where nargs batching for multiple options stays unchanged), and the splitting of string values from `default_map`. The base `ParamType.split_envvar_value` also checks `get_current_context(silent=True)`, imported lazily to avoid circular imports, so direct calls inside an active context honour the setting. Flags, single-value parameters, command-line values, the parameter source and the existing nargs/missing errors are untouched."
+}

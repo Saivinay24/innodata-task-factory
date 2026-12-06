@@ -1,0 +1,70 @@
+{
+ "edits": [
+  {
+   "path": "src/click/core.py",
+   "search": "    :param show_default: Show the default value for commands. If this\n        value is not set, it defaults to the value from the parent\n        context. ``Command.show_default`` overrides this default for the\n        specific command.\n",
+   "replace": "    :param show_default: Show the default value for commands. If this\n        value is not set, it defaults to the value from the parent\n        context. ``Command.show_default`` overrides this default for the\n        specific command.\n    :param help_first_column_max: The maximum width of the first column\n        (option specs, argument metavars, command names) in help pages.\n        If not set, it defaults to the value from the parent context, or\n        ``30``. Must be at least ``1``.\n\n    .. versionchanged:: 8.5.1\n        Added the ``help_first_column_max`` parameter.\n"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "    show_default: bool | None\n    _close_callbacks: list[t.Callable[[], t.Any]]",
+   "replace": "    show_default: bool | None\n    help_first_column_max: int\n    _close_callbacks: list[t.Callable[[], t.Any]]"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        show_default: bool | None = None,\n    ) -> None:\n        #: the parent context or `None` if none exists.",
+   "replace": "        show_default: bool | None = None,\n        help_first_column_max: int | None = None,\n    ) -> None:\n        if help_first_column_max is not None and help_first_column_max < 1:\n            raise ValueError(\n                \"help_first_column_max must be at least 1,\"\n                f\" got {help_first_column_max}.\"\n            )\n\n        #: the parent context or `None` if none exists."
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        #: Show option default values when formatting help text.\n        self.show_default = show_default\n",
+   "replace": "        #: Show option default values when formatting help text.\n        self.show_default = show_default\n\n        if help_first_column_max is None:\n            if parent is not None:\n                help_first_column_max = parent.help_first_column_max\n            else:\n                help_first_column_max = 30\n\n        #: The maximum width of the first column of definition lists in\n        #: help pages.\n        self.help_first_column_max = help_first_column_max\n"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "        return self.formatter_class(\n            width=self.terminal_width, max_width=self.max_content_width\n        )",
+   "replace": "        return self.formatter_class(\n            width=self.terminal_width,\n            max_width=self.max_content_width,\n            col_max=self.help_first_column_max,\n        )"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "                formatter.write_dl(opts)",
+   "replace": "                formatter.write_dl(opts, col_max=ctx.help_first_column_max)"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "                formatter.write_dl([arg.get_help_record(ctx) for arg in args])",
+   "replace": "                formatter.write_dl(\n                    [arg.get_help_record(ctx) for arg in args],\n                    col_max=ctx.help_first_column_max,\n                )"
+  },
+  {
+   "path": "src/click/core.py",
+   "search": "                    formatter.write_dl(rows)",
+   "replace": "                    formatter.write_dl(rows, col_max=ctx.help_first_column_max)"
+  },
+  {
+   "path": "src/click/formatting.py",
+   "search": "    :param width: the width for the text.  This defaults to the terminal\n                  width clamped to a maximum of 78.\n    \"\"\"\n\n    indent_increment: int\n    width: int",
+   "replace": "    :param width: the width for the text.  This defaults to the terminal\n                  width clamped to a maximum of 78.\n    :param col_max: the default maximum width of the first column of\n                    definition lists written by :meth:`write_dl`.\n\n    .. versionchanged:: 8.5.1\n        Added the ``col_max`` parameter.\n    \"\"\"\n\n    indent_increment: int\n    width: int\n    col_max: int"
+  },
+  {
+   "path": "src/click/formatting.py",
+   "search": "        max_width: int | None = None,\n    ) -> None:\n        self.indent_increment = indent_increment",
+   "replace": "        max_width: int | None = None,\n        col_max: int = 30,\n    ) -> None:\n        self.indent_increment = indent_increment\n        self.col_max = col_max"
+  },
+  {
+   "path": "src/click/formatting.py",
+   "search": "        col_max: int = 30,\n        col_spacing: int = 2,\n    ) -> None:",
+   "replace": "        col_max: int | None = None,\n        col_spacing: int = 2,\n    ) -> None:"
+  },
+  {
+   "path": "src/click/formatting.py",
+   "search": "        :param col_max: the maximum width of the first column.\n",
+   "replace": "        :param col_max: the maximum width of the first column. Defaults\n                        to the formatter's :attr:`col_max`.\n"
+  },
+  {
+   "path": "src/click/formatting.py",
+   "search": "        first_col = min(widths[0], col_max) + col_spacing",
+   "replace": "        if col_max is None:\n            col_max = self.col_max\n\n        first_col = min(widths[0], col_max) + col_spacing"
+  }
+ ],
+ "notes": "Context gains a `help_first_column_max` keyword argument after `show_default`. If it is given and less than 1, the constructor raises a plain ValueError before doing anything else. That means the error also escapes from make_context/main untouched, because main does not catch ValueError. When the value is not given, it is inherited from the parent context, falling back to 30, and stored as an int attribute. This works the same as other inherited settings, so subcontexts from Context.invoke and subcommands inherit it, and a subcommand's own `context_settings` overrides the parent value. `make_formatter` passes `col_max=` to `formatter_class`. HelpFormatter accepts `col_max=30` and stores it without validation. `write_dl` now defaults `col_max` to None and falls back to `self.col_max`, while explicit values still take precedence. Command.format_options, Command.format_arguments and Group.format_commands pass `ctx.help_first_column_max` explicitly, so the setting applies even with a custom formatter. With no setting anywhere, every path still uses 30, so help output is byte-for-byte unchanged. `to_info_dict` was not modified."
+}

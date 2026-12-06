@@ -1,0 +1,136 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..8d2f511 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -121,6 +121,35 @@ def _format_deprecated_suffix(deprecated: bool | str) -> str:
+     return ""
+ 
+ 
++def _param_display_name(param: Parameter) -> str:
++    """Name used to identify a parameter in ``mutually_exclusive_with``
++    messages: the longest primary option string of an option (earliest on
++    ties), or the human-readable name of an argument.
++    """
++    if isinstance(param, Option) and param.opts:
++        return max(param.opts, key=len)
++    return param.human_readable_name
++
++
++def _validate_mutually_exclusive(command: Command) -> None:
++    """Raise :exc:`TypeError` if an option of ``command`` lists a name in
++    ``mutually_exclusive_with`` that is not a parameter of that command.
++    """
++    params = getattr(command, "params", None) or []
++    names = {param.name for param in params}
++
++    for param in params:
++        if not isinstance(param, Option):
++            continue
++
++        for name in param.mutually_exclusive_with:
++            if name not in names:
++                raise TypeError(
++                    f"Option '{_param_display_name(param)}' lists unknown"
++                    f" parameter '{name}' in 'mutually_exclusive_with'."
++                )
++
++
+ def batch(iterable: cabc.Iterable[V], batch_size: int) -> list[tuple[V, ...]]:
+     return list(zip(*repeat(iter(iterable), batch_size), strict=False))
+ 
+@@ -517,6 +546,8 @@ class Context:
+         self._param_default_explicit = {}
+         self._exit_stack = ExitStack()
+ 
++        _validate_mutually_exclusive(command)
++
+     @property
+     def protected_args(self) -> list[str]:
+         import warnings
+@@ -1374,6 +1405,9 @@ class Command:
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        if not ctx.resilient_parsing:
++            self._check_mutually_exclusive(ctx)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -1397,6 +1431,36 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _check_mutually_exclusive(self, ctx: Context) -> None:
++        """Fail with a :exc:`UsageError` if an option and a parameter it
++        lists in ``mutually_exclusive_with`` were both explicitly provided.
++        """
++
++        def is_explicit(name: str) -> bool:
++            source = ctx.get_parameter_source(name)
++            return source is not None and source <= ParameterSource.ENVIRONMENT
++
++        for param in self.params:
++            if not isinstance(param, Option) or not param.mutually_exclusive_with:
++                continue
++
++            if not is_explicit(param.name):
++                continue
++
++            for name in param.mutually_exclusive_with:
++                if name == param.name or not is_explicit(name):
++                    continue
++
++                other = next(p for p in self.params if p.name == name)
++                ctx.fail(
++                    _(
++                        "Option '{option}' cannot be used together with '{other}'."
++                    ).format(
++                        option=_param_display_name(param),
++                        other=_param_display_name(other),
++                    )
++                )
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2932,6 +2996,9 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param mutually_exclusive_with: Names of other parameters of the same
++        command that cannot be explicitly provided together with this
++        option. A conflict raises a :exc:`UsageError`.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
+     .. versionchanged:: 8.4.0
+@@ -2979,6 +3046,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    mutually_exclusive_with: list[str]
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3067,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        mutually_exclusive_with: cabc.Sequence[str] | str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3054,6 +3123,13 @@ class Option(Parameter):
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+ 
++        if mutually_exclusive_with is None:
++            self.mutually_exclusive_with = []
++        elif isinstance(mutually_exclusive_with, str):
++            self.mutually_exclusive_with = [mutually_exclusive_with]
++        else:
++            self.mutually_exclusive_with = list(mutually_exclusive_with)
++
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+ 

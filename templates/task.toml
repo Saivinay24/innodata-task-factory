@@ -1,0 +1,39 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "{task_name}"
+version = "1.0.0"
+description = "{description}"
+authors = [{{ name = "{authors}" }}]
+keywords = {keywords}
+
+[metadata]
+repo = "{repo}"
+repo_url = "{repo_url}"
+base_commit = "{base_commit}"
+base_tag = "{base_tag}"
+license = "{license}"
+category = "{category}"
+subsystem = "{subsystem}"
+generator = "{generator}"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "shared"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 900.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

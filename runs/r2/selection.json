@@ -1,0 +1,17 @@
+{
+ "order": [
+  "option-mutually-exclusive-with",
+  "bytesize-param-type",
+  "prompt-max-attempts",
+  "nushell-completion",
+  "echo-table",
+  "option-help-section",
+  "group-prefix-matching",
+  "strict-default-map",
+  "multiple-occurrence-bounds",
+  "duration-param-type",
+  "command-help-examples",
+  "command-aliases"
+ ],
+ "rejected": []
+}

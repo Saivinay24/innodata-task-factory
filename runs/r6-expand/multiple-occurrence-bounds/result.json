@@ -1,0 +1,56 @@
+{
+ "slug": "multiple-occurrence-bounds",
+ "ok": true,
+ "layout_problems": [],
+ "task_dir": ".work/staging_tasks/multiple-occurrence-bounds",
+ "rounds": [
+  {
+   "round": 0,
+   "failure": "Hidden test module violates the test rules:\n- line 112: asserted literal \"Error: Invalid value for '--tag': requires at least 2 values, got 0\" is not stated in instruction.md\n- line 128: asserted literal \"Error: Invalid value for '-t' / '--tag': requires at most 3 values, got 4\" is not stated in instruction.md\n- line 179: asserted literal 'requires at most 2 values, got 3' is not stated in instruction.md\n- line 238: asserted literal \"Error: Invalid value for '--pt': requires at most 2 values, got 3\" is not stated in instruction.md",
+   "gate": null
+  },
+  {
+   "round": 1,
+   "failure": null,
+   "gate": {
+    "feature_ids": [
+     "tests/test_feature_multiple_occurrence_bounds.py::test_attributes_stored_and_default_to_none",
+     "tests/test_feature_multiple_occurrence_bounds.py::test_callback_not_called_on_failure_and_receives_converted_tuple",
+     "tests/test_feature_multiple_occurrence_bounds.py::test_declaration_error_min_greater_than_max",
+     "tests/test_feature_multiple_occurrence_bounds.py::test_declaration_errors_without_multiple",
+     "tests/test_feature_multiple_occurrence_bounds.py::test_default_and_default_map_sources_are_validated",
+     "tests/test_feature_multiple_occurrence_bounds.py::test_envvar_and_auto_envvar_sources_are_validated",
+     "tests/test_feature_multiple_occurrence_bounds.py::test_nargs_occurrences_counted_as_one_each",
+     "tests/test_feature_multiple_occurrence_bounds.py::test_required_check_takes_precedence",
+     "tests/test_feature_multiple_occurrence_bounds.py::test_resilient_parsing_does_not_fail",
+     "tests/test_feature_multiple_occurrence_bounds.py::test_too_few_and_zero_occurrences",
+     "tests/test_feature_multiple_occurrence_bounds.py::test_too_many_with_multiple_names_and_singular",
+     "tests/test_feature_multiple_occurrence_bounds.py::test_within_range_succeeds"
+    ],
+    "f2p": [
+     "tests/test_feature_multiple_occurrence_bounds.py::test_attributes_stored_and_default_to_none",
+     "tests/test_feature_multiple_occurrence_bounds.py::test_callback_not_called_on_failure_and_receives_converted_tuple",
+     "tests/test_feature_multiple_occurrence_bounds.py::test_declaration_error_min_greater_than_max",
+     "tests/test_feature_multiple_occurrence_bounds.py::test_declaration_errors_without_multiple",
+     "tests/test_feature_multiple_occurrence_bounds.py::test_default_and_default_map_sources_are_validated",
+     "tests/test_feature_multiple_occurrence_bounds.py::test_envvar_and_auto_envvar_sources_are_validated",
+     "tests/test_feature_multiple_occurrence_bounds.py::test_nargs_occurrences_counted_as_one_each",
+     "tests/test_feature_multiple_occurrence_bounds.py::test_required_check_takes_precedence",
+     "tests/test_feature_multiple_occurrence_bounds.py::test_resilient_parsing_does_not_fail",
+     "tests/test_feature_multiple_occurrence_bounds.py::test_too_few_and_zero_occurrences",
+     "tests/test_feature_multiple_occurrence_bounds.py::test_too_many_with_multiple_names_and_singular",
+     "tests/test_feature_multiple_occurrence_bounds.py::test_within_range_succeeds"
+    ],
+    "passing_at_base": [],
+    "failing_with_patch": [],
+    "regressions": [],
+    "ok": true,
+    "p2p_count": 2434
+   }
+  }
+ ],
+ "repairs": 1,
+ "f2p": 12,
+ "category": "parse-validation",
+ "primary_file": "src/click/core.py"
+}

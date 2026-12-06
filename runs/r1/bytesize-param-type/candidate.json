@@ -1,0 +1,21 @@
+{
+ "slug": "bytesize-param-type",
+ "title": "ByteSize parameter type for human-readable sizes",
+ "category": "value-conversion",
+ "primary_file": "src/click/types.py",
+ "files": [
+  "src/click/types.py",
+  "src/click/__init__.py"
+ ],
+ "summary": "CLIs that accept cache sizes or upload limits make every author write their own parser for strings like '10MB' or '1.5GiB'. Add click.ByteSize(), which converts such strings to an int number of bytes. It accepts plain integers, decimal units (B, KB, MB, GB, TB, factor 1000) and binary units (KiB, MiB, GiB, TiB, factor 1024). Unit matching is case-insensitive and allows optional whitespace. A fractional result is rounded down. Negative values, unknown units and malformed numbers fail with BadParameter listing the accepted units. Its metavar is SIZE and to_info_dict reports the type.",
+ "new_symbols": [
+  "ByteSize"
+ ],
+ "upstream": {
+  "ok": true,
+  "hits": {},
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_ref": "origin/main",
+  "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+ }
+}

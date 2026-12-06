@@ -1,0 +1,103 @@
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..bdc2cc5 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import json
+ import os
+ import re
+ import typing as t
+@@ -268,6 +269,41 @@ Register-ArgumentCompleter -Native -CommandName %(prog_name)s -ScriptBlock {
+ """
+ 
+ 
++# Nushell external completer. The previously configured external
++# completer (if any) is kept and used for every other command. Each
++# output line from the program is a JSON record with ``value`` and
++# ``description`` fields, which is the format Nushell expects.
++_SOURCE_NUSHELL = """\
++# Nushell completion for %(prog_name)s
++let %(complete_func)s_previous = ($env.config?.completions?.external?.completer?)
++
++let %(complete_func)s = {|spans: list<string>|
++    if ($spans | is-empty) or (($spans | first) != "%(prog_name)s") {
++        if $%(complete_func)s_previous != null {
++            return (do $%(complete_func)s_previous $spans)
++        }
++        return null
++    }
++
++    let response = (with-env {
++        %(complete_var)s: "nushell_complete"
++        COMP_WORDS: ($spans | str join " ")
++        COMP_CWORD: ((($spans | length) - 1) | into string)
++    } {
++        ^%(prog_name)s | complete
++    })
++
++    $response.stdout
++    | lines
++    | where {|line| ($line | str trim) != "" }
++    | each {|line| $line | from json }
++}
++
++$env.config.completions.external.enable = true
++$env.config.completions.external.completer = $%(complete_func)s
++"""
++
++
+ class _SourceVarsDict(t.TypedDict):
+     complete_func: str
+     complete_var: str
+@@ -547,9 +583,39 @@ class PowerShellComplete(ShellComplete):
+         return f"{item.type}\n{item.value}\n{help_}"
+ 
+ 
++class NushellComplete(ShellComplete):
++    """Shell completion for Nushell, using an external completer
++    closure that parses JSON records with ``value`` and
++    ``description`` fields.
++
++    .. versionadded:: 8.5.0
++    """
++
++    name: t.ClassVar[str] = "nushell"
++    source_template: t.ClassVar[str] = _SOURCE_NUSHELL
++
++    def get_completion_args(self) -> tuple[list[str], str]:
++        cwords = split_arg_string(os.environ["COMP_WORDS"])
++        cword = int(os.environ["COMP_CWORD"])
++        args = cwords[1:cword]
++
++        try:
++            incomplete = cwords[cword]
++        except IndexError:
++            incomplete = ""
++
++        return args, incomplete
++
++    def format_completion(self, item: CompletionItem[str]) -> str:
++        # One JSON record per line; json.dumps escapes newlines so the
++        # line framing is never broken by multi-line help text.
++        return json.dumps({"value": item.value, "description": item.help or ""})
++
++
+ _available_shells: t.Final[dict[str, type[ShellComplete]]] = {
+     "bash": BashComplete,
+     "fish": FishComplete,
++    "nushell": NushellComplete,
+     "powershell": PowerShellComplete,
+     "zsh": ZshComplete,
+ }
+@@ -584,6 +650,8 @@ def get_completion_class(shell: t.Literal["fish"]) -> type[FishComplete]: ...
+ @t.overload
+ def get_completion_class(shell: t.Literal["zsh"]) -> type[ZshComplete]: ...
+ @t.overload
++def get_completion_class(shell: t.Literal["nushell"]) -> type[NushellComplete]: ...
++@t.overload
+ def get_completion_class(shell: str) -> type[ShellComplete] | None: ...
+ def get_completion_class(shell: str) -> type[ShellComplete] | None:
+     """Look up a registered :class:`ShellComplete` subclass by the name

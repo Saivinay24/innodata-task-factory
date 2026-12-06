@@ -1,0 +1,36 @@
+{
+ "order": [
+  [
+   "command-aliases",
+   "cross-module",
+   [
+    "src/click/core.py",
+    "src/click/decorators.py"
+   ]
+  ],
+  [
+   "help-first-column-max",
+   "config-plumbing",
+   [
+    "src/click/core.py",
+    "src/click/formatting.py"
+   ]
+  ],
+  [
+   "multiple-occurrence-bounds",
+   "behaviour-behind-flag",
+   [
+    "src/click/core.py"
+   ]
+  ],
+  [
+   "complete-deprecated-items",
+   "cross-module",
+   [
+    "src/click/core.py",
+    "src/click/shell_completion.py"
+   ]
+  ]
+ ],
+ "rejected": []
+}

@@ -1,0 +1,56 @@
+{
+ "slug": "option-mutually-exclusive-with",
+ "ok": true,
+ "layout_problems": [],
+ "task_dir": "tasks/option-mutually-exclusive-with",
+ "rounds": [
+  {
+   "round": 0,
+   "failure": "Hidden test module violates the test rules:\n- line 55: asserted literal 'json=False csv=False' is not stated in instruction.md\n- line 109: asserted literal 'mode=y tag=() level=3' is not stated in instruction.md\n- line 113: asserted literal \"Error: Option '--mode' cannot be used together with '--tag'.\" is not stated in instruction.md\n- line 129: asserted literal \"Error: Option '--json' cannot be used together with '--name'.\" is not stated in instruction.md\n- line 235: asserted literal \"Error: Option '--a' cannot be used together with '--c'.\" is not stated in instruction.md\n- line 236: asserted literal \"'--b'\" is not stated in instruction.md\n- line 260: asserted literal 'force=True file=None' is not stated in instruction.md\n- line 264: asserted literal \"Error: Option '--force' cannot be used together with 'FILE'.\" is not stated in instruction.md\n- line 277: asserted literal \"Error: Option '--force' cannot be used together with 'PATH'.\" is not stated in instruction.md\n- line 291: asserted literal \"Error: Option '--json' cannot be used together with '--shout'.\" is not stated in instruction.md\n- line 393: asserted literal 'sub csv=True' is not stated in instruction.md",
+   "gate": null
+  },
+  {
+   "round": 1,
+   "failure": null,
+   "gate": {
+    "feature_ids": [
+     "tests/test_feature_option_mutually_exclusive_with.py::test_attribute_is_always_a_list",
+     "tests/test_feature_option_mutually_exclusive_with.py::test_conflict_reports_usage_error_in_standalone_mode",
+     "tests/test_feature_option_mutually_exclusive_with.py::test_display_names_for_arguments_and_options",
+     "tests/test_feature_option_mutually_exclusive_with.py::test_each_option_alone_or_none_is_allowed",
+     "tests/test_feature_option_mutually_exclusive_with.py::test_eager_help_and_resilient_parsing_skip_conflict",
+     "tests/test_feature_option_mutually_exclusive_with.py::test_environment_is_explicit_but_default_map_and_defaults_are_not",
+     "tests/test_feature_option_mutually_exclusive_with.py::test_groups_check_own_level_and_argument_rejects_keyword",
+     "tests/test_feature_option_mutually_exclusive_with.py::test_one_sided_both_sided_and_check_order",
+     "tests/test_feature_option_mutually_exclusive_with.py::test_parameter_errors_take_precedence_and_invoke_is_unchecked",
+     "tests/test_feature_option_mutually_exclusive_with.py::test_prompt_counts_as_explicit",
+     "tests/test_feature_option_mutually_exclusive_with.py::test_standalone_false_propagates_usage_error_after_callbacks",
+     "tests/test_feature_option_mutually_exclusive_with.py::test_unknown_name_raises_type_error_on_context_creation"
+    ],
+    "f2p": [
+     "tests/test_feature_option_mutually_exclusive_with.py::test_attribute_is_always_a_list",
+     "tests/test_feature_option_mutually_exclusive_with.py::test_conflict_reports_usage_error_in_standalone_mode",
+     "tests/test_feature_option_mutually_exclusive_with.py::test_display_names_for_arguments_and_options",
+     "tests/test_feature_option_mutually_exclusive_with.py::test_each_option_alone_or_none_is_allowed",
+     "tests/test_feature_option_mutually_exclusive_with.py::test_eager_help_and_resilient_parsing_skip_conflict",
+     "tests/test_feature_option_mutually_exclusive_with.py::test_environment_is_explicit_but_default_map_and_defaults_are_not",
+     "tests/test_feature_option_mutually_exclusive_with.py::test_groups_check_own_level_and_argument_rejects_keyword",
+     "tests/test_feature_option_mutually_exclusive_with.py::test_one_sided_both_sided_and_check_order",
+     "tests/test_feature_option_mutually_exclusive_with.py::test_parameter_errors_take_precedence_and_invoke_is_unchecked",
+     "tests/test_feature_option_mutually_exclusive_with.py::test_prompt_counts_as_explicit",
+     "tests/test_feature_option_mutually_exclusive_with.py::test_standalone_false_propagates_usage_error_after_callbacks",
+     "tests/test_feature_option_mutually_exclusive_with.py::test_unknown_name_raises_type_error_on_context_creation"
+    ],
+    "passing_at_base": [],
+    "failing_with_patch": [],
+    "regressions": [],
+    "ok": true,
+    "p2p_count": 2434
+   }
+  }
+ ],
+ "repairs": 1,
+ "f2p": 12,
+ "category": "parse-validation",
+ "primary_file": "src/click/core.py"
+}

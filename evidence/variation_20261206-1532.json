@@ -1,0 +1,111 @@
+{
+ "touched_functions": {
+  "bytesize-param-type": [
+   "src/click/__init__.py::<module>",
+   "src/click/types.py::<module>",
+   "src/click/types.py::ByteSize",
+   "src/click/types.py::ByteSize.__init__",
+   "src/click/types.py::ByteSize.__repr__",
+   "src/click/types.py::ByteSize._fail_invalid",
+   "src/click/types.py::ByteSize.convert",
+   "src/click/types.py::ByteSize.get_metavar"
+  ],
+  "echo-table": [
+   "src/click/__init__.py::<module>",
+   "src/click/utils.py::echo_table",
+   "src/click/utils.py::echo_table.format_row"
+  ],
+  "nushell-completion": [
+   "src/click/shell_completion.py::<module>",
+   "src/click/shell_completion.py::NushellComplete",
+   "src/click/shell_completion.py::NushellComplete.format_completion",
+   "src/click/shell_completion.py::NushellComplete.get_completion_args",
+   "src/click/shell_completion.py::get_completion_class"
+  ],
+  "option-mutually-exclusive-with": [
+   "src/click/core.py::Command._check_mutually_exclusive",
+   "src/click/core.py::Command._check_mutually_exclusive.is_explicit",
+   "src/click/core.py::Command.parse_args",
+   "src/click/core.py::Context.__init__",
+   "src/click/core.py::Option",
+   "src/click/core.py::Option.__init__",
+   "src/click/core.py::_param_display_name",
+   "src/click/core.py::_validate_mutually_exclusive"
+  ],
+  "prompt-max-attempts": [
+   "src/click/core.py::<module>",
+   "src/click/core.py::Option",
+   "src/click/core.py::Option.__init__",
+   "src/click/core.py::Option.prompt_for_value",
+   "src/click/termui.py::_check_max_prompt_attempts",
+   "src/click/termui.py::_prompt",
+   "src/click/termui.py::_prompt.record_failure",
+   "src/click/termui.py::prompt"
+  ]
+ },
+ "jaccard": {
+  "bytesize-param-type|echo-table": 0.1,
+  "bytesize-param-type|nushell-completion": 0.0,
+  "bytesize-param-type|option-mutually-exclusive-with": 0.0,
+  "bytesize-param-type|prompt-max-attempts": 0.0,
+  "echo-table|nushell-completion": 0.0,
+  "echo-table|option-mutually-exclusive-with": 0.0,
+  "echo-table|prompt-max-attempts": 0.0,
+  "nushell-completion|option-mutually-exclusive-with": 0.0,
+  "nushell-completion|prompt-max-attempts": 0.0,
+  "option-mutually-exclusive-with|prompt-max-attempts": 0.143
+ },
+ "jaccard_excluding_init_exports": {
+  "bytesize-param-type|echo-table": 0.0,
+  "bytesize-param-type|nushell-completion": 0.0,
+  "bytesize-param-type|option-mutually-exclusive-with": 0.0,
+  "bytesize-param-type|prompt-max-attempts": 0.0,
+  "echo-table|nushell-completion": 0.0,
+  "echo-table|option-mutually-exclusive-with": 0.0,
+  "echo-table|prompt-max-attempts": 0.0,
+  "nushell-completion|option-mutually-exclusive-with": 0.0,
+  "nushell-completion|prompt-max-attempts": 0.0,
+  "option-mutually-exclusive-with|prompt-max-attempts": 0.143
+ },
+ "max_jaccard": 0.143,
+ "max_jaccard_excluding_init_exports": 0.143,
+ "cross_solution_matrix": {
+  "bytesize-param-type": {
+   "bytesize-param-type": 1.0,
+   "echo-table": 0.0,
+   "nushell-completion": 0.0,
+   "option-mutually-exclusive-with": 0.0,
+   "prompt-max-attempts": 0.0
+  },
+  "echo-table": {
+   "bytesize-param-type": 0.0,
+   "echo-table": 1.0,
+   "nushell-completion": 0.0,
+   "option-mutually-exclusive-with": 0.0,
+   "prompt-max-attempts": 0.0
+  },
+  "nushell-completion": {
+   "bytesize-param-type": 0.0,
+   "echo-table": 0.0,
+   "nushell-completion": 1.0,
+   "option-mutually-exclusive-with": 0.0,
+   "prompt-max-attempts": 0.0
+  },
+  "option-mutually-exclusive-with": {
+   "bytesize-param-type": 0.0,
+   "echo-table": 0.0,
+   "nushell-completion": 0.0,
+   "option-mutually-exclusive-with": 1.0,
+   "prompt-max-attempts": 0.0
+  },
+  "prompt-max-attempts": {
+   "bytesize-param-type": 0.0,
+   "echo-table": 0.0,
+   "nushell-completion": 0.0,
+   "option-mutually-exclusive-with": 0.0,
+   "prompt-max-attempts": 1.0
+  }
+ },
+ "diagonal_all_1": true,
+ "off_diagonal_all_0": true
+}

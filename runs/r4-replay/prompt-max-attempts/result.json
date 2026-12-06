@@ -1,0 +1,56 @@
+{
+ "slug": "prompt-max-attempts",
+ "ok": true,
+ "layout_problems": [],
+ "task_dir": "tasks/prompt-max-attempts",
+ "rounds": [
+  {
+   "round": 0,
+   "failure": "Hidden test module violates the test rules:\n- line 24: asserted literal \"'c' is not a valid integer.\" is not stated in instruction.md\n- line 59: asserted literal \"'w' is not a valid integer.\" is not stated in instruction.md\n- line 60: asserted literal 'ABORT:Too many invalid attempts (3).' is not stated in instruction.md\n- line 84: asserted literal 'GOT:7' is not stated in instruction.md\n- line 92: asserted literal 'GOT:42' is not stated in instruction.md\n- line 112: asserted literal \"Error: 'bad9' is not a valid integer.\" is not stated in instruction.md\n- line 113: asserted literal 'GOT:5' is not stated in instruction.md\n- line 117: asserted literal 'GOT:6' is not stated in instruction.md\n- line 129: asserted literal \"GOT:'c'\" is not stated in instruction.md\n- line 144: asserted literal 'ABORT:Too many invalid attempts (2).' is not stated in instruction.md\n- line 156: asserted literal \"Error: Invalid value for '--pw': Too many invalid attempts (1).\" is not stated in instruction.md\n- line 173: asserted literal 'GOT:5' is not stated in instruction.md\n- line 177: asserted literal 'ABORT:Too many invalid attempts (1).' is not stated in instruction.md\n- line 190: asserted literal 'ABORT:Too many invalid attempts (1).' is not stated in instruction.md\n- line 207: asserted literal \"Error: Invalid value for '--n': Too many invalid attempts (2).\" is not stated in instruction.md\n- line 215: asserted literal 'GOT:50' is not stated in instruction.md\n- line 228: asserted literal 'Error: nope' is not stated in instruction.md\n- line 229: asserted literal 'ABORT:Too many invalid attempts (2).' is not stated in instruction.md\n- line 243: asserted literal 'VE:0' is not stated in instruction.md\n- line 244: asserted literal 'VE:-1' is not stated in instruction.md\n- line 245: asserted literal 'VE:-5' is not stated in instruction.md\n- line 277: asserted literal 'GOT:3' is not stated in instruction.md\n- line 281: asserted literal 'GOT:9' is not stated in instruction.md\n- line 296: asserted literal 'GOT:True' is not stated in instruction.md\n- line 325: asserted literal 'ABORT:Too many invalid attempts (2).' is not stated in instruction.md",
+   "gate": null
+  },
+  {
+   "round": 1,
+   "failure": null,
+   "gate": {
+    "feature_ids": [
+     "tests/test_feature_prompt_max_attempts.py::test_abort_before_limit_and_hidden_input_masked",
+     "tests/test_feature_prompt_max_attempts.py::test_attribute_and_non_prompting_option_unaffected",
+     "tests/test_feature_prompt_max_attempts.py::test_boolean_flag_prompt_not_limited",
+     "tests/test_feature_prompt_max_attempts.py::test_callback_and_value_proc_failures_count",
+     "tests/test_feature_prompt_max_attempts.py::test_confirmation_mismatch_counts_and_shares_counter",
+     "tests/test_feature_prompt_max_attempts.py::test_default_none_keeps_unlimited_retries",
+     "tests/test_feature_prompt_max_attempts.py::test_empty_input_not_counted_but_invalid_default_is",
+     "tests/test_feature_prompt_max_attempts.py::test_invalid_limit_values_raise_value_error",
+     "tests/test_feature_prompt_max_attempts.py::test_option_limit_propagates_bad_parameter_without_standalone",
+     "tests/test_feature_prompt_max_attempts.py::test_option_limit_reached_in_standalone_mode",
+     "tests/test_feature_prompt_max_attempts.py::test_plain_prompt_limit_raises_abort_and_standalone_aborts",
+     "tests/test_feature_prompt_max_attempts.py::test_valid_value_within_limit_is_returned"
+    ],
+    "f2p": [
+     "tests/test_feature_prompt_max_attempts.py::test_abort_before_limit_and_hidden_input_masked",
+     "tests/test_feature_prompt_max_attempts.py::test_attribute_and_non_prompting_option_unaffected",
+     "tests/test_feature_prompt_max_attempts.py::test_boolean_flag_prompt_not_limited",
+     "tests/test_feature_prompt_max_attempts.py::test_callback_and_value_proc_failures_count",
+     "tests/test_feature_prompt_max_attempts.py::test_confirmation_mismatch_counts_and_shares_counter",
+     "tests/test_feature_prompt_max_attempts.py::test_default_none_keeps_unlimited_retries",
+     "tests/test_feature_prompt_max_attempts.py::test_empty_input_not_counted_but_invalid_default_is",
+     "tests/test_feature_prompt_max_attempts.py::test_invalid_limit_values_raise_value_error",
+     "tests/test_feature_prompt_max_attempts.py::test_option_limit_propagates_bad_parameter_without_standalone",
+     "tests/test_feature_prompt_max_attempts.py::test_option_limit_reached_in_standalone_mode",
+     "tests/test_feature_prompt_max_attempts.py::test_plain_prompt_limit_raises_abort_and_standalone_aborts",
+     "tests/test_feature_prompt_max_attempts.py::test_valid_value_within_limit_is_returned"
+    ],
+    "passing_at_base": [],
+    "failing_with_patch": [],
+    "regressions": [],
+    "ok": true,
+    "p2p_count": 2434
+   }
+  }
+ ],
+ "repairs": 1,
+ "f2p": 12,
+ "category": "interactive-prompt",
+ "primary_file": "src/click/termui.py"
+}
